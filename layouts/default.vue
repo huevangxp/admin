@@ -1,333 +1,199 @@
 <template>
-  <v-app dark>
+  <v-app class="app-background">
+    <!-- SaintNick Style Navigation Drawer -->
     <v-navigation-drawer
-      v-if="role == 'super_admin'"
       v-model="drawer"
       :mini-variant="miniVariant"
-      :clipped="clipped"
-      width="300"
+      width="280"
       fixed
       app
-      color="white"
+      floating
+      class="sidebar-dark"
     >
-      <v-btn
-        icon
-        class="ml-1"
-        x-large
-        color="primary"
-        @click.stop="miniVariant = !miniVariant"
-      >
-        <v-icon>mdi-{{ `chevron-${miniVariant ? "right" : "left"}` }}</v-icon>
-      </v-btn>
-      <v-list v-for="(item, i) in items" :key="i" dense class="py-0" tile flat>
-        <v-list-group
-          v-if="item.children"
-          :prepend-icon="item.icon"
-          no-action
-          dark
-          active-class="primary white--text"
-          style="font-size: 14px;"
-        >
-          <template #activator>
-            <v-list-item-title class="py-2" style="font-size: 14px">{{
-              item.title
-            }}</v-list-item-title>
-          </template>
-          <v-list-item
-            v-for="(subItem, subI) in item.children"
-            :key="subI"
-            exact
-            :to="subItem.to"
-            link
-            active-class="primary white--text"
-          >
-            <v-list-item-action>
-              <v-icon>{{ subItem.icon }}</v-icon>
-            </v-list-item-action>
-            <v-list-item-title class="py-2" style="font-size: 14px">{{
-              subItem.title
-            }}</v-list-item-title>
-          </v-list-item>
-        </v-list-group>
-        <v-list-item
-          v-else
-          :to="item.to"
-          router
-          exact
-          dense
-          active-class="primary white--text"
-        >
-          <v-list-item-action>
-            <v-icon>{{ item.icon }}</v-icon>
-          </v-list-item-action>
-          <v-list-item-content>
-            <v-list-item-title class="font-weight-bold" style="font-size: 14px">
-              {{ item.title }}
-            </v-list-item-title>
-          </v-list-item-content>
-        </v-list-item>
-      </v-list>
-    </v-navigation-drawer>
-    <v-navigation-drawer
-      v-if="role == 'rural_admin'"
-      v-model="drawer"
-      :mini-variant="miniVariant"
-      :clipped="clipped"
-      width="250"
-      fixed
-      app
-      color="white"
-      active-class="primary white--text"
-    >
-      <v-btn
-        icon
-        class="ml-1"
-        x-large
-        color="primary"
-        @click.stop="miniVariant = !miniVariant"
-      >
-        <v-icon>mdi-{{ `chevron-${miniVariant ? "right" : "left"}` }}</v-icon>
-      </v-btn>
-
-      <v-list dense nav>
-        <v-list-tile
-          @click="moveRarul"
-          style="cursor: pointer"
-          active-class="primary white--text"
-        >
-          <div class="d-flex justify-space-between">
-            <v-list-item-icon>
-              <v-icon class="ml-2">mdi-database</v-icon>
-            </v-list-item-icon>
-            <v-list-item-title style="font-size: 15px"
-              >ຈັດການຂໍ້ມູນ</v-list-item-title
-            >
+      <!-- Sidebar Header / Branding -->
+      <v-sheet color="transparent" class="pa-8 d-flex align-center">
+        <v-avatar size="44" class="mr-3 shadow-sm rounded-lg overflow-hidden">
+          <v-img src="/logo.png" contain></v-img>
+        </v-avatar>
+        <div v-show="!miniVariant">
+          <div class="text-h6 font-weight-black white--text line-height-1">
+            SLMS Admin
           </div>
-        </v-list-tile>
-        <v-list
-          v-for="(item, i) in rarul"
-          :key="i"
-          dense
-          class="py-0"
-          tile
-          flat
-        >
-          <v-list-group
-            v-if="item.children"
-            :prepend-icon="item.icon"
-            no-action
-            dark
-            active-class="primary white--text"
-          >
-            <template #activator>
-              <v-list-item-title class="py-2" style="font-size: 16px">{{
-                item.title
-              }}</v-list-item-title>
-            </template>
-            <v-list-item
-              v-for="(subItem, subI) in item.children"
-              :key="subI"
-              exact
-              :to="subItem.to"
-              link
-              active-class="primary white--text"
-            >
-              <v-list-item-action>
-                <v-icon>{{ subItem.icon }}</v-icon>
-              </v-list-item-action>
-              <v-list-item-title class="py-2" style="font-size: 14px">{{
-                subItem.title
-              }}</v-list-item-title>
-            </v-list-item>
-          </v-list-group>
-          <v-list-item
-            v-else
-            :to="item.to"
-            router
-            exact
-            dense
-            active-class="primary white--text"
-          >
-            <v-list-item-action>
-              <v-icon>{{ item.icon }}</v-icon>
-            </v-list-item-action>
-            <v-list-item-content>
-              <v-list-item-title
-                class="font-weight-bold"
-                style="font-size: 14px"
-              >
-                {{ item.title }}
-              </v-list-item-title>
-            </v-list-item-content>
-          </v-list-item>
-        </v-list>
-      </v-list>
-    </v-navigation-drawer>
-    <v-navigation-drawer
-      v-if="role == 'ministry_admin'"
-      v-model="drawer"
-      :mini-variant="miniVariant"
-      :clipped="clipped"
-      width="250"
-      fixed
-      app
-      color="white"
-      active-class="primary white--text"
-    >
-      <v-btn
-        icon
-        class="ml-1"
-        x-large
-        color="primary"
-        @click.stop="miniVariant = !miniVariant"
-      >
-        <v-icon>mdi-{{ `chevron-${miniVariant ? "right" : "left"}` }}</v-icon>
-      </v-btn>
-      <v-list dense nav>
-        <v-list-tile
-          @click="moveMinistry"
-          style="cursor: pointer"
-          active-class="primary white--text"
-        >
-          <div class="d-flex justify-space-between">
-            <v-list-item-icon>
-              <v-icon class="ml-2">mdi-database</v-icon>
-            </v-list-item-icon>
-            <v-list-item-title>ຈັດການຂໍ້ມູນ</v-list-item-title>
+          <div class="caption white--text opacity-5 font-weight-medium">
+            Project Express
           </div>
-        </v-list-tile>
-        <v-list
-          v-for="(item, i) in ministry"
-          :key="i"
-          dense
-          class="py-0"
-          tile
-          flat
-        >
-          <v-list-group
-            v-if="item.children"
-            :prepend-icon="item.icon"
-            no-action
-            dark
-            active-class="primary white--text"
-          >
-            <template #activator>
-              <v-list-item-title class="py-2" style="font-size: 16px">{{
-                item.title
-              }}</v-list-item-title>
-            </template>
-            <v-list-item
-              v-for="(subItem, subI) in item.children"
-              :key="subI"
-              exact
-              :to="subItem.to"
-              link
-              active-class="primary white--text"
-            >
-              <v-list-item-action>
-                <v-icon>{{ subItem.icon }}</v-icon>
-              </v-list-item-action>
-              <v-list-item-title class="py-2" style="font-size: 14px">{{
-                subItem.title
-              }}</v-list-item-title>
-            </v-list-item>
-          </v-list-group>
-          <v-list-item
-            v-else
-            :to="item.to"
-            router
-            exact
-            dense
-            active-class="primary white--text"
-          >
-            <v-list-item-action>
-              <v-icon>{{ item.icon }}</v-icon>
-            </v-list-item-action>
-            <v-list-item-content>
-              <v-list-item-title
-                class="font-weight-bold"
-                style="font-size: 14px"
-              >
-                {{ item.title }}
-              </v-list-item-title>
-            </v-list-item-content>
-          </v-list-item>
-        </v-list>
-      </v-list>
-    </v-navigation-drawer>
-    <v-app-bar :clipped-left="clipped" fixed app elevation="0">
-      <v-avatar size="60" color="white" v-if="role == 'super_admin'">
-        <v-img lazy-src="/loading.gif" src="/logo.png" alt="alt" />
-      </v-avatar>
-      <v-avatar size="60" color="white" v-else>
-        <v-img lazy-src="/loading.gif" :src="profile" alt="alt" />
-      </v-avatar>
-      <v-toolbar-title v-if="role == 'super_admin'" class="ml-3">
-
-        ລະບົບຄຸ້ມຄອງສະຖິຕິກົງຈັກການຈັດຕັ້ງລັດຖະບານແຫ່ງ ສປປລາວ
-      </v-toolbar-title>
-      <v-toolbar-title v-else class="ml-3">
-        {{ province_title }} {{ title }}</v-toolbar-title
-      >
-      <v-spacer />
-      <div class="mx-4">version {{ VERSION }}</div>
-      <div class="d-flex">
-        <p class="mt-4" style="border-bottom: 1px solid #fff">ຜູ້ໃຊ້ລະບົບ:</p>
-        <div class="mt-3 ml-4" v-if="role == 'super_admin'">
-       <v-avatar size="35">
-         <v-img lazy-src="/loading.gif"  :src="profile" alt="image"></v-img>
-       </v-avatar>
         </div>
-        <v-tab v-if="role === 'super_admin'">
-            <v-badge
-            color="blue"
-      dot
-      >
-        <!-- <template v-slot:badge>
-          <v-avatar>
-             <v-img :src="profile" alt="image"></v-img>
-          </v-avatar>
-        </template> -->
-            <span class="font-weight-bold">{{ name }}</span>
-      </v-badge>
-        </v-tab>
-        <v-tab v-else>
-          <v-badge color="primary" dot>
-            <span class="font-weight-bold">{{ name }}</span>
-          </v-badge>
-        </v-tab>
-      </div>
-      <v-btn icon class="ml-4" @click="dialog = true">
-        <v-icon color="red">mdi-logout</v-icon>
+      </v-sheet>
+
+      <!-- Navigation Menu -->
+      <v-list nav flat class="px-4 mt-2">
+        <template v-for="(item, i) in currentMenuItems">
+          <v-list-group
+            v-if="item.children"
+            :key="`group-${i}`"
+            :prepend-icon="item.icon"
+            no-action
+            color="white"
+            class="sidebar-group"
+          >
+            <template #activator>
+              <v-list-item-content>
+                <v-list-item-title class="font-weight-medium white--text">{{
+                  item.title
+                }}</v-list-item-title>
+              </v-list-item-content>
+            </template>
+
+            <v-list-item
+              v-for="(subItem, subI) in item.children"
+              :key="`sub-${subI}`"
+              :to="subItem.to"
+              link
+              exact
+              class="sidebar-item rounded-lg mb-1"
+              active-class="sidebar-active"
+            >
+              <v-list-item-icon class="mr-3">
+                <v-icon small color="inherit">{{ subItem.icon }}</v-icon>
+              </v-list-item-icon>
+              <v-list-item-content>
+                <v-list-item-title class="caption font-weight-medium">{{
+                  subItem.title
+                }}</v-list-item-title>
+              </v-list-item-content>
+            </v-list-item>
+          </v-list-group>
+
+          <v-list-item
+            v-else
+            :key="`item-${i}`"
+            :to="item.to"
+            link
+            exact
+            class="sidebar-item rounded-lg mb-1"
+            active-class="sidebar-active"
+          >
+            <v-list-item-icon class="mr-4">
+              <v-icon color="inherit">{{ item.icon }}</v-icon>
+            </v-list-item-icon>
+            <v-list-item-content>
+              <v-list-item-title class="font-weight-bold">{{
+                item.title
+              }}</v-list-item-title>
+            </v-list-item-content>
+          </v-list-item>
+        </template>
+      </v-list>
+
+      <template v-slot:append>
+        <div class="pa-6" v-show="!miniVariant">
+          <v-list nav flat>
+            <v-list-item @click="logout" class="sidebar-item rounded-lg">
+              <v-list-item-icon class="mr-4">
+                <v-icon color="inherit">mdi-logout-variant</v-icon>
+              </v-list-item-icon>
+              <v-list-item-content>
+                <v-list-item-title class="font-weight-bold"
+                  >Logout</v-list-item-title
+                >
+              </v-list-item-content>
+            </v-list-item>
+          </v-list>
+        </div>
+      </template>
+    </v-navigation-drawer>
+
+    <!-- App Header Bar -->
+    <v-app-bar
+      fixed
+      app
+      flat
+      color="white"
+      class="header-border px-4"
+      height="80"
+    >
+      <v-btn icon color="grey darken-2" @click="drawer = !drawer" class="mr-4">
+        <v-icon>{{ drawer ? "mdi-menu-open" : "mdi-menu" }}</v-icon>
       </v-btn>
+
+      <div
+        class="text-h6 font-weight-black secondary--text h-1 d-none d-sm-block"
+      >
+        {{ title || "Deliveries" }}
+      </div>
+
+      <v-spacer></v-spacer>
+
+      <v-text-field
+        placeholder="Search by name or number"
+        prepend-inner-icon="mdi-magnify"
+        flat
+        solo
+        hide-details
+        rounded
+        background-color="grey lighten-4"
+        class="search-bar mr-6 d-none d-md-flex"
+      ></v-text-field>
+
+      <v-btn icon color="grey darken-1" class="mr-2">
+        <v-icon>mdi-bell-outline</v-icon>
+      </v-btn>
+
+      <div class="d-flex align-center cursor-pointer" @click="goToProfile">
+        <div class="text-right mr-3 d-none d-sm-block">
+          <div class="text-body-2 font-weight-black secondary--text mb-0">
+            {{ name }}
+          </div>
+          <div class="caption font-weight-bold grey--text opacity-6">
+            {{ mappedRoleName }}
+          </div>
+        </div>
+        <v-avatar size="44" class="elevation-0 grey lighten-3">
+          <v-img :src="profile || '/default-avatar.png'"></v-img>
+        </v-avatar>
+        <v-icon small color="grey" class="ml-1">mdi-chevron-down</v-icon>
+      </div>
     </v-app-bar>
+
     <v-main>
-      <v-container fluid>
+      <v-container fluid class="pa-6 pa-md-10 main-surface">
         <Nuxt />
       </v-container>
     </v-main>
-    <v-footer :absolute="!fixed" app>
-      <span>&copy; {{ new Date().getFullYear() }}</span>
-    </v-footer>
-    <v-dialog v-model="dialog" max-width="500px">
-      <v-card>
-        <v-card-title primary-title class="primary white--text">
-          ອອກຈາກລະບົບ
-        </v-card-title>
 
-        <v-card-text class="d-flex justify-center py-10">
-          ທ່ານຕ້ອງການອອກຈາກລະບົບບໍ່?
-        </v-card-text>
-        <v-divider></v-divider>
-        <v-card-actions>
-          <v-spacer></v-spacer>
-          <v-btn color="red" outlined dense @click="dialog = false"
-            >ຍົກເລີກ</v-btn
-          >
-          <v-btn color="primary" dense dark @click="confirmLogout()"
-            >ອອກຈາກລະບົບ</v-btn
-          >
-        </v-card-actions>
+    <v-dialog v-model="dialog" max-width="400">
+      <v-card class="rounded-xl pa-8 text-center shadow-2xl">
+        <v-avatar color="red lighten-5" size="72" class="mb-6">
+          <v-icon color="red" size="32">mdi-power</v-icon>
+        </v-avatar>
+        <h3 class="text-h5 font-weight-black secondary--text mb-2">
+          Confirm Logout
+        </h3>
+        <p class="grey--text mb-8">Are you sure you want to sign out?</p>
+        <v-row dense>
+          <v-col cols="6">
+            <v-btn
+              block
+              x-large
+              rounded="xl"
+              depressed
+              class="grey lighten-4"
+              @click="dialog = false"
+              >Cancel</v-btn
+            >
+          </v-col>
+          <v-col cols="6">
+            <v-btn
+              block
+              x-large
+              rounded="xl"
+              depressed
+              color="error"
+              @click="confirmLogout"
+              >Logout</v-btn
+            >
+          </v-col>
+        </v-row>
       </v-card>
     </v-dialog>
   </v-app>
@@ -339,178 +205,165 @@ export default {
   middleware: "auth",
   data() {
     return {
-      VERSION: "0.1.1",
       dialog: false,
-      clipped: true,
       drawer: true,
-      fixed: false,
       miniVariant: false,
-      right: true,
-      rightDrawer: true,
       name: this.$cookies.get("name"),
-      id: this.$cookies.get("userId"),
-      province_title: this.$cookies.get("province_title"),
-      lastName: this.$cookies.get("lastName"),
       profile: this.$cookies.get("profile"),
       role: this.$cookies.get("role"),
       title: this.$cookies.get("title"),
-      pid: this.$cookies.get("pid"),
-      rarul: [
+    };
+  },
+  computed: {
+    currentMenuItems() {
+      // Re-introducing the categorized menus based on roles but with modern icons
+      const sharedIcon = (icon) => icon;
+
+      const adminItems = [
         {
-          icon: "mdi-account",
-          title: "ຈັດການ admin",
-          to: "/rural/admin",
+          icon: "mdi-view-dashboard-outline",
+          title: "ໜ້າຫຼັກ Dashboard",
+          to: "/",
         },
         {
-          icon: "mdi-account-group",
-          title: "ຈັດການສະມາຊິກ",
-          to: "/rural/member",
-        },
-        {
-          icon: "mdi-chart-box",
-          title: "ລາຍງານ",
-          // to:'/reports/rural'
+          icon: "mdi-truck-outline",
+          title: "ສັງລວມລາຍງານ",
           children: [
             {
-              icon: "mdi-home-city",
-              title: "ເມືອງ",
-              to: "/reports/rural/sector",
+              icon: "mdi-chart-arc",
+              title: "ທ້ອງຖິ່ນຂັ້ນເມືອງ",
+              to: "/reports/allSystem",
             },
             {
-              icon: "mdi-podium-silver",
-              title: "ຂະແໜງ",
-
-              to: "/reports/rural",
+              icon: "mdi-chart-bell-curve",
+              title: "ຂັ້ນສູນກາງ",
+              to: "/reports/allMinistry",
+            },
+            {
+              icon: "mdi-chart-donut",
+              title: "ທ້ອງຖິ່ນຂັ້ນແແຂວງ",
+              to: "/reports/allRural",
             },
           ],
         },
-      ],
-      ministry: [
         {
-          icon: "mdi-account",
-          title: "ຈັດການ admin",
-          to: "/ministry/admin",
-        },
-        {
-          icon: "mdi-account-group",
-          title: "ຈັດການສະມາຊິກ",
-          to: "/ministry/member",
-        },
-        {
-          icon: "mdi-chart-box",
-          title: "ລາຍງານ",
-          to: "/reports/ministry",
-        },
-      ],
-      items: [
-        {
-          icon: 'mdi-monitor-dashboard',
-          title: 'ໜ້າຫຼ້ກ',
-          to:'/'
-        },
-        {
-          icon: "mdi-database",
-          title: "ຈັດການຂໍ້ມູນພື້ນຖາມ",
-          // to: "/",
+          icon: "mdi-buffer",
+          title: "ຈັດການຂໍ້ມູນພື້ນຖານ",
           children: [
             {
-              icon: "mdi-bank-minus",
-              title: "ຈັດການຂໍ້ມູນກະຊວງ",
+              icon: "mdi-bank-outline",
+              title: "ຂໍ້ມູນກະຊວງ",
               to: "/dashboard/dataMinistry",
             },
             {
-              icon: "mdi-parking",
-              title: "ຈັດການຂໍ້ມູນແຂວງ",
+              icon: "mdi-home-city-outline",
+              title: "ຂໍ້ມູນແຂວງ",
               to: "/dashboard/dataRarul",
             },
             {
-              icon: "mdi-rollupjs",
-              title: "ຈັດການຂໍ້ມູນສິດ",
+              icon: "mdi-key-variant",
+              title: "ຈັດການສິດທິ",
               to: "/dashboard/role",
             },
           ],
         },
         {
-          icon: "mdi-account",
-          title: "ຂໍ້ມູນສິດທິການໃຊ້ລະບົບ",
-          // to: "/dashboard/role",
+          icon: "mdi-account-circle-outline",
+          title: "ຜູ້ໃຊ້ລະບົບ Admin",
           children: [
             {
-              icon: "mdi-account-child-circle",
-              title: "ຂໍ້ມູນ super admin",
+              icon: "mdi-shield-crown-outline",
+              title: "Super Admins",
               to: "/dashboard/create",
             },
             {
-              icon: "mdi-account",
-              title: "admin ສູນກາງ",
+              icon: "mdi-account-tie-outline",
+              title: "Admins ສູນກາງ",
               to: "/dashboard/adminMinistry",
             },
             {
-              icon: "mdi-account-box",
-              title: "admin ທ້ອງຖີ່ນ",
+              icon: "mdi-account-box-outline",
+              title: "Admins ທ້ອງຖິ່ນ",
               to: "/dashboard/adminRarul",
             },
           ],
         },
+      ];
 
+      const rarulItems = [
+        { icon: "mdi-view-dashboard-outline", title: "Dashboard", to: "/" },
         {
-          icon: "mdi-bank",
-          title: "ກົມຈັດຕັ້ງຂັ້ນສູນກາງ",
-          to: "/ministry",
+          icon: "mdi-account-cog-outline",
+          title: "ຈັດການ Admin",
+          to: "/rural/admin",
         },
         {
-          icon: "mdi-home-city-outline",
-          title: "ກົມຈັດຕັ້ງຂັ້ນທ້ອງຖີ່ນ",
-          to: "/rural",
+          icon: "mdi-account-group-outline",
+          title: "ຈັດການສະມາຊິກ",
+          to: "/rural/member",
         },
-
         {
-          icon: "mdi-chart-box",
-          title: "ລາຍງານ",
+          icon: "mdi-chart-areaspline",
+          title: "ລາຍງານສະຖິຕິ",
           children: [
             {
-              icon: "mdi-chart-pie",
-              title: "ທ້ອງຖີ່ນຂັ້ນເມືອງ",
-              to: "/reports/allSystem",
+              icon: "mdi-city-variant-outline",
+              title: "ຂໍ້ມູນຂັ້ນເມືອງ",
+              to: "/reports/rural/sector",
             },
             {
-              icon: "mdi-chart-arc",
-              title: "ຂັ້ນສູນກາງ",
-              to: "/reports/allMinistry",
-            },
-            {
-              icon: "mdi-chart-arc",
-              title: "ທ້ອງຖີ່ນຂັ້ນແຂວງ",
-              to: "/reports/allRural",
+              icon: "mdi-align-vertical-bottom",
+              title: "ຂໍ້ມູນຂັ້ນຂະແໜງ",
+              to: "/reports/rural",
             },
           ],
         },
-      ],
-    };
+      ];
+
+      const ministryItems = [
+        { icon: "mdi-view-dashboard-outline", title: "Dashboard", to: "/" },
+        {
+          icon: "mdi-account-cog-outline",
+          title: "ຈັດການ Admin",
+          to: "/ministry/admin",
+        },
+        {
+          icon: "mdi-account-group-outline",
+          title: "ຈັດການສະມາຊິກ",
+          to: "/ministry/member",
+        },
+        {
+          icon: "mdi-chart-box-multiple-outline",
+          title: "ລາຍງານກະຊວງ",
+          to: "/reports/ministry",
+        },
+      ];
+
+      if (this.role === "super_admin") return adminItems;
+      if (this.role === "rural_admin") return rarulItems;
+      if (this.role === "ministry_admin") return ministryItems;
+      return [];
+    },
+    mappedRoleName() {
+      const roles = {
+        super_admin: "Super Admin",
+        rural_admin: "Rural Admin",
+        ministry_admin: "Ministry Admin",
+      };
+      return roles[this.role] || "User";
+    },
   },
   methods: {
     logout() {
       this.dialog = true;
     },
-    moveMinistry() {
-      this.$router.push(`/ministry/department/${this.id}`);
-    },
-    moveRarul() {
-      this.$router.push(
-        `/rural/department/departmentType/data?id=${this.id}&pid=${this.pid}`
-      );
+    goToProfile() {
+      this.$router.push("/profile");
     },
     confirmLogout() {
-      this.$cookies.remove("name");
-      this.$cookies.remove("lastName");
-      this.$cookies.remove("phone");
-      this.$cookies.remove("role");
-      this.$cookies.remove("userId");
-      this.$cookies.remove("email");
-      this.$cookies.remove("profile");
-      this.$cookies.remove("title");
-      this.$cookies.remove("token");
-      this.$cookies.remove("pid");
+      ["name", "role", "userId", "token", "profile"].forEach((c) =>
+        this.$cookies.remove(c)
+      );
       this.$router.push("/login");
     },
   },
@@ -518,8 +371,71 @@ export default {
 </script>
 
 <style>
-* {
-  font-family: "Noto Sans Lao Looped", sans-serif;
-  /* font-size:40px */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --sidebar-bg: #00271d;
+  --panel-bg: #f8fafc;
+  --v-primary-base: #02a275 !important;
+}
+
+.app-background {
+  background-color: var(--panel-bg) !important;
+  font-family: "Inter", sans-serif !important;
+}
+
+.sidebar-dark {
+  background-color: var(--sidebar-bg) !important;
+  border-right: none !important;
+}
+.sidebar-item {
+  color: #c4d0cd !important;
+  margin-bottom: 4px !important;
+  transition: all 0.2s;
+}
+.sidebar-item:hover {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  color: white !important;
+}
+
+.sidebar-active {
+  background-color: white !important;
+  color: #00271d !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+}
+
+.sidebar-active .v-icon {
+  color: #00271d !important;
+}
+.sidebar-group >>> .v-list-group__header__prepend-icon .v-icon {
+  color: #c4d0cd !important;
+}
+.v-list-group--active >>> .v-list-group__header__prepend-icon .v-icon {
+  color: white !important;
+}
+.v-list-group--active >>> .v-list-item__title {
+  color: white !important;
+}
+
+.header-border {
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+.search-bar .v-input__slot {
+  box-shadow: none !important;
+  border: 1px solid #e2e8f0 !important;
+}
+.opacity-6 {
+  opacity: 0.6;
+}
+.shadow-2xl {
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+}
+.cursor-pointer {
+  cursor: pointer;
+}
+
+/* Custom Lao Font Support */
+.v-application {
+  font-family: "Inter", "Noto Sans Lao Looped", sans-serif !important;
 }
 </style>
