@@ -95,7 +95,7 @@ onMounted(() => {
 
     <div class="overflow-x-auto">
       <table class="min-w-full divide-y divide-slate-200 text-sm">
-        <thead class="bg-slate-50/80 text-xs font-semibold uppercase tracking-wide text-slate-500">
+        <thead class="bg-gradient-to-r from-[#0F766E] to-[#0D9488] text-xs font-semibold tracking-wide text-white print:bg-none print:bg-slate-100 print:text-black">
           <tr>
             <th class="px-4 py-3.5 text-left w-16">ລ/ດ</th>
             <th class="px-4 py-3.5 text-left">ຊື່ແຂວງ, ນະຄອນຫຼວງ</th>

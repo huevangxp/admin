@@ -29,7 +29,7 @@
 
     <div class="overflow-x-auto">
       <table class="w-full border-collapse border border-slate-300 text-sm">
-        <thead class="bg-slate-50 text-slate-800">
+        <thead class="bg-gradient-to-r from-[#0F766E] to-[#0D9488] text-white print:bg-none print:bg-slate-100 print:text-black">
           <tr>
             <th class="border border-slate-300 px-3 py-3 text-center font-semibold">ລ/ດ</th>
             <th class="border border-slate-300 px-3 py-3 text-left font-semibold min-w-[220px]">ຊື່ສໍານັກງານອົງການ</th>

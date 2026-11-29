@@ -2,6 +2,7 @@
 const api = useApi()
 const router = useRouter()
 const provinceStore = useProvinceStore()
+const { selectProvince } = useRuralNav()
 
 const search = ref('')
 const allRuralDepts = ref<any[]>([])
@@ -25,8 +26,24 @@ function getCityCount(provinceId: string | number): number {
   return allCities.value.filter(c => c.province_id == provinceId).length
 }
 
-function moveDepartment(id: string | number) {
-  router.push(`/rural/department/${id}`)
+async function moveDepartment(data: any) {
+  await selectProvince({
+    id: data.id,
+    pid: data.pid ?? data.id,
+    province_title: data.province_title,
+    profile: data.profile,
+  })
+  router.push(`/rural/department/${data.id}`)
+}
+
+async function moveCity(data: any) {
+  await selectProvince({
+    id: data.id,
+    pid: data.pid ?? data.id,
+    province_title: data.province_title,
+    profile: data.profile,
+  })
+  router.push(`/rural/city/data?id=${data.id}&pid=${data.pid ?? data.id}`)
 }
 
 onMounted(async () => {
@@ -71,7 +88,7 @@ onMounted(async () => {
         v-for="data in filteredProvinces"
         :key="data.id"
         class="tw-card group flex cursor-pointer flex-col overflow-hidden transition-all duration-200 hover:-translate-y-1 hover:border-teal-300 hover:shadow-lg"
-        @click="moveDepartment(data.id)"
+        @click="moveDepartment(data)"
       >
         <!-- Provincial Building Banner -->
         <div class="relative h-32 overflow-hidden bg-slate-900">
@@ -119,9 +136,23 @@ onMounted(async () => {
             </div>
           </div>
 
-          <div class="mt-4 flex items-center justify-center gap-1.5 rounded-xl bg-teal-50/70 py-2 text-xs font-semibold text-teal-700 transition group-hover:bg-teal-600 group-hover:text-white">
-            <span>ເບິ່ງລາຍລະອຽດ</span>
-            <UiIcon name="mdi-arrow-right" size="16" />
+          <div class="mt-4 grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              class="flex items-center justify-center gap-1 rounded-xl bg-teal-50/80 py-2 text-xs font-semibold text-teal-700 transition hover:bg-teal-600 hover:text-white cursor-pointer"
+              @click.stop="moveDepartment(data)"
+            >
+              <UiIcon name="mdi-domain" size="15" />
+              <span>ພະແນກແຂວງ</span>
+            </button>
+            <button
+              type="button"
+              class="flex items-center justify-center gap-1 rounded-xl bg-sky-50/80 py-2 text-xs font-semibold text-sky-700 transition hover:bg-sky-600 hover:text-white cursor-pointer"
+              @click.stop="moveCity(data)"
+            >
+              <UiIcon name="mdi-city-variant-outline" size="15" />
+              <span>ເມືອງ</span>
+            </button>
           </div>
         </div>
       </article>

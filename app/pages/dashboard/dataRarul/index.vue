@@ -50,7 +50,7 @@ onMounted(() => {
 })
 
 function createCity(item: Record<string, any>) {
-  router.push(`/rural/city?id=${item.id}&pid=${item.pid}`)
+  router.push(`/rural/city/data?id=${item.id}&pid=${item.pid}`)
 }
 
 function moveCreateDepartment(item: Record<string, any>) {

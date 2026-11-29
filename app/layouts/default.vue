@@ -61,7 +61,6 @@ const superAdminItems: NavItem[] = [
     ],
   },
   { icon: 'mdi-bank-outline', title: 'ກົມຈັດຕັ້ງຂັ້ນສູນກາງ', to: '/ministry' },
-  { icon: 'mdi-home-city-outline', title: 'ກົມຈັດຕັ້ງຂັ້ນທ້ອງຖີ່ນ', to: '/rural' },
   {
     icon: 'mdi-file-chart-outline',
     title: 'ລາຍງານ',
@@ -217,19 +216,7 @@ function confirmLogout() {
 
       <!-- Navigation Menu -->
       <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1.5">
-        <!-- Quick Manage Data shortcuts for rural_admin & ministry_admin -->
-        <UiTooltip v-if="role === 'rural_admin'" :text="sidebarCollapsed ? 'ຈັດການຂໍ້ມູນ' : ''" position="right" class="w-full">
-          <button
-            type="button"
-            class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition cursor-pointer"
-            :class="sidebarCollapsed ? 'justify-center' : ''"
-            @click="moveRural"
-          >
-            <UiIcon name="mdi-database-edit-outline" size="20" class="shrink-0 text-teal-400" />
-            <span v-if="!sidebarCollapsed" class="truncate">ຈັດການຂໍ້ມູນ</span>
-          </button>
-        </UiTooltip>
-
+        <!-- Quick Manage Data shortcut for ministry_admin -->
         <UiTooltip v-if="role === 'ministry_admin'" :text="sidebarCollapsed ? 'ຈັດການຂໍ້ມູນ' : ''" position="right" class="w-full">
           <button
             type="button"
@@ -241,6 +228,14 @@ function confirmLogout() {
             <span v-if="!sidebarCollapsed" class="truncate">ຈັດການຂໍ້ມູນ</span>
           </button>
         </UiTooltip>
+
+        <!-- Interactive Laos Provincial Hierarchy Sidebar Section (rural_admin) -->
+        <UiRuralSidebarNav
+          v-if="role === 'rural_admin'"
+          :collapsed="sidebarCollapsed"
+          @expand="sidebarCollapsed = false"
+          @navigate="mobileOpen = false"
+        />
 
         <template v-for="(item, i) in activeMenu" :key="i">
           <!-- Expandable Accordion Group -->
@@ -317,6 +312,14 @@ function confirmLogout() {
               <span v-if="!sidebarCollapsed" class="truncate">{{ item.title }}</span>
             </NuxtLink>
           </UiTooltip>
+
+          <!-- Interactive Laos Provincial Hierarchy Tree right after Ministry for super_admin -->
+          <UiRuralSidebarNav
+            v-if="role === 'super_admin' && item.to === '/ministry'"
+            :collapsed="sidebarCollapsed"
+            @expand="sidebarCollapsed = false"
+            @navigate="mobileOpen = false"
+          />
         </template>
       </nav>
 
@@ -464,6 +467,7 @@ function confirmLogout() {
       <!-- Main Page Content -->
       <main class="flex-1 p-4 sm:p-6 lg:p-8" @click="notifOpen = false">
         <div class="mx-auto w-full max-w-[1600px]">
+          <UiBreadcrumb v-if="route.path !== '/'" class="mb-5" />
           <slot />
         </div>
       </main>

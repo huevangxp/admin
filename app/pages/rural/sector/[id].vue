@@ -75,10 +75,19 @@ async function getData() {
   }
 }
 
+const { selectedDepartment } = useRuralNav()
+
 onMounted(() => {
   getDataAll()
-  getData()
 })
+
+watch(
+  id,
+  (newId) => {
+    if (newId) getData()
+  },
+  { immediate: true },
+)
 
 function openDeleteEm(empId: string | number) {
   sid.value = empId
@@ -178,8 +187,13 @@ async function createSector() {
 </script>
 
 <template>
-  <div class="space-y-6 p-4 sm:p-6">
-    <h1 class="text-2xl font-bold text-slate-800">ຈັດການຂໍ້ມູນຂອງຂະແໜງ</h1>
+  <div class="space-y-5">
+    <UiRuralFlowBar active="sector" />
+    <UiPageHeader
+      :title="selectedDepartment?.title ? `ຈັດການຂະແໜງ — ${selectedDepartment.title}` : 'ຈັດການຂໍ້ມູນຂອງຂະແໜງ'"
+      subtitle="Provincial Department Sectors — ຈັດການຂະແໜງ ແລະ ພະນັກງານ"
+      icon="mdi-file-tree-outline"
+    />
 
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div class="relative w-full sm:max-w-sm">

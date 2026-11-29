@@ -9,17 +9,19 @@ withDefaults(defineProps<{
   subtitle?: string
   icon?: string
   breadcrumbs?: BreadcrumbItem[]
+  showBreadcrumbs?: boolean
 }>(), {
   subtitle: '',
   icon: 'mdi-view-dashboard-outline',
   breadcrumbs: () => [],
+  showBreadcrumbs: false,
 })
 </script>
 
 <template>
   <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
     <div class="min-w-0">
-      <nav v-if="breadcrumbs.length" class="mb-1.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
+      <nav v-if="showBreadcrumbs && breadcrumbs.length" class="mb-1.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
         <NuxtLink to="/" class="inline-flex items-center gap-1 hover:text-primary transition">
           <UiIcon name="mdi-home-outline" size="14" />
           <span>ໜ້າຫຼັກ</span>

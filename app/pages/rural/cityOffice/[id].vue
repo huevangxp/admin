@@ -60,10 +60,16 @@ async function getCity() {
   }
 }
 
-onMounted(() => {
-  seleteData()
-  getCity()
-})
+const { selectedDepartment, selectOffice } = useRuralNav()
+
+watch(
+  [id, pid],
+  async () => {
+    if (id.value) await seleteData()
+    if (pid.value) await getCity()
+  },
+  { immediate: true },
+)
 
 function updateEm(emId: string | number) {
   router.push(`/rural/cityOffice/update/${emId}`)
@@ -166,13 +172,19 @@ async function createOffice() {
 }
 
 function moveToCityOffice(_event: Event, { item: row }: { item: any }) {
+  selectOffice({ id: row.id, title: row.title, office_title: row.office_title })
   router.push(`/rural/cityUnit/${row.id}`)
 }
 </script>
 
 <template>
-  <div class="space-y-6 p-4 sm:p-6">
-    <h1 class="text-2xl font-bold text-slate-800">ຈັດການຂໍ້ມູນຂອງຫ້ອງການ</h1>
+  <div class="space-y-5">
+    <UiRuralFlowBar active="cityOffice" />
+    <UiPageHeader
+      :title="selectedDepartment?.title ? `ຫ້ອງການເມືອງ — ${selectedDepartment.title}` : 'ຈັດການຂໍ້ມູນຂອງຫ້ອງການ'"
+      subtitle="District / City Offices — ຈັດການຫ້ອງການເມືອງ ແລະ ສະມາຊິກ"
+      icon="mdi-office-building-marker-outline"
+    />
 
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div class="relative w-full sm:max-w-sm">

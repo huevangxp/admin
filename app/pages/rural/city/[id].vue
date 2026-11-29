@@ -44,9 +44,18 @@ async function fetchDistricts() {
   }
 }
 
-onMounted(() => {
-  fetchDistricts()
-})
+const { selectedProvince, selectProvinceById } = useRuralNav()
+
+watch(
+  [id, pid],
+  async ([newId]) => {
+    if (newId) {
+      await selectProvinceById(String(newId))
+      await fetchDistricts()
+    }
+  },
+  { immediate: true },
+)
 
 function openDelete(item: Record<string, any>) {
   cityData.value = item
@@ -114,8 +123,13 @@ async function getCity() {
 </script>
 
 <template>
-  <div class="space-y-6 p-4 sm:p-6">
-    <h1 class="text-2xl font-bold text-slate-800">ຈັດການຂໍ້ມູນຂອງເມືອງ</h1>
+  <div class="space-y-5">
+    <UiRuralFlowBar active="city" />
+    <UiPageHeader
+      :title="selectedProvince?.province_title ? `ຈັດການຂໍ້ມູນເມືອງ — ${selectedProvince.province_title}` : 'ຈັດການຂໍ້ມູນຂອງເມືອງ'"
+      subtitle="Cities &amp; Districts Management — ຈັດການເມືອງພາຍໃນແຂວງ"
+      icon="mdi-city-variant-outline"
+    />
 
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div class="relative w-full sm:max-w-sm">

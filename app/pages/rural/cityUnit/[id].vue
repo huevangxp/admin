@@ -56,10 +56,19 @@ async function getDataAll() {
   }
 }
 
+const { selectedOffice } = useRuralNav()
+
 onMounted(() => {
-  getUnit()
   getDataAll()
 })
+
+watch(
+  id,
+  (newId) => {
+    if (newId) getUnit()
+  },
+  { immediate: true },
+)
 
 function openDeleteEm(emId: string | number) {
   uid.value = emId
@@ -159,8 +168,13 @@ async function deleteUnit() {
 </script>
 
 <template>
-  <div class="space-y-6 p-4 sm:p-6">
-    <h1 class="text-2xl font-bold text-slate-800">ຈັດການຂໍ້ມູນຂອງໜ່ວຍງານ</h1>
+  <div class="space-y-5">
+    <UiRuralFlowBar active="cityUnit" />
+    <UiPageHeader
+      :title="selectedOffice?.title ? `ຈັດການໜ່ວຍງານ — ${selectedOffice.title}` : 'ຈັດການຂໍ້ມູນຂອງໜ່ວຍງານ'"
+      subtitle="District Office Units — ຈັດການໜ່ວຍງານຂັ້ນເມືອງ"
+      icon="mdi-lan"
+    />
 
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div class="relative w-full sm:max-w-sm">
