@@ -37,6 +37,15 @@ const breadcrumbs = computed<Crumb[]>(() => {
     return list
   }
 
+  if (root === 'employee') {
+    const queryTable = route.query.tableName ? String(route.query.tableName) : ''
+    if (queryTable) list.push({ label: queryTable })
+    if (second === 'create') list.push({ label: 'ເພີ່ມສະມາຊິກໃໝ່' })
+    else if (second === 'update') list.push({ label: 'ແກ້ໄຂຂໍ້ມູນສະມາຊິກ' })
+    else list.push({ label: 'ສະມາຊິກ' })
+    return list
+  }
+
   // Dashboard / Super Admin routes
   if (root === 'dashboard') {
     const map: Record<string, { group?: string; label: string; baseTo: string }> = {
@@ -44,6 +53,7 @@ const breadcrumbs = computed<Crumb[]>(() => {
       dataRarul: { group: 'ຂໍ້ມູນພື້ນຖານ', label: 'ຂໍ້ມູນແຂວງ', baseTo: '/dashboard/dataRarul' },
       role: { group: 'ຂໍ້ມູນພື້ນຖານ', label: 'ຂໍ້ມູນສິດ', baseTo: '/dashboard/role' },
       create: { group: 'ສິດທິການໃຊ້ລະບົບ', label: 'Super Admin', baseTo: '/dashboard/create' },
+      createSuperAdmin: { group: 'ສິດທິການໃຊ້ລະບົບ', label: 'ສ້າງ Super Admin', baseTo: '/dashboard/create' },
       updateSuperAdmin: { group: 'ສິດທິການໃຊ້ລະບົບ', label: 'ແກ້ໄຂ Super Admin', baseTo: '/dashboard/create' },
       adminMinistry: { group: 'ສິດທິການໃຊ້ລະບົບ', label: 'Admin ສູນກາງ', baseTo: '/dashboard/adminMinistry' },
       adminRarul: { group: 'ສິດທິການໃຊ້ລະບົບ', label: 'Admin ທ້ອງຖີ່ນ', baseTo: '/dashboard/adminRarul' },
@@ -62,6 +72,12 @@ const breadcrumbs = computed<Crumb[]>(() => {
     const entry = second ? map[second] : undefined
     if (entry?.group) {
       list.push({ label: entry.group })
+    }
+
+    if (second === 'createSuperAdmin') {
+      list.push({ label: 'Super Admin', to: '/dashboard/create' })
+      list.push({ label: 'ສ້າງໃໝ່' })
+      return list
     }
 
     if (second === 'updateSuperAdmin') {

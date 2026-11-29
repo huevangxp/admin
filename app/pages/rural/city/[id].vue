@@ -18,6 +18,11 @@ const cityData = ref<Record<string, any>>({})
 const role = useCookie<string | null>('role')
 const city = ref<any[]>([])
 const getCityData = ref<any[]>([])
+const empModal = ref(false)
+const empEntityId = ref<string | number>('')
+const empEntityTitle = ref('')
+
+const canManage = computed(() => role.value === 'super_admin' || role.value === 'rural_admin')
 
 const headers: DataTableHeader[] = [
   {
@@ -28,8 +33,23 @@ const headers: DataTableHeader[] = [
   },
   { title: 'ເມືອງ', key: 'title' },
   { title: 'ວັນທີ່ສ້າງ', key: 'created_at' },
-  { title: 'ຈັດການ', key: 'actions' },
+  { title: 'ຈັດການສະມາຊິກ', key: 'employee', align: 'center', sortable: false },
+  { title: 'ຈັດການ', key: 'actions', align: 'center', sortable: false },
 ]
+
+function openEmployees(item: Record<string, any>, mode: 'list' | 'create' = 'list') {
+  const name = item.title || item.district_title || ''
+  if (mode === 'create') {
+    router.push({
+      path: '/employee/create',
+      query: { entityId: String(item.id), level: '7', tableName: 'ຂັ້ນເມືອງ', title: name },
+    })
+    return
+  }
+  empEntityId.value = item.id
+  empEntityTitle.value = name
+  empModal.value = true
+}
 
 const id = computed(() => route.query.id)
 const pid = computed(() => route.query.pid)
@@ -151,7 +171,7 @@ async function getCity() {
           ຍົກເລິກ
         </button>
         <button
-          v-if="role === 'super_admin'"
+          v-if="role === 'super_admin' || role === 'rural_admin'"
           type="button"
           class="tw-btn-outline"
           @click="getCity"
@@ -180,8 +200,31 @@ async function getCity() {
         <div>{{ formatDate(item.created_at) }}</div>
       </template>
 
+      <template #item.employee="{ item }">
+        <div class="flex items-center justify-center gap-1" @click.stop>
+          <UiTooltip text="ເບິ່ງສະມາຊິກ" position="bottom">
+            <button
+              type="button"
+              class="tw-btn-icon text-teal-600 hover:bg-teal-50"
+              @click="openEmployees(item, 'list')"
+            >
+              <UiIcon name="mdi-account-group" size="20" />
+            </button>
+          </UiTooltip>
+          <UiTooltip v-if="canManage" text="ເພີ່ມສະມາຊິກ" position="bottom">
+            <button
+              type="button"
+              class="tw-btn-icon text-primary hover:bg-primary/10"
+              @click="openEmployees(item, 'create')"
+            >
+              <UiIcon name="mdi-account-multiple-plus" size="20" />
+            </button>
+          </UiTooltip>
+        </div>
+      </template>
+
       <template #item.actions="{ item }">
-        <div v-if="role === 'super_admin'" class="flex items-center gap-1">
+        <div v-if="canManage" class="flex items-center justify-center gap-1">
           <UiTooltip text="ລືບ" position="bottom">
             <button
               type="button"
@@ -265,5 +308,14 @@ async function getCity() {
         </button>
       </div>
     </UiModal>
+
+    <UiEmployeeManagerModal
+      v-model="empModal"
+      :entity-id="empEntityId"
+      :entity-title="empEntityTitle"
+      level="7"
+      table-name="ຂັ້ນເມືອງ"
+      :can-manage="canManage"
+    />
   </div>
 </template>

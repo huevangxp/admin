@@ -81,8 +81,14 @@ async function updateAdmin() {
 <template>
   <div class="min-h-screen py-8 px-4">
     <form class="tw-card mx-auto max-w-[800px] overflow-hidden" @submit.prevent="updateAdmin()">
-      <div class="border-b border-slate-200 px-6 py-4">
-        <h1 class="text-lg font-bold text-slate-800">ສ້າງສະມາຊິກ</h1>
+      <div class="flex items-center gap-3 bg-gradient-to-r from-[#0F766E] to-[#0D9488] px-6 py-4 text-white">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15">
+          <UiIcon name="mdi-shield-crown-outline" size="22" color="text-white" />
+        </div>
+        <div>
+          <h1 class="text-base font-bold">ແກ້ໄຂຂໍ້ມູນ Super Admin</h1>
+          <p class="text-xs text-teal-100">Update Administrator Account</p>
+        </div>
       </div>
 
       <div class="p-6 space-y-6">
@@ -123,7 +129,7 @@ async function updateAdmin() {
             <input v-model="user.email" type="email" placeholder="ອີເມວ" class="tw-input">
           </div>
           <div>
-            <label class="tw-label">ສິບ</label>
+            <label class="tw-label">ສິດ</label>
             <select v-model="user.role" class="tw-input">
               <option value="" disabled>ເລືອກສິດ</option>
               <option v-for="opt in items" :key="opt.id" :value="opt.text">

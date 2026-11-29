@@ -2,6 +2,7 @@
 import type { DataTableHeader } from '~/types'
 
 const route = useRoute()
+const router = useRouter()
 const api = useApi()
 const toast = useToast()
 
@@ -17,6 +18,9 @@ const doId = ref<string | number>('')
 const search = ref('')
 const departmentDO = ref<any[]>([])
 const department_organization_title = ref('')
+const empModal = ref(false)
+const empEntityId = ref<string | number>('')
+const empEntityTitle = ref('')
 
 const dessertHeaders: DataTableHeader[] = [
   {
@@ -26,8 +30,22 @@ const dessertHeaders: DataTableHeader[] = [
     key: 'idx',
   },
   { title: 'ຊື່ພະແນກ', key: 'title' },
-  { title: 'ຈັດການ', key: 'actions', sortable: false },
+  { title: 'ຈັດການສະມາຊິກ', key: 'employee', align: 'center', sortable: false },
+  { title: 'ຈັດການ', key: 'actions', align: 'center', sortable: false },
 ]
+
+function openEmployees(item: Record<string, any>, mode: 'list' | 'create' = 'list') {
+  if (mode === 'create') {
+    router.push({
+      path: '/employee/create',
+      query: { entityId: String(item.id), level: '6', tableName: 'ພະແນກແຂວງ', title: item.title || '' },
+    })
+    return
+  }
+  empEntityId.value = item.id
+  empEntityTitle.value = item.title || ''
+  empModal.value = true
+}
 
 const id = computed(() => route.params.id)
 
@@ -144,8 +162,30 @@ async function createDO() {
       <template #item.idx="{ index }">
         <span>{{ index + 1 }}</span>
       </template>
+      <template #item.employee="{ item }">
+        <div class="flex items-center justify-center gap-1" @click.stop>
+          <UiTooltip text="ເບິ່ງສະມາຊິກ" position="bottom">
+            <button
+              type="button"
+              class="tw-btn-icon text-teal-600 hover:bg-teal-50"
+              @click="openEmployees(item, 'list')"
+            >
+              <UiIcon name="mdi-account-group" size="20" />
+            </button>
+          </UiTooltip>
+          <UiTooltip text="ເພີ່ມສະມາຊິກ" position="bottom">
+            <button
+              type="button"
+              class="tw-btn-icon text-primary hover:bg-primary/10"
+              @click="openEmployees(item, 'create')"
+            >
+              <UiIcon name="mdi-account-multiple-plus" size="20" />
+            </button>
+          </UiTooltip>
+        </div>
+      </template>
       <template #item.actions="{ item }">
-        <div class="flex items-center gap-1">
+        <div class="flex items-center justify-center gap-1">
           <UiTooltip text="ລືບຂໍ້ມູນ" position="bottom">
             <button
               type="button"
@@ -231,5 +271,14 @@ async function createDO() {
         </button>
       </div>
     </UiModal>
+
+    <UiEmployeeManagerModal
+      v-model="empModal"
+      :entity-id="empEntityId"
+      :entity-title="empEntityTitle"
+      level="6"
+      table-name="ພະແນກແຂວງ"
+      :can-manage="true"
+    />
   </div>
 </template>

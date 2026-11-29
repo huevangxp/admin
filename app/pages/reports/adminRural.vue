@@ -47,6 +47,7 @@
 
     <UiDataTable
       :headers="headers"
+      plain-header
       :items="department?.rows || []"
       :search="search"
       :items-per-page="10"

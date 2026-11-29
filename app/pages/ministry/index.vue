@@ -3,6 +3,7 @@ import type { MinistryRecord, PaginatedResponse } from '~/types'
 
 const api = useApi()
 const router = useRouter()
+const role = useCookie<string | null>('role')
 
 const ministry = ref<MinistryRecord[]>([])
 const ministry2 = ref<MinistryRecord[]>([])
@@ -10,6 +11,17 @@ const allDepartmentOga = ref<any[]>([])
 const allEmployee = ref<any[]>([])
 const loading = ref(true)
 const search = ref('')
+const empModal = ref(false)
+const empEntityId = ref<string | number>('')
+const empEntityTitle = ref('')
+
+const canManage = computed(() => role.value === 'super_admin' || role.value === 'ministry_admin')
+
+function openEmployees(data: MinistryRecord) {
+  empEntityId.value = data.id
+  empEntityTitle.value = data.ministry_title || ''
+  empModal.value = true
+}
 
 const EQUIVALENT_TITLES = [
   'ທະນາຄານແຫ່ງສປປລາວ',
@@ -27,7 +39,9 @@ function getDeptCount(ministryId: string | number): number {
 
 function getEmployeeCount(ministryId: string | number): number {
   const deptIds = new Set(allDepartmentOga.value.filter(d => d.ministry_id == ministryId).map(d => d.id))
-  return allEmployee.value.filter(e => deptIds.has(e.from_db_id)).length
+  return allEmployee.value.filter(
+    e => deptIds.has(e.from_db_id) || (e.from_db_id == ministryId && e.table_name === 'ກະຊວງ'),
+  ).length
 }
 
 const filteredMinistry = computed(() => {
@@ -163,9 +177,23 @@ onMounted(() => {
                 </div>
               </div>
 
-              <div class="mt-4 flex items-center justify-center gap-1.5 rounded-xl bg-teal-50/70 py-2 text-xs font-semibold text-teal-700 transition group-hover:bg-teal-600 group-hover:text-white">
-                <span>ເບິ່ງລາຍລະອຽດ</span>
-                <UiIcon name="mdi-arrow-right" size="16" />
+              <div class="mt-4 grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  class="flex items-center justify-center gap-1 rounded-xl bg-teal-50/80 py-2 text-xs font-semibold text-teal-700 transition hover:bg-teal-600 hover:text-white cursor-pointer"
+                  @click.stop="moveDepartment(data.id)"
+                >
+                  <span>ເບິ່ງກົມ</span>
+                  <UiIcon name="mdi-arrow-right" size="15" />
+                </button>
+                <button
+                  type="button"
+                  class="flex items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white py-2 text-xs font-semibold text-slate-700 transition hover:border-teal-300 hover:bg-teal-50 hover:text-teal-700 cursor-pointer"
+                  @click.stop="openEmployees(data)"
+                >
+                  <UiIcon name="mdi-account-group-outline" size="15" />
+                  <span>ສະມາຊິກ</span>
+                </button>
               </div>
             </div>
           </article>
@@ -235,14 +263,38 @@ onMounted(() => {
                 </div>
               </div>
 
-              <div class="mt-4 flex items-center justify-center gap-1.5 rounded-xl bg-sky-50/80 py-2 text-xs font-semibold text-sky-700 transition group-hover:bg-sky-600 group-hover:text-white">
-                <span>ເບິ່ງລາຍລະອຽດ</span>
-                <UiIcon name="mdi-arrow-right" size="16" />
+              <div class="mt-4 grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  class="flex items-center justify-center gap-1 rounded-xl bg-sky-50/80 py-2 text-xs font-semibold text-sky-700 transition hover:bg-sky-600 hover:text-white cursor-pointer"
+                  @click.stop="moveDepartment(data.id)"
+                >
+                  <span>ເບິ່ງກົມ</span>
+                  <UiIcon name="mdi-arrow-right" size="15" />
+                </button>
+                <button
+                  type="button"
+                  class="flex items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white py-2 text-xs font-semibold text-slate-700 transition hover:border-sky-300 hover:bg-sky-50 hover:text-sky-700 cursor-pointer"
+                  @click.stop="openEmployees(data)"
+                >
+                  <UiIcon name="mdi-account-group-outline" size="15" />
+                  <span>ສະມາຊິກ</span>
+                </button>
               </div>
             </div>
           </article>
         </div>
       </section>
     </template>
+
+    <UiEmployeeManagerModal
+      v-model="empModal"
+      :entity-id="empEntityId"
+      :entity-title="empEntityTitle"
+      level="0"
+      table-name="ກະຊວງ"
+      :can-manage="canManage"
+      @changed="getData"
+    />
   </div>
 </template>

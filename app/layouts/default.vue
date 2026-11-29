@@ -105,6 +105,18 @@ const notifications = computed(() => [
   },
 ])
 
+const hasCustomFlowBar = computed(() => {
+  const p = route.path.replace(/\/+$/, '')
+  return (
+    /^\/rural\/department\/[^/]+$/.test(p)
+    || /^\/rural\/department\/departmentType\/[^/]+$/.test(p)
+    || /^\/rural\/city\/[^/]+$/.test(p)
+    || /^\/rural\/cityOffice\/[^/]+$/.test(p)
+    || /^\/rural\/sector\/[^/]+$/.test(p)
+    || /^\/rural\/cityUnit\/[^/]+$/.test(p)
+  )
+})
+
 function isActive(to?: string) {
   if (!to) return false
   if (to === '/') return route.path === '/'
@@ -139,11 +151,6 @@ function toggleGroup(groupTitle: string) {
 
 function moveMinistry() {
   router.push(`/ministry/department/${id.value}`)
-  mobileOpen.value = false
-}
-
-function moveRural() {
-  router.push(`/rural/department/departmentType/data?id=${id.value}&pid=${pid.value}`)
   mobileOpen.value = false
 }
 
@@ -467,7 +474,7 @@ function confirmLogout() {
       <!-- Main Page Content -->
       <main class="flex-1 p-4 sm:p-6 lg:p-8" @click="notifOpen = false">
         <div class="mx-auto w-full max-w-[1600px]">
-          <UiBreadcrumb v-if="route.path !== '/'" class="mb-5" />
+          <UiBreadcrumb v-if="route.path !== '/' && !hasCustomFlowBar" class="mb-5" />
           <slot />
         </div>
       </main>

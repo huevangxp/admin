@@ -196,7 +196,7 @@ async function deleteUnit() {
           ຍົກເລິກ
         </button>
         <button
-          v-if="role == 'rural_admin'"
+          v-if="role === 'rural_admin' || role === 'super_admin'"
           type="button"
           class="tw-btn-outline"
           @click="dialog = true"
@@ -222,7 +222,7 @@ async function deleteUnit() {
       </template>
 
       <template #item.actions="{ item }">
-        <div v-if="role == 'rural_admin'" class="flex items-center gap-1">
+        <div v-if="role === 'rural_admin' || role === 'super_admin'" class="flex items-center gap-1">
           <UiTooltip text="ລືບ" position="bottom">
             <button
               type="button"
@@ -255,7 +255,7 @@ async function deleteUnit() {
               <UiIcon name="mdi-account-group" size="18" />
             </button>
           </UiTooltip>
-          <UiTooltip v-if="role === 'rural_admin'" text="ສ້າງສະມາຊິກ" position="bottom">
+          <UiTooltip v-if="role === 'rural_admin' || role === 'super_admin'" text="ສ້າງສະມາຊິກ" position="bottom">
             <button
               type="button"
               class="tw-btn-icon text-green-600 hover:bg-green-50"

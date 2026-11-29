@@ -8,12 +8,18 @@ const toast = useToast()
 const { selectedProvince, selectProvinceById, selectDepartment } = useRuralNav()
 
 const title = useCookie<string | null>('title')
+const role = useCookie<string | null>('role')
 const expanded = ref<any[]>([])
 const dialog = ref(false)
+const deleteDialog = ref(false)
+const deleteId = ref<string | number>('')
 const titleName = ref('')
 const search = ref('')
 const loading = ref(false)
 const provinceDepartment = ref<{ rows?: any[] }>({})
+const empModal = ref(false)
+const empEntityId = ref<string | number>('')
+const empEntityTitle = ref('')
 
 const dessertHeaders: DataTableHeader[] = [
   {
@@ -23,12 +29,28 @@ const dessertHeaders: DataTableHeader[] = [
     key: 'idx',
   },
   { title: 'ຊື່ພະແນກ', key: 'title' },
-  { title: 'ຈັດການຂໍ້ມູນຍ່ອຍ', key: 'actions', align: 'center' },
+  { title: 'ຂໍ້ມູນຍ່ອຍ', key: 'subnav', align: 'center', sortable: false },
+  { title: 'ຈັດການສະມາຊິກ', key: 'employee', align: 'center', sortable: false },
+  { title: 'ຈັດການ', key: 'actions', align: 'center', sortable: false },
 ]
+
+function openEmployees(item: any, mode: 'list' | 'create' = 'list') {
+  if (mode === 'create') {
+    router.push({
+      path: '/employee/create',
+      query: { entityId: String(item.id), level: '6', tableName: 'ພະແນກແຂວງ', title: item.title || '' },
+    })
+    return
+  }
+  empEntityId.value = item.id
+  empEntityTitle.value = item.title || ''
+  empModal.value = true
+}
 
 const id = computed(() => String(route.params.id || ''))
 const activeProvincePid = computed(() => selectedProvince.value?.pid ?? selectedProvince.value?.id ?? id.value)
 const activeProvinceName = computed(() => selectedProvince.value?.province_title || title.value || '')
+const canManage = computed(() => role.value === 'super_admin' || role.value === 'rural_admin')
 
 async function fetchDepartment() {
   if (!id.value) return
@@ -70,6 +92,24 @@ function goCityOffice(item: any) {
   router.push(`/rural/cityOffice/data?id=${item.id}&pid=${item.pid ?? activeProvincePid.value}`)
 }
 
+function openDelete(item: any) {
+  deleteId.value = item.id
+  deleteDialog.value = true
+}
+
+async function confirmDelete() {
+  try {
+    await api.delete(`/delete-rural/${deleteId.value}`)
+    toast.success('ລຶບຂໍ້ມູນສຳເລັດ')
+    deleteDialog.value = false
+    await fetchDepartment()
+  }
+  catch (error) {
+    console.error(error)
+    toast.error('ບໍ່ສາມາດລຶບຂໍ້ມູນໄດ້')
+  }
+}
+
 async function createRuralDepartment() {
   if (!titleName.value.trim()) {
     toast.error('ກະລຸນາປ້ອນຊື່ພະແນກ')
@@ -109,7 +149,12 @@ async function createRuralDepartment() {
           <UiIcon name="mdi-city-variant-outline" size="18" />
           <span>ຈັດການເມືອງ</span>
         </NuxtLink>
-        <button type="button" class="tw-btn-primary" @click="dialog = true">
+        <button
+          v-if="canManage"
+          type="button"
+          class="tw-btn-primary"
+          @click="dialog = true"
+        >
           <UiIcon name="mdi-plus" size="18" />
           <span>ສ້າງພະແນກ</span>
         </button>
@@ -140,7 +185,8 @@ async function createRuralDepartment() {
       <template #item.idx="{ index }">
         <div>{{ index + 1 }}</div>
       </template>
-      <template #item.actions="{ item }">
+
+      <template #item.subnav="{ item }">
         <div class="flex items-center justify-center gap-2" @click.stop>
           <button
             type="button"
@@ -160,8 +206,55 @@ async function createRuralDepartment() {
           </button>
         </div>
       </template>
+
+      <template #item.employee="{ item }">
+        <div class="flex items-center justify-center gap-1" @click.stop>
+          <UiTooltip text="ເບິ່ງສະມາຊິກ" position="bottom">
+            <button
+              type="button"
+              class="tw-btn-icon text-teal-600 hover:bg-teal-50"
+              @click="openEmployees(item, 'list')"
+            >
+              <UiIcon name="mdi-account-group" size="20" />
+            </button>
+          </UiTooltip>
+          <UiTooltip v-if="canManage" text="ເພີ່ມສະມາຊິກ" position="bottom">
+            <button
+              type="button"
+              class="tw-btn-icon text-primary hover:bg-primary/10"
+              @click="openEmployees(item, 'create')"
+            >
+              <UiIcon name="mdi-account-multiple-plus" size="20" />
+            </button>
+          </UiTooltip>
+        </div>
+      </template>
+
+      <template #item.actions="{ item }">
+        <div v-if="canManage" class="flex items-center justify-center gap-1" @click.stop>
+          <UiTooltip text="ແກ້ໄຂຂໍ້ມູນ" position="bottom">
+            <button
+              type="button"
+              class="tw-btn-icon text-primary hover:bg-primary/10"
+              @click="router.push(`/dashboard/adminRarul/update/${item.id}`)"
+            >
+              <UiIcon name="mdi-pencil" size="18" />
+            </button>
+          </UiTooltip>
+          <UiTooltip text="ລຶບຂໍ້ມູນ" position="bottom">
+            <button
+              type="button"
+              class="tw-btn-icon text-red-600 hover:bg-red-50"
+              @click="openDelete(item)"
+            >
+              <UiIcon name="mdi-delete" size="18" />
+            </button>
+          </UiTooltip>
+        </div>
+      </template>
     </UiDataTable>
 
+    <!-- Create Provincial Department Modal -->
     <UiModal v-model="dialog" max-width="480px">
       <div class="bg-gradient-to-r from-[#0F766E] to-[#0D9488] px-5 py-4 text-base font-semibold text-white">
         ສ້າງພະແນກແຂວງ
@@ -187,5 +280,32 @@ async function createRuralDepartment() {
         </div>
       </form>
     </UiModal>
+
+    <!-- Delete Confirmation Modal -->
+    <UiModal v-model="deleteDialog" max-width="440px" :persistent="true">
+      <div class="bg-red-600 px-5 py-4 text-base font-semibold text-white">
+        ຢືນຢັນການລຶບຂໍ້ມູນ
+      </div>
+      <div class="px-6 py-7 text-center text-sm text-slate-700">
+        ທ່ານຕ້ອງການລຶບພະແນກນີ້ບໍ່?
+      </div>
+      <div class="flex items-center justify-end gap-2 border-t border-slate-100 bg-slate-50 px-5 py-3.5">
+        <button type="button" class="tw-btn-ghost border border-slate-200" @click="deleteDialog = false">
+          ຍົກເລີກ
+        </button>
+        <button type="button" class="tw-btn-danger" @click="confirmDelete">
+          ລຶບຂໍ້ມູນ
+        </button>
+      </div>
+    </UiModal>
+
+    <UiEmployeeManagerModal
+      v-model="empModal"
+      :entity-id="empEntityId"
+      :entity-title="empEntityTitle"
+      level="6"
+      table-name="ພະແນກແຂວງ"
+      :can-manage="canManage"
+    />
   </div>
 </template>

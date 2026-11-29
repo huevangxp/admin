@@ -42,10 +42,19 @@ export default defineNuxtConfig({
     '@pinia/nuxt',
   ],
 
+  sourcemap: false,
+
   vite: {
     plugins: [
       tailwindcss(),
     ],
+    build: {
+      rolldownOptions: {
+        checks: {
+          pluginTimings: false,
+        },
+      },
+    },
   },
 
   devServer: {

@@ -17,6 +17,9 @@ const dataUdate = ref<Record<string, any>>({})
 const imageUrl = ref('')
 const loading = ref(false)
 const dialogUdate = ref(false)
+const empModal = ref(false)
+const empEntityId = ref<string | number>('')
+const empEntityTitle = ref('')
 
 const headers: DataTableHeader[] = [
   {
@@ -26,11 +29,25 @@ const headers: DataTableHeader[] = [
     key: 'idx',
   },
   { title: 'ຮູບພາບ', key: 'profile' },
-  { title: 'ຊື່ກະຊວງ', key: 'province_title' },
+  { title: 'ຊື່ແຂວງ', key: 'province_title' },
   { title: 'ວັນທີສ້າງ', key: 'createdAt' },
-  { title: '', key: 'btn', sortable: false },
-  { title: '', key: 'actions', sortable: false },
+  { title: 'ຂໍ້ມູນຍ່ອຍ', key: 'btn', sortable: false },
+  { title: 'ຈັດການສະມາຊິກ', key: 'employee', align: 'center', sortable: false },
+  { title: 'ຈັດການ', key: 'actions', align: 'center', sortable: false },
 ]
+
+function openEmployees(item: Record<string, any>, mode: 'list' | 'create' = 'list') {
+  if (mode === 'create') {
+    router.push({
+      path: '/employee/create',
+      query: { entityId: String(item.id), level: '0', tableName: 'ແຂວງ', title: item.province_title || '' },
+    })
+    return
+  }
+  empEntityId.value = item.id
+  empEntityTitle.value = item.province_title || ''
+  empModal.value = true
+}
 
 const chooseProvince = computed(() => provinceStore.address)
 
@@ -214,8 +231,30 @@ async function deleteData() {
           </button>
         </div>
       </template>
+      <template #item.employee="{ item }">
+        <div class="flex items-center justify-center gap-1" @click.stop>
+          <UiTooltip text="ເບິ່ງສະມາຊິກ" position="bottom">
+            <button
+              type="button"
+              class="tw-btn-icon text-teal-600 hover:bg-teal-50"
+              @click="openEmployees(item, 'list')"
+            >
+              <UiIcon name="mdi-account-group" size="20" />
+            </button>
+          </UiTooltip>
+          <UiTooltip text="ເພີ່ມສະມາຊິກ" position="bottom">
+            <button
+              type="button"
+              class="tw-btn-icon text-primary hover:bg-primary/10"
+              @click="openEmployees(item, 'create')"
+            >
+              <UiIcon name="mdi-account-multiple-plus" size="20" />
+            </button>
+          </UiTooltip>
+        </div>
+      </template>
       <template #item.actions="{ item }">
-        <div class="flex items-center gap-1">
+        <div class="flex items-center justify-center gap-1">
           <button
             type="button"
             class="tw-btn-icon text-red-600 hover:bg-red-50"
@@ -343,5 +382,14 @@ async function deleteData() {
         </button>
       </div>
     </UiModal>
+
+    <UiEmployeeManagerModal
+      v-model="empModal"
+      :entity-id="empEntityId"
+      :entity-title="empEntityTitle"
+      level="0"
+      table-name="ແຂວງ"
+      :can-manage="true"
+    />
   </div>
 </template>

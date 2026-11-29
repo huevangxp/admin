@@ -25,5 +25,16 @@
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "vue-tsc": "^3.3.14"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@parcel/watcher",
+      "esbuild"
+    ],
+    "peerDependencyRules": {
+      "allowedVersions": {
+        "rolldown": "*"
+      }
+    }
   }
 }

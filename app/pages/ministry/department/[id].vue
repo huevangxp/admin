@@ -224,7 +224,7 @@ onMounted(() => {
         </button>
 
         <button
-          v-if="role === 'ministry_admin'"
+          v-if="role === 'ministry_admin' || role === 'super_admin'"
           type="button"
           class="tw-btn-outline"
           @click="dialog = true"
@@ -253,7 +253,7 @@ onMounted(() => {
       </template>
 
       <template #item.actions="{ item }">
-        <div v-if="role === 'ministry_admin'" class="flex items-center gap-1">
+        <div v-if="role === 'ministry_admin' || role === 'super_admin'" class="flex items-center gap-1">
           <UiTooltip text="ລືບຂໍ້ມູນ" position="bottom">
             <button
               type="button"
@@ -289,7 +289,7 @@ onMounted(() => {
             </button>
           </UiTooltip>
 
-          <UiTooltip v-if="role === 'ministry_admin'" text="ສ້າງສະມາຊິກ" position="bottom">
+          <UiTooltip v-if="role === 'ministry_admin' || role === 'super_admin'" text="ສ້າງສະມາຊິກ" position="bottom">
             <button
               type="button"
               class="tw-btn-icon text-green-600 hover:bg-green-50"
@@ -348,7 +348,7 @@ onMounted(() => {
                   ທ່ານ {{ item.name }} {{ item.last_name }} ( {{ item.position }} )
                 </h3>
 
-                <div v-if="role === 'ministry_admin'" class="flex shrink-0 items-center gap-1">
+                <div v-if="role === 'ministry_admin' || role === 'super_admin'" class="flex shrink-0 items-center gap-1">
                   <UiTooltip text="ລຶບ" position="top">
                     <button
                       type="button"

@@ -73,7 +73,7 @@ async function updateData() {
 
 <template>
   <div class="p-4 sm:p-6">
-    <form class="mx-auto max-w-3xl" @submit.prevent="updateData">
+    <form class="w-full" @submit.prevent="updateData">
       <div class="tw-card overflow-hidden">
         <div class="border-b border-slate-200 px-6 py-4">
           <h1 class="text-lg font-semibold text-slate-800">ສ້າງສະມາຊິກ</h1>

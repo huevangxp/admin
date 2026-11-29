@@ -12,6 +12,7 @@ const props = withDefaults(defineProps<{
   itemKey?: string
   hideDefaultFooter?: boolean
   noDataText?: string
+  plainHeader?: boolean
 }>(), {
   items: () => [],
   search: '',
@@ -22,6 +23,7 @@ const props = withDefaults(defineProps<{
   itemKey: 'id',
   hideDefaultFooter: false,
   noDataText: 'ບໍ່ມີຂໍ້ມູນ',
+  plainHeader: false,
 })
 
 const emit = defineEmits<{
@@ -152,14 +154,24 @@ function alignClass(align?: string) {
 
     <div class="overflow-x-auto">
       <table class="min-w-full divide-y divide-slate-200/80 text-sm">
-        <thead class="bg-gradient-to-r from-[#0F766E] to-[#0D9488] text-white print:bg-none print:bg-slate-100 print:text-black">
+        <thead
+          :class="plainHeader
+            ? 'bg-white text-slate-900 border-b border-slate-200'
+            : 'bg-gradient-to-r from-[#0F766E] to-[#0D9488] text-white print:bg-none print:bg-slate-100 print:text-black'"
+        >
           <tr>
             <th v-if="showExpand" class="w-10 px-3 py-3.5" />
             <th
               v-for="header in headers"
               :key="header.key"
-              class="px-4 py-3.5 text-xs font-semibold tracking-wide text-white whitespace-nowrap select-none print:text-black"
-              :class="[alignClass(header.align), header.sortable !== false ? 'cursor-pointer hover:bg-white/10 transition-colors' : '']"
+              class="px-4 py-3.5 text-xs font-semibold tracking-wide whitespace-nowrap select-none print:text-black"
+              :class="[
+                alignClass(header.align),
+                plainHeader ? 'text-slate-900' : 'text-white',
+                header.sortable !== false
+                  ? (plainHeader ? 'cursor-pointer hover:bg-slate-50 transition-colors' : 'cursor-pointer hover:bg-white/10 transition-colors')
+                  : '',
+              ]"
               @click="toggleSort(header)"
             >
               <span class="inline-flex items-center gap-1">
@@ -168,7 +180,7 @@ function alignClass(align?: string) {
                   v-if="sortKey === header.key"
                   :name="sortDesc ? 'mdi-arrow-down' : 'mdi-arrow-up'"
                   size="14"
-                  color="text-white"
+                  :color="plainHeader ? 'text-primary' : 'text-white'"
                 />
               </span>
             </th>

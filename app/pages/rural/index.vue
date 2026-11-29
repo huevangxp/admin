@@ -3,10 +3,22 @@ const api = useApi()
 const router = useRouter()
 const provinceStore = useProvinceStore()
 const { selectProvince } = useRuralNav()
+const role = useCookie<string | null>('role')
 
 const search = ref('')
 const allRuralDepts = ref<any[]>([])
 const allCities = ref<any[]>([])
+const empModal = ref(false)
+const empEntityId = ref<string | number>('')
+const empEntityTitle = ref('')
+
+const canManage = computed(() => role.value === 'super_admin' || role.value === 'rural_admin')
+
+function openEmployees(data: any) {
+  empEntityId.value = data.id
+  empEntityTitle.value = data.province_title || ''
+  empModal.value = true
+}
 
 const province = computed(() => provinceStore.province)
 const loading = computed(() => provinceStore.loading)
@@ -154,8 +166,25 @@ onMounted(async () => {
               <span>ເມືອງ</span>
             </button>
           </div>
+          <button
+            type="button"
+            class="mt-2 flex w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white py-2 text-xs font-semibold text-slate-700 transition hover:border-teal-300 hover:bg-teal-50 hover:text-teal-700 cursor-pointer"
+            @click.stop="openEmployees(data)"
+          >
+            <UiIcon name="mdi-account-group-outline" size="15" />
+            <span>ສະມາຊິກ / ພະນັກງານ</span>
+          </button>
         </div>
       </article>
     </div>
+
+    <UiEmployeeManagerModal
+      v-model="empModal"
+      :entity-id="empEntityId"
+      :entity-title="empEntityTitle"
+      level="0"
+      table-name="ແຂວງ"
+      :can-manage="canManage"
+    />
   </div>
 </template>

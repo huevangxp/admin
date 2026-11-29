@@ -206,7 +206,7 @@ function moveToCityOffice(_event: Event, { item: row }: { item: any }) {
           ຍົກເລິກ
         </button>
         <button
-          v-if="role === 'rural_admin'"
+          v-if="role === 'rural_admin' || role === 'super_admin'"
           type="button"
           class="tw-btn-outline"
           @click="dialog = true"
@@ -233,7 +233,7 @@ function moveToCityOffice(_event: Event, { item: row }: { item: any }) {
       </template>
 
       <template #item.actions="{ item: row }">
-        <div v-if="role === 'rural_admin'" class="flex items-center gap-1">
+        <div v-if="role === 'rural_admin' || role === 'super_admin'" class="flex items-center gap-1">
           <UiTooltip text="ລຶບ" position="bottom">
             <button
               type="button"
@@ -266,7 +266,7 @@ function moveToCityOffice(_event: Event, { item: row }: { item: any }) {
               <UiIcon name="mdi-account-group" size="18" />
             </button>
           </UiTooltip>
-          <UiTooltip v-if="role === 'rural_admin'" text="ສ້າງສະມາຊິກ" position="bottom">
+          <UiTooltip v-if="role === 'rural_admin' || role === 'super_admin'" text="ສ້າງສະມາຊິກ" position="bottom">
             <button
               type="button"
               class="tw-btn-icon text-green-600 hover:bg-green-50"
@@ -390,7 +390,7 @@ function moveToCityOffice(_event: Event, { item: row }: { item: any }) {
                 <h3 class="text-lg font-bold text-slate-800">
                   ທ່ານ {{ emp.name }} {{ emp.last_name }} ( {{ emp.position }} )
                 </h3>
-                <div v-if="role === 'rural_admin'" class="flex items-center gap-1">
+                <div v-if="role === 'rural_admin' || role === 'super_admin'" class="flex items-center gap-1">
                   <UiTooltip text="ແກ້ໄຂ" position="top">
                     <button
                       type="button"
