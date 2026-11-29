@@ -67,6 +67,10 @@ typings/
 
 # nuxt.js build output
 .nuxt
+.output
+.nitro
+.cache
+.data
 
 # Nuxt generate
 dist
