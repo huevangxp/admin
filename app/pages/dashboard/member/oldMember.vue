@@ -64,29 +64,30 @@ function deleteData(id: string | number) {
 
 <template>
   <div class="space-y-6">
-    <h1 class="mt-4 text-2xl font-bold text-slate-800">
-      ຈັດການຂໍ້ມູນສະມາຊິກເກົ່າ
-      <span class="border-b border-slate-900 pb-0.5 text-primary">{{ title }}</span>
-    </h1>
-
-    <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-      <div class="relative w-full sm:max-w-sm">
-        <input
-          v-model="search"
-          type="text"
-          name="ຄົ້ນຫາ"
-          placeholder="ຄົ້ນຫາ"
-          class="tw-input pr-10"
-        >
-        <span class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-400">
-          <UiIcon name="mdi-magnify" size="18" />
-        </span>
-      </div>
-      <div class="flex justify-end">
+    <UiPageHeader
+      title="ຈັດການຂໍ້ມູນສະມາຊິກເກົ່າ"
+      :subtitle="title || ''"
+      icon="mdi-account-clock-outline"
+      :breadcrumbs="[{ label: 'ສະມາຊິກ', to: '/dashboard/member' }, { label: 'ສະມາຊິກເກົ່າ' }]"
+    >
+      <template #actions>
         <button type="button" class="tw-btn-danger px-8" @click="router.back()">
           ຍົກເລິກ
         </button>
-      </div>
+      </template>
+    </UiPageHeader>
+
+    <div class="relative w-full sm:max-w-sm">
+      <input
+        v-model="search"
+        type="text"
+        name="ຄົ້ນຫາ"
+        placeholder="ຄົ້ນຫາ"
+        class="tw-input pr-10"
+      >
+      <span class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-400">
+        <UiIcon name="mdi-magnify" size="18" />
+      </span>
     </div>
 
     <UiDataTable

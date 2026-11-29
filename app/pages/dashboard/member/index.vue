@@ -64,25 +64,13 @@ function deleteData(id: string | number) {
 
 <template>
   <div class="space-y-6">
-    <h1 class="mt-4 text-2xl font-bold text-slate-800">
-      ຈັດການຂໍ້ມູນສະມາຊິກທັງໜົດ
-      <span class="border-b border-slate-900 pb-0.5 text-primary">{{ title }}</span>
-    </h1>
-
-    <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-      <div class="relative w-full sm:max-w-sm">
-        <input
-          v-model="search"
-          type="text"
-          name="ຄົ້ນຫາ"
-          placeholder="ຄົ້ນຫາ"
-          class="tw-input pr-10"
-        >
-        <span class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-400">
-          <UiIcon name="mdi-magnify" size="18" />
-        </span>
-      </div>
-      <div class="flex flex-wrap items-center justify-end gap-2">
+    <UiPageHeader
+      title="ຈັດການຂໍ້ມູນສະມາຊິກທັງໜົດ"
+      :subtitle="title || ''"
+      icon="mdi-account-group-outline"
+      :breadcrumbs="[{ label: 'ສະມາຊິກ' }, { label: 'ຈັດການສະມາຊິກ' }]"
+    >
+      <template #actions>
         <NuxtLink to="/dashboard/member/create" class="tw-btn-outline">
           ສ້າງສະມາຊິກ
         </NuxtLink>
@@ -92,7 +80,20 @@ function deleteData(id: string | number) {
         >
           ເບີ່ງສະມາຊິກເກົ່າ
         </NuxtLink>
-      </div>
+      </template>
+    </UiPageHeader>
+
+    <div class="relative w-full sm:max-w-sm">
+      <input
+        v-model="search"
+        type="text"
+        name="ຄົ້ນຫາ"
+        placeholder="ຄົ້ນຫາ"
+        class="tw-input pr-10"
+      >
+      <span class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-400">
+        <UiIcon name="mdi-magnify" size="18" />
+      </span>
     </div>
 
     <UiDataTable

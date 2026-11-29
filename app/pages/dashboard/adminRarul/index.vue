@@ -52,30 +52,31 @@ async function deleteEmData() {
 
 <template>
   <div class="space-y-6">
-    <h1 class="mt-4 text-2xl font-bold text-slate-800">
-      ຈັດການຂໍ້ມູນ admin ຂອງທ້ອງຖີ່ນ
-    </h1>
-
-    <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-      <div class="relative w-full sm:max-w-md">
-        <input
-          v-model="search"
-          type="text"
-          placeholder="ຄົ້ນຫາ admin ທ້ອງຖີ່ນ"
-          class="tw-input pr-10"
-        >
-        <span class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-400">
-          <UiIcon name="mdi-magnify" size="18" />
-        </span>
-      </div>
-      <div class="flex items-center justify-end gap-3">
+    <UiPageHeader
+      title="ຈັດການຂໍ້ມູນ admin ຂອງທ້ອງຖີ່ນ"
+      icon="mdi-account-box-outline"
+      :breadcrumbs="[{ label: 'ສິດທິການໃຊ້ລະບົບ' }, { label: 'Admin ທ້ອງຖີ່ນ' }]"
+    >
+      <template #actions>
         <button type="button" class="tw-btn-danger" @click="router.back()">
           ຍົກເລິກ
         </button>
         <NuxtLink to="/dashboard/adminRarul/create" class="tw-btn-outline">
           ສ້າງ admin ຂອງທ້ອງຖີ່ນ
         </NuxtLink>
-      </div>
+      </template>
+    </UiPageHeader>
+
+    <div class="relative w-full sm:max-w-md">
+      <input
+        v-model="search"
+        type="text"
+        placeholder="ຄົ້ນຫາ admin ທ້ອງຖີ່ນ"
+        class="tw-input pr-10"
+      >
+      <span class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-400">
+        <UiIcon name="mdi-magnify" size="18" />
+      </span>
     </div>
 
     <UiDataTable

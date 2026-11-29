@@ -61,7 +61,7 @@ const department = ref([
 const id = computed(() => route.params.id)
 
 function moveTodepartmentType(_event: Event, { item }: { item: any }) {
-  router.push(`/rural/departmentType/${item.id}`)
+  router.push(`/rural/department/departmentType/${item.id}`)
 }
 </script>
 
@@ -83,7 +83,7 @@ function moveTodepartmentType(_event: Event, { item }: { item: any }) {
       </div>
 
       <div class="flex justify-end">
-        <NuxtLink to="/department/detail/create" class="tw-btn-primary">
+        <NuxtLink to="/rural/detail/create" class="tw-btn-primary">
           create ຂະແໜງ
         </NuxtLink>
       </div>

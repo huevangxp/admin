@@ -99,30 +99,31 @@ async function deleteData() {
 
 <template>
   <div class="space-y-6">
-    <h1 class="mt-4 text-2xl font-bold text-slate-800">
-      ຈັດການຂໍ້ມູນສິດ
-    </h1>
-
-    <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-      <div class="relative w-full sm:max-w-md">
-        <input
-          v-model="search"
-          type="text"
-          placeholder="ຄົ້ນຫາສິດ"
-          class="tw-input pr-10"
-        >
-        <span class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-400">
-          <UiIcon name="mdi-magnify" size="18" />
-        </span>
-      </div>
-      <div class="flex items-center justify-end gap-3">
+    <UiPageHeader
+      title="ຈັດການຂໍ້ມູນສິດ"
+      icon="mdi-shield-account-outline"
+      :breadcrumbs="[{ label: 'ຈັດການຂໍ້ມູນພື້ນຖານ' }, { label: 'ຂໍ້ມູນສິດ' }]"
+    >
+      <template #actions>
         <button type="button" class="tw-btn-danger" @click="router.back()">
           ຍົກເລິກ
         </button>
         <button type="button" class="tw-btn-outline" @click="dialog = true">
           ເພີ່ມສິດ
         </button>
-      </div>
+      </template>
+    </UiPageHeader>
+
+    <div class="relative w-full sm:max-w-md">
+      <input
+        v-model="search"
+        type="text"
+        placeholder="ຄົ້ນຫາສິດ"
+        class="tw-input pr-10"
+      >
+      <span class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-400">
+        <UiIcon name="mdi-magnify" size="18" />
+      </span>
     </div>
 
     <UiDataTable

@@ -23,8 +23,11 @@ const loading = computed(() => authStore.loading)
 const copy = computed(() => {
   if (lang.value === 'en') {
     return {
-      heading: 'Sign In to Government Portal',
-      subtitle: 'Laos PDR Government Organizational Structure & Statistics Management System',
+      welcomeBack: 'Welcome back',
+      heading: 'Sign in to Admin Portal',
+      subtitle: 'Enter your government credentials to access organizational statistics and management tools.',
+      systemTitle: 'Laos PDR Government Organizational Structure & Statistics Management System',
+      systemTitleSub: 'ລະບົບຄຸ້ມຄອງສະຖິຕິກົງຈັກການຈັດຕັ້ງລັດຖະບານແຫ່ງ ສປປລາວ',
       ministry: 'Ministry of Home Affairs • Lao PDR',
       usernameLabel: 'Username',
       usernamePlaceholder: 'Enter your username',
@@ -34,11 +37,19 @@ const copy = computed(() => {
       submit: 'Sign In',
       signingIn: 'Signing in...',
       requiredError: 'Please enter both username and password',
+      highlights: [
+        { icon: 'mdi-bank-outline', label: 'Central Ministries' },
+        { icon: 'mdi-map-marker-radius-outline', label: 'Provinces & Districts' },
+        { icon: 'mdi-file-chart-outline', label: 'Official Reports' },
+      ],
     }
   }
   return {
+    welcomeBack: 'ຍິນດີຕ້ອນຮັບ',
     heading: 'ເຂົ້າສູ່ລະບົບບໍລິຫານ',
-    subtitle: 'ລະບົບຄຸ້ມຄອງສະຖິຕິກົງຈັກການຈັດຕັ້ງລັດຖະບານແຫ່ງ ສປປລາວ',
+    subtitle: 'ປ້ອນຊື່ຜູ້ໃຊ້ ແລະ ລະຫັດຜ່ານເພື່ອເຂົ້າຈັດການຂໍ້ມູນກົງຈັກການຈັດຕັ້ງລັດ.',
+    systemTitle: 'ລະບົບຄຸ້ມຄອງສະຖິຕິກົງຈັກການຈັດຕັ້ງລັດຖະບານແຫ່ງ ສປປລາວ',
+    systemTitleSub: 'Laos PDR Government Organizational Structure & Statistics Management System',
     ministry: 'ກະຊວງພາຍໃນ • ສາທາລະນະລັດ ປະຊາທິປະໄຕ ປະຊາຊົນລາວ',
     usernameLabel: 'ຊື່ຜູ້ໃຊ້',
     usernamePlaceholder: 'ປ້ອນຊື່ຜູ້ໃຊ້',
@@ -48,6 +59,11 @@ const copy = computed(() => {
     submit: 'ເຂົ້າສູ່ລະບົບ',
     signingIn: 'ກຳລັງເຂົ້າສູ່ລະບົບ...',
     requiredError: 'ປ້ອນຊື່ ແລະ ລະຫັດຜ່ານ',
+    highlights: [
+      { icon: 'mdi-bank-outline', label: 'ຂັ້ນກະຊວງ' },
+      { icon: 'mdi-map-marker-radius-outline', label: 'ຂັ້ນແຂວງ ແລະ ເມືອງ' },
+      { icon: 'mdi-file-chart-outline', label: 'ລາຍງານສະຖິຕິທາງການ' },
+    ],
   }
 })
 
@@ -64,87 +80,120 @@ async function login() {
 </script>
 
 <template>
-  <div class="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#0F172A] p-4 sm:p-6">
-    <!-- Full-Screen Lao Government Architectural Photograph -->
-    <img
-      src="/images/gov-hero.jpg"
-      alt="Laos PDR Government Building"
-      class="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-45"
-    >
+  <div class="grid min-h-screen grid-cols-1 bg-white lg:grid-cols-12">
+    <!-- Left Visual Showcase Panel (Government Architecture Photograph) -->
+    <section class="relative hidden flex-col justify-between overflow-hidden bg-[#0F172A] p-10 text-white lg:col-span-7 lg:flex xl:p-14">
+      <img
+        src="/images/gov-hero.jpg"
+        alt="Laos PDR Government Building"
+        class="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+      >
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#0F172A]/95 via-[#0F172A]/65 to-[#0F766E]/60" />
 
-    <!-- Institutional Dark Navy & Teal Gradient Overlay -->
-    <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#0F172A]/90 via-[#0F172A]/75 to-[#0F766E]/80" />
-
-    <!-- Top Language & Flag Bar -->
-    <div class="absolute top-4 right-4 left-4 z-20 flex items-center justify-between sm:top-6 sm:right-8 sm:left-8">
-      <div class="hidden items-center gap-2.5 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white/90 ring-1 ring-white/15 backdrop-blur-md sm:inline-flex">
-        <UiLaoFlag :width="20" :height="13" />
-        <span>{{ copy.ministry }}</span>
+      <!-- Top Official Badge -->
+      <div class="relative z-10 flex items-center justify-between">
+        <div class="inline-flex items-center gap-2.5 rounded-full bg-white/10 px-4 py-2 text-xs font-medium text-white/95 ring-1 ring-white/20 backdrop-blur-md">
+          <UiLaoFlag :width="22" :height="15" />
+          <span>{{ copy.ministry }}</span>
+        </div>
       </div>
 
-      <div class="ml-auto inline-flex items-center rounded-xl bg-white/10 p-1 ring-1 ring-white/20 backdrop-blur-md">
-        <button
-          type="button"
-          class="rounded-lg px-3 py-1 text-xs font-semibold transition cursor-pointer"
-          :class="lang === 'lo' ? 'bg-teal-500 text-white shadow-xs' : 'text-white/80 hover:text-white'"
-          @click="lang = 'lo'"
-        >
-          ລາວ
-        </button>
-        <button
-          type="button"
-          class="rounded-lg px-3 py-1 text-xs font-semibold transition cursor-pointer"
-          :class="lang === 'en' ? 'bg-teal-500 text-white shadow-xs' : 'text-white/80 hover:text-white'"
-          @click="lang = 'en'"
-        >
-          EN
-        </button>
+      <!-- Bottom Institutional Lockup -->
+      <div class="relative z-10 max-w-xl space-y-6">
+        <div class="inline-flex h-20 w-20 items-center justify-center rounded-2xl bg-white/95 p-2 shadow-xl ring-4 ring-white/20">
+          <img
+            src="/logo.png"
+            alt="Official Ministry of Home Affairs Emblem"
+            class="h-full w-full object-contain"
+          >
+        </div>
+
+        <div class="space-y-2.5">
+          <h2 class="text-2xl font-bold leading-snug tracking-tight text-white xl:text-3xl">
+            {{ copy.systemTitle }}
+          </h2>
+          <p class="text-sm leading-relaxed text-teal-100/90">
+            {{ copy.systemTitleSub }}
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <div
+            v-for="(item, idx) in copy.highlights"
+            :key="idx"
+            class="inline-flex items-center gap-2 rounded-xl bg-white/10 px-3.5 py-2 text-xs font-medium text-white ring-1 ring-white/15 backdrop-blur-sm"
+          >
+            <UiIcon :name="item.icon" size="17" color="text-teal-300" />
+            <span>{{ item.label }}</span>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Glass-Style Institutional Login Card -->
-    <div class="relative z-10 w-full max-w-[440px] overflow-hidden rounded-3xl border border-white/20 bg-white/95 shadow-2xl backdrop-blur-xl">
-      <!-- Top Teal & Gold National Accent Bar -->
-      <div class="h-1.5 w-full bg-gradient-to-r from-[#0F766E] via-[#0D9488] to-[#D97706]" />
-
-      <!-- Loading Progress Bar -->
-      <div v-if="loading" class="h-1 w-full overflow-hidden bg-teal-100">
+    <!-- Right Clean Open Login Panel (No Card Container) -->
+    <section class="relative flex min-h-screen flex-col justify-between bg-white px-6 py-8 sm:px-12 lg:col-span-5 lg:px-14 xl:px-20">
+      <!-- Top Loading Indicator -->
+      <div v-if="loading" class="absolute top-0 right-0 left-0 h-1 overflow-hidden bg-teal-100">
         <div class="h-full w-1/2 animate-pulse bg-teal-600" />
       </div>
 
-      <div class="px-7 pt-9 pb-8 sm:px-9">
-        <!-- Official Unmodified National Emblem -->
-        <div class="flex flex-col items-center text-center">
-          <div class="flex h-24 w-24 items-center justify-center rounded-full bg-white p-2 shadow-md ring-4 ring-teal-500/15">
-            <img
-              src="/logo.png"
-              alt="Official Ministry of Home Affairs Emblem"
-              class="h-full w-full object-contain"
-            >
-          </div>
-          <h1 class="mt-5 text-xl font-bold text-slate-900">
+      <!-- Top Bar: Mobile Emblem + Language Toggle -->
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 lg:hidden">
+          <img src="/logo.png" alt="Lao Emblem" class="h-10 w-10 object-contain">
+          <UiLaoFlag :width="20" :height="13" />
+        </div>
+
+        <div class="ml-auto inline-flex items-center rounded-xl bg-slate-100 p-1">
+          <button
+            type="button"
+            class="rounded-lg px-3 py-1.5 text-xs font-semibold transition cursor-pointer"
+            :class="lang === 'lo' ? 'bg-teal-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'"
+            @click="lang = 'lo'"
+          >
+            ລາວ
+          </button>
+          <button
+            type="button"
+            class="rounded-lg px-3 py-1.5 text-xs font-semibold transition cursor-pointer"
+            :class="lang === 'en' ? 'bg-teal-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'"
+            @click="lang = 'en'"
+          >
+            EN
+          </button>
+        </div>
+      </div>
+
+      <!-- Center Open Login Form (No Card Border / No Box Shadow) -->
+      <div class="mx-auto my-auto w-full max-w-md py-10">
+        <div class="mb-8">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-700">
+            <span class="h-1.5 w-1.5 rounded-full bg-teal-600" />
+            {{ copy.welcomeBack }}
+          </span>
+          <h1 class="mt-4 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
             {{ copy.heading }}
           </h1>
-          <p class="mt-1.5 text-xs leading-relaxed text-slate-500">
+          <p class="mt-2 text-sm leading-relaxed text-slate-500">
             {{ copy.subtitle }}
           </p>
         </div>
 
-        <!-- Inline Error Banner -->
+        <!-- Inline Error Alert -->
         <div
           v-if="errorMessage"
-          class="mt-5 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700"
+          class="mb-6 flex items-center gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-700"
         >
           <UiIcon name="mdi-alert-circle-outline" size="18" class="shrink-0" />
           <span>{{ errorMessage }}</span>
         </div>
 
-        <form class="mt-6 space-y-4" @submit.prevent="login">
+        <form class="space-y-5" @submit.prevent="login">
           <div>
             <label class="tw-label">{{ copy.usernameLabel }}</label>
             <div class="relative">
               <span class="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-slate-400">
-                <UiIcon name="mdi-account-outline" size="18" />
+                <UiIcon name="mdi-account-outline" size="19" />
               </span>
               <input
                 v-model="user.user_name"
@@ -152,7 +201,7 @@ async function login() {
                 :placeholder="copy.usernamePlaceholder"
                 autocomplete="username"
                 required
-                class="tw-input pl-10"
+                class="tw-input py-3 pl-10"
               >
             </div>
           </div>
@@ -161,7 +210,7 @@ async function login() {
             <label class="tw-label">{{ copy.passwordLabel }}</label>
             <div class="relative">
               <span class="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-slate-400">
-                <UiIcon name="mdi-lock-outline" size="18" />
+                <UiIcon name="mdi-lock-outline" size="19" />
               </span>
               <input
                 v-model="user.password"
@@ -169,19 +218,19 @@ async function login() {
                 :placeholder="copy.passwordPlaceholder"
                 autocomplete="current-password"
                 required
-                class="tw-input pr-10 pl-10"
+                class="tw-input py-3 pr-11 pl-10"
               >
               <button
                 type="button"
                 class="absolute inset-y-0 right-2.5 flex items-center px-1.5 text-slate-400 hover:text-slate-600 transition cursor-pointer"
                 @click="show = !show"
               >
-                <UiIcon :name="show ? 'mdi-eye-outline' : 'mdi-eye-off-outline'" size="18" />
+                <UiIcon :name="show ? 'mdi-eye-outline' : 'mdi-eye-off-outline'" size="19" />
               </button>
             </div>
           </div>
 
-          <div class="flex items-center justify-between pt-0.5">
+          <div class="flex items-center justify-between pt-1">
             <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-600 cursor-pointer select-none">
               <input
                 v-model="rememberMe"
@@ -196,7 +245,7 @@ async function login() {
             <button
               type="submit"
               :disabled="loading"
-              class="tw-btn-primary w-full py-3 text-sm"
+              class="tw-btn-primary w-full py-3.5 text-sm"
             >
               <UiIcon v-if="loading" name="mdi-loading" size="18" class="animate-spin" />
               <UiIcon v-else name="mdi-login" size="18" />
@@ -206,10 +255,13 @@ async function login() {
         </form>
       </div>
 
-      <div class="flex items-center justify-center gap-2 border-t border-slate-100 bg-slate-50/80 px-6 py-3.5 text-[11px] text-slate-500">
-        <UiLaoFlag :width="16" :height="11" />
-        <span>&copy; {{ new Date().getFullYear() }} {{ copy.ministry }}</span>
-      </div>
-    </div>
+      <!-- Bottom Institutional Footer -->
+      <footer class="flex items-center justify-between border-t border-slate-100 pt-5 text-xs text-slate-400">
+        <span class="flex items-center gap-2">
+          <UiLaoFlag :width="16" :height="11" />
+          <span>&copy; {{ new Date().getFullYear() }} {{ copy.ministry }}</span>
+        </span>
+      </footer>
+    </section>
   </div>
 </template>
