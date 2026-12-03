@@ -2,7 +2,7 @@
 import type { UploadResponse } from '~/types'
 
 definePageMeta({
-  layout: 'black',
+ layout: 'black',
 })
 
 const api = useApi()
@@ -26,69 +26,69 @@ const id = computed(() => route.query.id)
 const mid = computed(() => route.query.mId)
 
 async function getOneMember() {
-  try {
-    const res = await api.get<Record<string, any>>(`/get-one-member/${mid.value}`)
-    user.value = res ?? {}
+ try {
+ const res = await api.get<Record<string, any>>(`/get-one-member/${mid.value}`)
+ user.value = res ?? {}
   }
-  catch (error) {
-    console.error(error)
+ catch (error) {
+ console.error(error)
   }
 }
 
 onMounted(() => {
-  getOneMember()
+ getOneMember()
 })
 
 function onFileChange(e: Event) {
-  const file = (e.target as HTMLInputElement).files?.[0] ?? null
-  images.value = file
-  uploadImage(file)
+ const file = (e.target as HTMLInputElement).files?.[0] ?? null
+ images.value = file
+ uploadImage(file)
 }
 
 async function uploadImage(files: File | File[] | null) {
-  const file = Array.isArray(files) ? files[0] : files
-  if (!file) return
-  loading.value = true
-  url.value = URL.createObjectURL(file)
-  image.value = url.value
-  const formData = new FormData()
-  formData.append('file', file)
-  try {
-    const res = await api.post<UploadResponse>('upload', formData)
-    imageUrl.value = res?.url ?? ''
+ const file = Array.isArray(files) ? files[0] : files
+ if (!file) return
+ loading.value = true
+ url.value = URL.createObjectURL(file)
+ image.value = url.value
+ const formData = new FormData()
+ formData.append('file', file)
+ try {
+ const res = await api.post<UploadResponse>('upload', formData)
+ imageUrl.value = res?.url ?? ''
   }
-  catch (error) {
-    console.error(error)
+ catch (error) {
+ console.error(error)
   }
-  finally {
-    loading.value = false
+ finally {
+ loading.value = false
   }
 }
 
 function getImage() {
-  document.getElementById('picture')?.click()
+ document.getElementById('picture')?.click()
 }
 
 async function member() {
-  try {
-    const payload = {
-      from_db_id: id.value,
-      profile: imageUrl.value === '' ? user.value.profile : imageUrl.value,
-      name: user.value.name,
-      last_name: user.value.last_name,
-      phone: user.value.phone,
-      position: user.value.position,
-      address: user.value.address,
-      details: user.value.details,
-      level: '3',
-      table_name: 'ຂະແໜງ',
+ try {
+ const payload = {
+ from_db_id: id.value,
+ profile: imageUrl.value === '' ? user.value.profile : imageUrl.value,
+ name: user.value.name,
+ last_name: user.value.last_name,
+ phone: user.value.phone,
+ position: user.value.position,
+ address: user.value.address,
+ details: user.value.details,
+ level: '3',
+ table_name: 'ຂະແໜງ',
     }
-    await api.post('/employee', payload)
-    toast.success('ສຳເລັດ')
-    router.back()
+ await api.post('/employee', payload)
+ toast.success('ສຳເລັດ')
+ router.back()
   }
-  catch (error) {
-    console.error(error)
+ catch (error) {
+ console.error(error)
   }
 }
 </script>
@@ -98,43 +98,43 @@ async function member() {
     <form class="w-full" @submit.prevent="member">
       <div class="tw-card overflow-hidden">
         <div class="flex items-center gap-3 border-b border-slate-200 px-6 py-4">
-          <div class="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white">
+          <div class="flex h-10 w-10 items-center justify-center bg-primary text-white">
             <UiIcon name="mdi-account" size="22" />
           </div>
           <h1 class="text-lg font-semibold text-slate-800">ສ້າງສະມາຊິກ</h1>
         </div>
 
         <input
-          id="picture"
-          type="file"
-          accept="image/*"
-          class="hidden"
-          @change="onFileChange"
+ id="picture"
+ type="file"
+ accept="image/*"
+ class="hidden"
+ @change="onFileChange"
         >
 
         <div class="flex justify-center py-6">
           <button
-            type="button"
-            class="h-36 w-36 overflow-hidden rounded-full border-4 border-primary/20 bg-primary/10 shadow transition hover:opacity-90"
-            @click="getImage"
+ type="button"
+ class="h-36 w-36 overflow-hidden border-4 border-primary/20 bg-primary/10 shadow transition hover:opacity-90"
+ @click="getImage"
           >
             <img
-              v-if="image && loading"
-              src="/loading.gif"
-              alt="profile"
-              class="h-full w-full object-cover"
+ v-if="image && loading"
+ src="/loading.gif"
+ alt="profile"
+ class="h-full w-full object-cover"
             >
             <img
-              v-else-if="image"
-              :src="image"
-              alt="profile"
-              class="h-full w-full object-cover"
+ v-else-if="image"
+ :src="image"
+ alt="profile"
+ class="h-full w-full object-cover"
             >
             <img
-              v-else
-              :src="user.profile || '/logo.png'"
-              alt="profile"
-              class="h-full w-full object-cover"
+ v-else
+ :src="user.profile || '/logo.png'"
+ alt="profile"
+ class="h-full w-full object-cover"
             >
           </button>
         </div>
@@ -168,11 +168,11 @@ async function member() {
           <div class="md:col-span-2">
             <label class="tw-label">ປະຫັວດຫຍໍ້</label>
             <textarea
-              v-model="user.details"
-              rows="4"
-              required
-              class="tw-input"
-              placeholder="ປະຫັວດຫຍໍ້"
+ v-model="user.details"
+ rows="4"
+ required
+ class="tw-input"
+ placeholder="ປະຫັວດຫຍໍ້"
             />
           </div>
         </div>

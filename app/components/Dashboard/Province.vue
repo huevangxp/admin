@@ -11,34 +11,34 @@ const search = ref('')
 const exportFileName = `ລາຍງານແຂວງ_${new Date().toISOString().slice(0, 10)}.xls`
 
 const listing = computed(() => {
-  return allProvince.value.map((el) => {
-    const ptCount = allPtm.value.filter(e => e.province_id == el.id)
-    const departmentCounting = allSector.value.filter(
-      e => ptCount.some(pdoEl => pdoEl.id === e.rarul_department_id),
+ return allProvince.value.map((el) => {
+ const ptCount = allPtm.value.filter(e => e.province_id == el.id)
+ const departmentCounting = allSector.value.filter(
+ e => ptCount.some(pdoEl => pdoEl.id === e.rarul_department_id),
     )
 
-    return {
-      province: el.province_title,
-      id: el.id,
-      children: {
-        ptCount: ptCount.length,
-        departmentCounting: departmentCounting.length,
+ return {
+ province: el.province_title,
+ id: el.id,
+ children: {
+ ptCount: ptCount.length,
+ departmentCounting: departmentCounting.length,
       },
     }
   })
 })
 
 const filteredListing = computed(() => {
-  const q = search.value.trim().toLowerCase()
-  if (!q) return listing.value
-  return listing.value.filter(item => String(item.province || '').toLowerCase().includes(q))
+ const q = search.value.trim().toLowerCase()
+ if (!q) return listing.value
+ return listing.value.filter(item => String(item.province || '').toLowerCase().includes(q))
 })
 
 const totalPt = computed(() => listing.value.reduce((sum, e) => sum + e.children.ptCount, 0))
 const totalSector = computed(() => listing.value.reduce((sum, e) => sum + e.children.departmentCounting, 0))
 
 function exportRows() {
-  return filteredListing.value.map((item, idx) => ({
+ return filteredListing.value.map((item, idx) => ({
     ລຳດັບ: idx + 1,
     ຊື່ແຂວງ: item.province,
     ຈໍານວນພະແນກ: item.children.ptCount,
@@ -47,25 +47,25 @@ function exportRows() {
 }
 
 function onExportFinish() {
-  toast.success('ດາວໂຫຼດຂໍ້ມູນເຂົ້າ excel ສຳເລັດແລ້ວ...')
+ toast.success('ດາວໂຫຼດຂໍ້ມູນເຂົ້າ excel ສຳເລັດແລ້ວ...')
 }
 
 async function getData() {
-  const [sectors, provinces, ptm, employees] = await Promise.all([
-    api.get<any[]>('/reports-sector'),
-    api.get<any[]>('/reports-provinces'),
-    api.get<any[]>('/reports-provinces-department'),
-    api.get<any[]>('/employee-report'),
-  ])
-  allSector.value = sectors || []
-  allProvince.value = provinces || []
-  allPtm.value = ptm || []
-  allEmployee.value = employees || []
+ const [sectors, provinces, ptm, employees] = await Promise.all([
+ api.get<any[]>('/reports-sector'),
+ api.get<any[]>('/reports-provinces'),
+ api.get<any[]>('/reports-provinces-department'),
+ api.get<any[]>('/employee-report'),
+ ])
+ allSector.value = sectors || []
+ allProvince.value = provinces || []
+ allPtm.value = ptm || []
+ allEmployee.value = employees || []
 }
 
 onMounted(() => {
-  userStore.getAdmin()
-  getData()
+ userStore.getAdmin()
+ getData()
 })
 </script>
 
@@ -79,11 +79,11 @@ onMounted(() => {
           <input v-model="search" type="text" placeholder="ຄົ້ນຫາແຂວງ..." class="tw-input pl-9">
         </div>
         <DownloadExcel
-          header="ສະຖິຕິຂັ້ນແຂວງ"
-          worksheet="ແຂວງ"
-          :fetch="exportRows"
-          :name="exportFileName"
-          :before-finish="onExportFinish"
+ header="ສະຖິຕິຂັ້ນແຂວງ"
+ worksheet="ແຂວງ"
+ :fetch="exportRows"
+ :name="exportFileName"
+ :before-finish="onExportFinish"
         >
           <button type="button" class="tw-btn-outline">
             <UiIcon name="mdi-microsoft-excel" size="18" />
@@ -108,12 +108,12 @@ onMounted(() => {
             <td class="px-4 py-3 text-slate-500">{{ index + 1 }}</td>
             <td class="px-4 py-3 font-medium text-slate-800">{{ item.province }}</td>
             <td class="px-4 py-3 text-center">
-              <span class="inline-flex min-w-8 justify-center rounded-lg bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700">
+              <span class="inline-flex min-w-8 justify-center bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700">
                 {{ item.children.ptCount }}
               </span>
             </td>
             <td class="px-4 py-3 text-center">
-              <span class="inline-flex min-w-8 justify-center rounded-lg bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
+              <span class="inline-flex min-w-8 justify-center bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
                 {{ item.children.departmentCounting }}
               </span>
             </td>

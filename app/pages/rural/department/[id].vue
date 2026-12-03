@@ -23,10 +23,10 @@ const empEntityTitle = ref('')
 
 const dessertHeaders: DataTableHeader[] = [
   {
-    title: 'ລຳດັບ',
-    align: 'start',
-    sortable: false,
-    key: 'idx',
+ title: 'ລຳດັບ',
+ align: 'start',
+ sortable: false,
+ key: 'idx',
   },
   { title: 'ຊື່ພະແນກ', key: 'title' },
   { title: 'ຂໍ້ມູນຍ່ອຍ', key: 'subnav', align: 'center', sortable: false },
@@ -34,16 +34,16 @@ const dessertHeaders: DataTableHeader[] = [
 ]
 
 function openEmployees(item: any, mode: 'list' | 'create' = 'list') {
-  if (mode === 'create') {
-    router.push({
-      path: '/employee/create',
-      query: { entityId: String(item.id), level: '6', tableName: 'ພະແນກແຂວງ', title: item.title || '' },
+ if (mode === 'create') {
+ router.push({
+ path: '/employee/create',
+ query: { entityId: String(item.id), level: '6', tableName: 'ພະແນກແຂວງ', title: item.title || '' },
     })
-    return
+ return
   }
-  empEntityId.value = item.id
-  empEntityTitle.value = item.title || ''
-  empModal.value = true
+ empEntityId.value = item.id
+ empEntityTitle.value = item.title || ''
+ empModal.value = true
 }
 
 const id = computed(() => String(route.params.id || ''))
@@ -52,81 +52,81 @@ const activeProvinceName = computed(() => selectedProvince.value?.province_title
 const canManage = computed(() => role.value === 'super_admin' || role.value === 'rural_admin')
 
 async function fetchDepartment() {
-  if (!id.value) return
-  loading.value = true
-  try {
-    const res = await api.get<{ rows?: any[] }>(`/rarul_department/${id.value}`)
-    provinceDepartment.value = res ?? {}
+ if (!id.value) return
+ loading.value = true
+ try {
+ const res = await api.get<{ rows?: any[] }>(`/rarul_department/${id.value}`)
+ provinceDepartment.value = res ?? {}
   }
-  catch (error) {
-    console.error(error)
+ catch (error) {
+ console.error(error)
   }
-  finally {
-    loading.value = false
+ finally {
+ loading.value = false
   }
 }
 
 watch(
-  id,
-  async (newId) => {
-    if (!newId) return
-    await selectProvinceById(newId)
-    await fetchDepartment()
+ id,
+ async (newId) => {
+ if (!newId) return
+ await selectProvinceById(newId)
+ await fetchDepartment()
   },
   { immediate: true },
 )
 
 function moveToDepartmentType(_event: Event, { item }: { item: any }) {
-  selectDepartment({ id: item.id, pid: item.pid ?? activeProvincePid.value, title: item.title })
-  router.push(`/rural/department/departmentType/data?id=${item.id}&pid=${item.pid ?? activeProvincePid.value}`)
+ selectDepartment({ id: item.id, pid: item.pid ?? activeProvincePid.value, title: item.title })
+ router.push(`/rural/department/departmentType/data?id=${item.id}&pid=${item.pid ?? activeProvincePid.value}`)
 }
 
 function goSector(item: any) {
-  selectDepartment({ id: item.id, pid: item.pid ?? activeProvincePid.value, title: item.title })
-  router.push(`/rural/sector/${item.id}`)
+ selectDepartment({ id: item.id, pid: item.pid ?? activeProvincePid.value, title: item.title })
+ router.push(`/rural/sector/${item.id}`)
 }
 
 function goCityOffice(item: any) {
-  selectDepartment({ id: item.id, pid: item.pid ?? activeProvincePid.value, title: item.title })
-  router.push(`/rural/cityOffice/data?id=${item.id}&pid=${item.pid ?? activeProvincePid.value}`)
+ selectDepartment({ id: item.id, pid: item.pid ?? activeProvincePid.value, title: item.title })
+ router.push(`/rural/cityOffice/data?id=${item.id}&pid=${item.pid ?? activeProvincePid.value}`)
 }
 
 function openDelete(item: any) {
-  deleteId.value = item.id
-  deleteDialog.value = true
+ deleteId.value = item.id
+ deleteDialog.value = true
 }
 
 async function confirmDelete() {
-  try {
-    await api.delete(`/delete-rural/${deleteId.value}`)
-    toast.success('ລຶບຂໍ້ມູນສຳເລັດ')
-    deleteDialog.value = false
-    await fetchDepartment()
+ try {
+ await api.delete(`/delete-rural/${deleteId.value}`)
+ toast.success('ລຶບຂໍ້ມູນສຳເລັດ')
+ deleteDialog.value = false
+ await fetchDepartment()
   }
-  catch (error) {
-    console.error(error)
-    toast.error('ບໍ່ສາມາດລຶບຂໍ້ມູນໄດ້')
+ catch (error) {
+ console.error(error)
+ toast.error('ບໍ່ສາມາດລຶບຂໍ້ມູນໄດ້')
   }
 }
 
 async function createRuralDepartment() {
-  if (!titleName.value.trim()) {
-    toast.error('ກະລຸນາປ້ອນຊື່ພະແນກ')
-    return
+ if (!titleName.value.trim()) {
+ toast.error('ກະລຸນາປ້ອນຊື່ພະແນກ')
+ return
   }
-  const payload = {
-    title: titleName.value.trim(),
-    province_id: id.value,
+ const payload = {
+ title: titleName.value.trim(),
+ province_id: id.value,
   }
-  try {
-    await api.post('/rarul_department', payload)
-    toast.success('ສ້າງພະແນກສຳເລັດ')
-    titleName.value = ''
-    dialog.value = false
-    await fetchDepartment()
+ try {
+ await api.post('/rarul_department', payload)
+ toast.success('ສ້າງພະແນກສຳເລັດ')
+ titleName.value = ''
+ dialog.value = false
+ await fetchDepartment()
   }
-  catch (error) {
-    console.error(error)
+ catch (error) {
+ console.error(error)
   }
 }
 </script>
@@ -136,23 +136,23 @@ async function createRuralDepartment() {
     <UiRuralFlowBar active="department" />
 
     <UiPageHeader
-      :title="`ຈັດການຂໍ້ມູນພະແນກ ${activeProvinceName}`"
-      subtitle="Provincial Departments — ພະແນກຂັ້ນແຂວງ"
-      icon="mdi-domain"
+ :title="`ຈັດການຂໍ້ມູນພະແນກ ${activeProvinceName}`"
+ subtitle="Provincial Departments — ພະແນກຂັ້ນແຂວງ"
+ icon="mdi-domain"
     >
       <template #actions>
         <NuxtLink
-          :to="`/rural/city/data?id=${id}&pid=${activeProvincePid}`"
-          class="tw-btn-outline"
+ :to="`/rural/city/data?id=${id}&pid=${activeProvincePid}`"
+ class="tw-btn-outline"
         >
           <UiIcon name="mdi-city-variant-outline" size="18" />
           <span>ຈັດການເມືອງ</span>
         </NuxtLink>
         <button
-          v-if="canManage"
-          type="button"
-          class="tw-btn-primary"
-          @click="dialog = true"
+ v-if="canManage"
+ type="button"
+ class="tw-btn-primary"
+ @click="dialog = true"
         >
           <UiIcon name="mdi-plus" size="18" />
           <span>ສ້າງພະແນກ</span>
@@ -164,22 +164,22 @@ async function createRuralDepartment() {
       <div class="relative w-full sm:max-w-sm">
         <UiIcon name="mdi-magnify" size="18" class="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-slate-400" />
         <input
-          v-model="search"
-          type="text"
-          placeholder="ຄົ້ນຫາພະແນກ..."
-          class="tw-input pl-9"
+ v-model="search"
+ type="text"
+ placeholder="ຄົ້ນຫາພະແນກ..."
+ class="tw-input pl-9"
         >
       </div>
     </div>
 
     <UiDataTable
-      v-model:expanded="expanded"
-      :headers="dessertHeaders"
-      :items="provinceDepartment?.rows ?? []"
-      :loading="loading"
-      item-key="id"
-      :search="search"
-      @click:row="moveToDepartmentType"
+ v-model:expanded="expanded"
+ :headers="dessertHeaders"
+ :items="provinceDepartment?.rows ?? []"
+ :loading="loading"
+ item-key="id"
+ :search="search"
+ @click:row="moveToDepartmentType"
     >
       <template #item.idx="{ index }">
         <div>{{ index + 1 }}</div>
@@ -188,17 +188,17 @@ async function createRuralDepartment() {
       <template #item.subnav="{ item }">
         <div class="flex items-center justify-center gap-2" @click.stop>
           <button
-            type="button"
-            class="inline-flex items-center gap-1 rounded-lg bg-teal-50 px-3 py-1.5 text-xs font-semibold text-teal-700 transition hover:bg-teal-600 hover:text-white cursor-pointer"
-            @click="goSector(item)"
+ type="button"
+ class="inline-flex items-center gap-1 bg-teal-50 px-3 py-1.5 text-xs font-semibold text-teal-700 transition hover:bg-teal-600 hover:text-white cursor-pointer"
+ @click="goSector(item)"
           >
             <UiIcon name="mdi-file-tree-outline" size="15" />
             <span>ຂະແໜງ</span>
           </button>
           <button
-            type="button"
-            class="inline-flex items-center gap-1 rounded-lg bg-sky-50 px-3 py-1.5 text-xs font-semibold text-sky-700 transition hover:bg-sky-600 hover:text-white cursor-pointer"
-            @click="goCityOffice(item)"
+ type="button"
+ class="inline-flex items-center gap-1 bg-sky-50 px-3 py-1.5 text-xs font-semibold text-sky-700 transition hover:bg-sky-600 hover:text-white cursor-pointer"
+ @click="goCityOffice(item)"
           >
             <UiIcon name="mdi-office-building-marker-outline" size="15" />
             <span>ຫ້ອງການເມືອງ</span>
@@ -210,18 +210,18 @@ async function createRuralDepartment() {
         <div v-if="canManage" class="flex items-center justify-center gap-1" @click.stop>
           <UiTooltip text="ແກ້ໄຂຂໍ້ມູນ" position="bottom">
             <button
-              type="button"
-              class="tw-btn-icon text-primary hover:bg-primary/10"
-              @click="router.push(`/dashboard/adminRarul/update/${item.id}`)"
+ type="button"
+ class="tw-btn-icon text-primary hover:bg-primary/10"
+ @click="router.push(`/dashboard/adminRarul/update/${item.id}`)"
             >
               <UiIcon name="mdi-pencil" size="18" />
             </button>
           </UiTooltip>
           <UiTooltip text="ລຶບຂໍ້ມູນ" position="bottom">
             <button
-              type="button"
-              class="tw-btn-icon text-red-600 hover:bg-red-50"
-              @click="openDelete(item)"
+ type="button"
+ class="tw-btn-icon text-red-600 hover:bg-red-50"
+ @click="openDelete(item)"
             >
               <UiIcon name="mdi-delete" size="18" />
             </button>
@@ -239,11 +239,11 @@ async function createRuralDepartment() {
         <div class="p-5">
           <label class="tw-label">ຊື່ພະແນກ</label>
           <input
-            v-model="titleName"
-            type="text"
-            class="tw-input"
-            placeholder="ປ້ອນຊື່ພະແນກ"
-            required
+ v-model="titleName"
+ type="text"
+ class="tw-input"
+ placeholder="ປ້ອນຊື່ພະແນກ"
+ required
           >
         </div>
         <div class="flex items-center justify-end gap-2 border-t border-slate-100 bg-slate-50 px-5 py-3.5">

@@ -10,8 +10,8 @@ export default defineNuxtRouteMiddleware((to) => {
   const path = to.path.replace(/\/+$/, '') || '/'
 
   const isSuperAdminOnly =
-    path.startsWith('/dashboard')
-    || path.startsWith('/createAdmin')
+    path.startsWith('/master-data')
+    || path.startsWith('/users')
     || path === '/ministry'
     || path === '/ministry/equivalent'
 

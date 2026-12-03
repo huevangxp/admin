@@ -1,40 +1,40 @@
 <script setup lang="ts">
 export interface BarChartItem {
-  label: string
-  value: number
-  secondaryValue?: number
-  secondaryLabel?: string
-  color?: string
+ label: string
+ value: number
+ secondaryValue?: number
+ secondaryLabel?: string
+ color?: string
 }
 
 const props = withDefaults(defineProps<{
-  title: string
-  subtitle?: string
-  icon?: string
-  items: BarChartItem[]
-  unit?: string
-  barClass?: string
-  maxItems?: number
+ title: string
+ subtitle?: string
+ icon?: string
+ items: BarChartItem[]
+ unit?: string
+ barClass?: string
+ maxItems?: number
 }>(), {
-  subtitle: '',
-  icon: 'mdi-chart-bar',
-  unit: '',
-  barClass: 'bg-gradient-to-r from-teal-500 to-teal-600',
-  maxItems: 8,
+ subtitle: '',
+ icon: 'mdi-chart-bar',
+ unit: '',
+ barClass: 'bg-gradient-to-r from-teal-500 to-teal-600',
+ maxItems: 8,
 })
 
 const visibleItems = computed(() =>
-  [...props.items]
+ [...props.items]
     .sort((a, b) => b.value - a.value)
     .slice(0, props.maxItems),
 )
 
 const maxValue = computed(() =>
-  Math.max(1, ...visibleItems.value.map(i => i.value)),
+ Math.max(1, ...visibleItems.value.map(i => i.value)),
 )
 
 const totalValue = computed(() =>
-  props.items.reduce((sum, i) => sum + i.value, 0),
+ props.items.reduce((sum, i) => sum + i.value, 0),
 )
 </script>
 
@@ -42,7 +42,7 @@ const totalValue = computed(() =>
   <div class="tw-card flex flex-col p-5">
     <div class="mb-4 flex items-start justify-between gap-3">
       <div class="flex items-center gap-2.5">
-        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-600">
+        <div class="flex h-9 w-9 shrink-0 items-center justify-center bg-teal-50 text-teal-600">
           <UiIcon :name="icon" size="20" />
         </div>
         <div>
@@ -50,7 +50,7 @@ const totalValue = computed(() =>
           <p v-if="subtitle" class="text-xs text-slate-500">{{ subtitle }}</p>
         </div>
       </div>
-      <span class="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">
+      <span class="bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">
         ລວມ {{ totalValue.toLocaleString() }} {{ unit }}
       </span>
     </div>
@@ -75,11 +75,11 @@ const totalValue = computed(() =>
             </span>
           </div>
         </div>
-        <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+        <div class="h-2.5 w-full overflow-hidden bg-slate-100">
           <div
-            class="h-full rounded-full transition-all duration-500 ease-out"
-            :class="item.color || barClass"
-            :style="{ width: `${Math.max(4, Math.round((item.value / maxValue) * 100))}%` }"
+ class="h-full transition-all duration-500 ease-out"
+ :class="item.color || barClass"
+ :style="{ width: `${Math.max(4, Math.round((item.value / maxValue) * 100))}%` }"
           />
         </div>
       </div>

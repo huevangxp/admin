@@ -1,60 +1,60 @@
 <script setup lang="ts">
 export interface DonutSegment {
-  label: string
-  value: number
-  color: string
+ label: string
+ value: number
+ color: string
 }
 
 const props = withDefaults(defineProps<{
-  title: string
-  subtitle?: string
-  icon?: string
-  segments: DonutSegment[]
-  centerLabel?: string
-  unit?: string
+ title: string
+ subtitle?: string
+ icon?: string
+ segments: DonutSegment[]
+ centerLabel?: string
+ unit?: string
 }>(), {
-  subtitle: '',
-  icon: 'mdi-chart-donut',
-  centerLabel: 'ລວມທັງໝົດ',
-  unit: '',
+ subtitle: '',
+ icon: 'mdi-chart-donut',
+ centerLabel: 'ລວມທັງໝົດ',
+ unit: '',
 })
 
 const hoveredIndex = ref<number | null>(null)
 
 const total = computed(() =>
-  props.segments.reduce((sum, s) => sum + Math.max(0, s.value), 0),
+ props.segments.reduce((sum, s) => sum + Math.max(0, s.value), 0),
 )
 
 const radius = 64
 const circumference = 2 * Math.PI * radius
 
 const arcs = computed(() => {
-  if (total.value <= 0) return []
-  let offset = 0
-  return props.segments.map((seg, index) => {
-    const ratio = Math.max(0, seg.value) / total.value
-    const dash = ratio * circumference
-    const arc = {
+ if (total.value <= 0) return []
+ let offset = 0
+ return props.segments.map((seg, index) => {
+ const ratio = Math.max(0, seg.value) / total.value
+ const dash = ratio * circumference
+ const arc = {
       ...seg,
-      index,
-      percent: Math.round(ratio * 100),
-      dashArray: `${dash} ${circumference - dash}`,
-      dashOffset: -offset,
+ index,
+ percent: Math.round(ratio * 100),
+ dashArray: `${dash} ${circumference - dash}`,
+ dashOffset: -offset,
     }
-    offset += dash
-    return arc
+ offset += dash
+ return arc
   })
 })
 
 const activeSegment = computed(() =>
-  hoveredIndex.value !== null ? arcs.value[hoveredIndex.value] : null,
+ hoveredIndex.value !== null ? arcs.value[hoveredIndex.value] : null,
 )
 </script>
 
 <template>
   <div class="tw-card flex flex-col p-5">
     <div class="mb-4 flex items-center gap-2.5">
-      <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-600">
+      <div class="flex h-9 w-9 shrink-0 items-center justify-center bg-teal-50 text-teal-600">
         <UiIcon :name="icon" size="20" />
       </div>
       <div class="min-w-0">
@@ -73,27 +73,27 @@ const activeSegment = computed(() =>
       <div class="relative flex h-44 w-44 shrink-0 items-center justify-center">
         <svg viewBox="0 0 160 160" class="h-full w-full -rotate-90">
           <circle
-            cx="80"
-            cy="80"
-            :r="radius"
-            fill="none"
-            stroke="#f1f5f9"
-            stroke-width="20"
+ cx="80"
+ cy="80"
+ :r="radius"
+ fill="none"
+ stroke="#f1f5f9"
+ stroke-width="20"
           />
           <circle
-            v-for="arc in arcs"
-            :key="arc.index"
-            cx="80"
-            cy="80"
-            :r="radius"
-            fill="none"
-            :stroke="arc.color"
-            :stroke-width="hoveredIndex === arc.index ? 24 : 20"
-            :stroke-dasharray="arc.dashArray"
-            :stroke-dashoffset="arc.dashOffset"
-            class="cursor-pointer transition-all duration-200"
-            @mouseenter="hoveredIndex = arc.index"
-            @mouseleave="hoveredIndex = null"
+ v-for="arc in arcs"
+ :key="arc.index"
+ cx="80"
+ cy="80"
+ :r="radius"
+ fill="none"
+ :stroke="arc.color"
+ :stroke-width="hoveredIndex === arc.index ? 24 : 20"
+ :stroke-dasharray="arc.dashArray"
+ :stroke-dashoffset="arc.dashOffset"
+ class="cursor-pointer transition-all duration-200"
+ @mouseenter="hoveredIndex = arc.index"
+ @mouseleave="hoveredIndex = null"
           />
         </svg>
 
@@ -110,15 +110,15 @@ const activeSegment = computed(() =>
       <!-- Legend -->
       <div class="w-full flex-1 space-y-2.5">
         <div
-          v-for="arc in arcs"
-          :key="arc.index"
-          class="flex items-center justify-between gap-2 rounded-xl px-2.5 py-1.5 text-xs transition cursor-pointer"
-          :class="hoveredIndex === arc.index ? 'bg-slate-100' : 'hover:bg-slate-50'"
-          @mouseenter="hoveredIndex = arc.index"
-          @mouseleave="hoveredIndex = null"
+ v-for="arc in arcs"
+ :key="arc.index"
+ class="flex items-center justify-between gap-2 px-2.5 py-1.5 text-xs transition cursor-pointer"
+ :class="hoveredIndex === arc.index ? 'bg-slate-100' : 'hover:bg-slate-50'"
+ @mouseenter="hoveredIndex = arc.index"
+ @mouseleave="hoveredIndex = null"
         >
           <div class="flex min-w-0 items-center gap-2">
-            <span class="h-3 w-3 shrink-0 rounded-full" :style="{ backgroundColor: arc.color }" />
+            <span class="h-3 w-3 shrink-0" :style="{ backgroundColor: arc.color }" />
             <span class="truncate font-medium text-slate-700">{{ arc.label }}</span>
           </div>
           <div class="flex shrink-0 items-center gap-2">

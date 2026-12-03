@@ -12,47 +12,47 @@ const search = ref('')
 const exportFileName = `ລາຍງານເມືອງ_${new Date().toISOString().slice(0, 10)}.xls`
 
 const listing = computed(() => {
-  return allProvince.value.map((el) => {
-    const filterDistrict = allCity.value.filter(e => e.province_id == el.id)
-    const district = filterDistrict.map((item) => {
-      const offices = allOffices.value.filter(e => e.city_id == item.id)
-      const unit = allUnits.value.filter(e => offices.some(pdoEl => pdoEl.id === e.office_id))
-      return {
-        city_title: item.title,
-        office: offices.length,
-        unit: unit.length,
+ return allProvince.value.map((el) => {
+ const filterDistrict = allCity.value.filter(e => e.province_id == el.id)
+ const district = filterDistrict.map((item) => {
+ const offices = allOffices.value.filter(e => e.city_id == item.id)
+ const unit = allUnits.value.filter(e => offices.some(pdoEl => pdoEl.id === e.office_id))
+ return {
+ city_title: item.title,
+ office: offices.length,
+ unit: unit.length,
       }
     })
 
-    return {
-      province: el.province_title,
-      district,
+ return {
+ province: el.province_title,
+ district,
     }
   })
 })
 
 const filteredListing = computed(() => {
-  const q = search.value.trim().toLowerCase()
-  if (!q) return listing.value
-  return listing.value.filter(
-    item =>
-      String(item.province || '').toLowerCase().includes(q)
+ const q = search.value.trim().toLowerCase()
+ if (!q) return listing.value
+ return listing.value.filter(
+ item =>
+ String(item.province || '').toLowerCase().includes(q)
       || item.district.some(d => String(d.city_title || '').toLowerCase().includes(q)),
   )
 })
 
 const totalUnits = computed(() => {
-  return allOffices.value.reduce((sum, el) => {
-    const unitCount = allUnits.value.filter(u => u.office_id == el.id).length
-    return sum + unitCount
+ return allOffices.value.reduce((sum, el) => {
+ const unitCount = allUnits.value.filter(u => u.office_id == el.id).length
+ return sum + unitCount
   }, 0)
 })
 
 function exportRows() {
-  const rows: Record<string, any>[] = []
-  filteredListing.value.forEach((item, idx) => {
-    item.district.forEach((d) => {
-      rows.push({
+ const rows: Record<string, any>[] = []
+ filteredListing.value.forEach((item, idx) => {
+ item.district.forEach((d) => {
+ rows.push({
         ລຳດັບ: idx + 1,
         ແຂວງ: item.province,
         ເມືອງ: d.city_title,
@@ -61,31 +61,31 @@ function exportRows() {
       })
     })
   })
-  return rows
+ return rows
 }
 
 function onExportFinish() {
-  toast.success('ດາວໂຫຼດຂໍ້ມູນເຂົ້າ excel ສຳເລັດແລ້ວ...')
+ toast.success('ດາວໂຫຼດຂໍ້ມູນເຂົ້າ excel ສຳເລັດແລ້ວ...')
 }
 
 async function getData() {
-  const [provinces, cities, offices, units, employees] = await Promise.all([
-    api.get<any[]>('/reports-provinces'),
-    api.get<any[]>('/reports-city'),
-    api.get<any[]>('/reports-offices'),
-    api.get<any[]>('/reports-units'),
-    api.get<any[]>('/employee-report'),
-  ])
-  allProvince.value = provinces || []
-  allCity.value = cities || []
-  allOffices.value = offices || []
-  allUnits.value = units || []
-  allEmployee.value = employees || []
+ const [provinces, cities, offices, units, employees] = await Promise.all([
+ api.get<any[]>('/reports-provinces'),
+ api.get<any[]>('/reports-city'),
+ api.get<any[]>('/reports-offices'),
+ api.get<any[]>('/reports-units'),
+ api.get<any[]>('/employee-report'),
+ ])
+ allProvince.value = provinces || []
+ allCity.value = cities || []
+ allOffices.value = offices || []
+ allUnits.value = units || []
+ allEmployee.value = employees || []
 }
 
 onMounted(() => {
-  userStore.getAdmin()
-  getData()
+ userStore.getAdmin()
+ getData()
 })
 </script>
 
@@ -99,11 +99,11 @@ onMounted(() => {
           <input v-model="search" type="text" placeholder="ຄົ້ນຫາແຂວງ ຫຼື ເມືອງ..." class="tw-input pl-9">
         </div>
         <DownloadExcel
-          header="ສະຖິຕິຂັ້ນເມືອງ"
-          worksheet="ເມືອງ"
-          :fetch="exportRows"
-          :name="exportFileName"
-          :before-finish="onExportFinish"
+ header="ສະຖິຕິຂັ້ນເມືອງ"
+ worksheet="ເມືອງ"
+ :fetch="exportRows"
+ :name="exportFileName"
+ :before-finish="onExportFinish"
         >
           <button type="button" class="tw-btn-outline">
             <UiIcon name="mdi-microsoft-excel" size="18" />
@@ -135,14 +135,14 @@ onMounted(() => {
             </td>
             <td class="px-4 py-3 text-center">
               <div v-for="(data, dIdx) in item.district" :key="dIdx" class="py-1">
-                <span class="inline-flex min-w-7 justify-center rounded-md bg-violet-50 px-2 py-0.5 text-xs font-semibold text-violet-700">
+                <span class="inline-flex min-w-7 justify-center bg-violet-50 px-2 py-0.5 text-xs font-semibold text-violet-700">
                   {{ data.office }}
                 </span>
               </div>
             </td>
             <td class="px-4 py-3 text-center">
               <div v-for="(data, dIdx) in item.district" :key="dIdx" class="py-1">
-                <span class="inline-flex min-w-7 justify-center rounded-md bg-rose-50 px-2 py-0.5 text-xs font-semibold text-rose-700">
+                <span class="inline-flex min-w-7 justify-center bg-rose-50 px-2 py-0.5 text-xs font-semibold text-rose-700">
                   {{ data.unit }}
                 </span>
               </div>

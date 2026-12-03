@@ -1,18 +1,18 @@
 <script setup lang="ts">
 withDefaults(defineProps<{
-  icon?: string
-  title?: string
-  description?: string
+ icon?: string
+ title?: string
+ description?: string
 }>(), {
-  icon: 'mdi-folder-open-outline',
-  title: 'ບໍ່ມີຂໍ້ມູນ',
-  description: 'ຍັງບໍ່ມີລາຍການຂໍ້ມູນໃນລະບົບ',
+ icon: 'mdi-folder-open-outline',
+ title: 'ບໍ່ມີຂໍ້ມູນ',
+ description: 'ຍັງບໍ່ມີລາຍການຂໍ້ມູນໃນລະບົບ',
 })
 </script>
 
 <template>
   <div class="flex flex-col items-center justify-center px-6 py-12 text-center">
-    <div class="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-100 text-slate-400 ring-8 ring-slate-50">
+    <div class="mb-4 flex h-16 w-16 items-center justify-center bg-slate-100 text-slate-400 ring-8 ring-slate-50">
       <UiIcon :name="icon" size="32" />
     </div>
     <h3 class="text-sm font-bold text-slate-700">{{ title }}</h3>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 definePageMeta({
-  layout: 'black',
-  middleware: ['un-auth'],
+ layout: 'black',
+ middleware: ['un-auth'],
 })
 
 const authStore = useAuthStore()
@@ -14,68 +14,68 @@ const rememberMe = ref(!!rememberedUser.value)
 const errorMessage = ref('')
 
 const user = reactive({
-  user_name: rememberedUser.value || '',
-  password: '',
+ user_name: rememberedUser.value || '',
+ password: '',
 })
 
 const loading = computed(() => authStore.loading)
 
 const copy = computed(() => {
-  if (lang.value === 'en') {
-    return {
-      welcomeBack: 'Welcome back',
-      heading: 'Sign in to Admin Portal',
-      subtitle: 'Enter your government credentials to access organizational statistics and management tools.',
-      systemTitle: 'Laos PDR Government Organizational Structure & Statistics Management System',
-      systemTitleSub: 'ລະບົບຄຸ້ມຄອງສະຖິຕິກົງຈັກການຈັດຕັ້ງລັດຖະບານແຫ່ງ ສປປລາວ',
-      ministry: 'Ministry of Home Affairs • Lao PDR',
-      usernameLabel: 'Username',
-      usernamePlaceholder: 'Enter your username',
-      passwordLabel: 'Password',
-      passwordPlaceholder: 'Enter your password',
-      remember: 'Remember username',
-      submit: 'Sign In',
-      signingIn: 'Signing in...',
-      requiredError: 'Please enter both username and password',
-      highlights: [
+ if (lang.value === 'en') {
+ return {
+ welcomeBack: 'Welcome back',
+ heading: 'Sign in to Admin Portal',
+ subtitle: 'Enter your government credentials to access organizational statistics and management tools.',
+ systemTitle: 'Laos PDR Government Organizational Structure & Statistics Management System',
+ systemTitleSub: 'ລະບົບຄຸ້ມຄອງສະຖິຕິກົງຈັກການຈັດຕັ້ງລັດຖະບານແຫ່ງ ສປປລາວ',
+ ministry: 'Ministry of Home Affairs • Lao PDR',
+ usernameLabel: 'Username',
+ usernamePlaceholder: 'Enter your username',
+ passwordLabel: 'Password',
+ passwordPlaceholder: 'Enter your password',
+ remember: 'Remember username',
+ submit: 'Sign In',
+ signingIn: 'Signing in...',
+ requiredError: 'Please enter both username and password',
+ highlights: [
         { icon: 'mdi-bank-outline', label: 'Central Ministries' },
         { icon: 'mdi-map-marker-radius-outline', label: 'Provinces & Districts' },
         { icon: 'mdi-file-chart-outline', label: 'Official Reports' },
-      ],
+ ],
     }
   }
-  return {
-    welcomeBack: 'ຍິນດີຕ້ອນຮັບ',
-    heading: 'ເຂົ້າສູ່ລະບົບບໍລິຫານ',
-    subtitle: 'ປ້ອນຊື່ຜູ້ໃຊ້ ແລະ ລະຫັດຜ່ານເພື່ອເຂົ້າຈັດການຂໍ້ມູນກົງຈັກການຈັດຕັ້ງລັດ.',
-    systemTitle: 'ລະບົບຄຸ້ມຄອງສະຖິຕິກົງຈັກການຈັດຕັ້ງລັດຖະບານແຫ່ງ ສປປລາວ',
-    systemTitleSub: 'Laos PDR Government Organizational Structure & Statistics Management System',
-    ministry: 'ກະຊວງພາຍໃນ • ສາທາລະນະລັດ ປະຊາທິປະໄຕ ປະຊາຊົນລາວ',
-    usernameLabel: 'ຊື່ຜູ້ໃຊ້',
-    usernamePlaceholder: 'ປ້ອນຊື່ຜູ້ໃຊ້',
-    passwordLabel: 'ລະຫັດຜ່ານ',
-    passwordPlaceholder: 'ປ້ອນລະຫັດຜ່ານ',
-    remember: 'ຈື່ຊື່ຜູ້ໃຊ້ໄວ້',
-    submit: 'ເຂົ້າສູ່ລະບົບ',
-    signingIn: 'ກຳລັງເຂົ້າສູ່ລະບົບ...',
-    requiredError: 'ປ້ອນຊື່ ແລະ ລະຫັດຜ່ານ',
-    highlights: [
+ return {
+ welcomeBack: 'ຍິນດີຕ້ອນຮັບ',
+ heading: 'ເຂົ້າສູ່ລະບົບບໍລິຫານ',
+ subtitle: 'ປ້ອນຊື່ຜູ້ໃຊ້ ແລະ ລະຫັດຜ່ານເພື່ອເຂົ້າຈັດການຂໍ້ມູນກົງຈັກການຈັດຕັ້ງລັດ.',
+ systemTitle: 'ລະບົບຄຸ້ມຄອງສະຖິຕິກົງຈັກການຈັດຕັ້ງລັດຖະບານແຫ່ງ ສປປລາວ',
+ systemTitleSub: 'Laos PDR Government Organizational Structure & Statistics Management System',
+ ministry: 'ກະຊວງພາຍໃນ • ສາທາລະນະລັດ ປະຊາທິປະໄຕ ປະຊາຊົນລາວ',
+ usernameLabel: 'ຊື່ຜູ້ໃຊ້',
+ usernamePlaceholder: 'ປ້ອນຊື່ຜູ້ໃຊ້',
+ passwordLabel: 'ລະຫັດຜ່ານ',
+ passwordPlaceholder: 'ປ້ອນລະຫັດຜ່ານ',
+ remember: 'ຈື່ຊື່ຜູ້ໃຊ້ໄວ້',
+ submit: 'ເຂົ້າສູ່ລະບົບ',
+ signingIn: 'ກຳລັງເຂົ້າສູ່ລະບົບ...',
+ requiredError: 'ປ້ອນຊື່ ແລະ ລະຫັດຜ່ານ',
+ highlights: [
       { icon: 'mdi-bank-outline', label: 'ຂັ້ນກະຊວງ' },
       { icon: 'mdi-map-marker-radius-outline', label: 'ຂັ້ນແຂວງ ແລະ ເມືອງ' },
       { icon: 'mdi-file-chart-outline', label: 'ລາຍງານສະຖິຕິທາງການ' },
-    ],
+ ],
   }
 })
 
 async function login() {
-  errorMessage.value = ''
-  if (!user.user_name || !user.password) {
-    errorMessage.value = copy.value.requiredError
-    return toast.error(copy.value.requiredError)
+ errorMessage.value = ''
+ if (!user.user_name || !user.password) {
+ errorMessage.value = copy.value.requiredError
+ return toast.error(copy.value.requiredError)
   }
 
-  rememberedUser.value = rememberMe.value ? user.user_name : null
-  await authStore.isLogin({ ...user })
+ rememberedUser.value = rememberMe.value ? user.user_name : null
+ await authStore.isLogin({ ...user })
 }
 </script>
 
@@ -84,15 +84,15 @@ async function login() {
     <!-- Left Visual Showcase Panel (Government Architecture Photograph) -->
     <section class="relative hidden flex-col justify-between overflow-hidden bg-[#0F172A] p-10 text-white lg:col-span-7 lg:flex xl:p-14">
       <img
-        src="/images/gov-hero.jpg"
-        alt="Laos PDR Government Building"
-        class="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+ src="/images/gov-hero.jpg"
+ alt="Laos PDR Government Building"
+ class="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
       >
       <div class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#0F172A]/95 via-[#0F172A]/65 to-[#0F766E]/60" />
 
       <!-- Top Official Badge -->
       <div class="relative z-10 flex items-center justify-between">
-        <div class="inline-flex items-center gap-2.5 rounded-full bg-white/10 px-4 py-2 text-xs font-medium text-white/95 ring-1 ring-white/20 backdrop-blur-md">
+        <div class="inline-flex items-center gap-2.5 bg-white/10 px-4 py-2 text-xs font-medium text-white/95 ring-1 ring-white/20 backdrop-blur-md">
           <UiLaoFlag :width="22" :height="15" />
           <span>{{ copy.ministry }}</span>
         </div>
@@ -100,11 +100,11 @@ async function login() {
 
       <!-- Bottom Institutional Lockup -->
       <div class="relative z-10 max-w-xl space-y-6">
-        <div class="inline-flex h-20 w-20 items-center justify-center rounded-2xl bg-white/95 p-2 shadow-xl ring-4 ring-white/20">
+        <div class="inline-flex h-20 w-20 items-center justify-center bg-white/95 p-2 shadow-xl ring-4 ring-white/20">
           <img
-            src="/logo.png"
-            alt="Official Ministry of Home Affairs Emblem"
-            class="h-full w-full object-contain"
+ src="/logo.png"
+ alt="Official Ministry of Home Affairs Emblem"
+ class="h-full w-full object-contain"
           >
         </div>
 
@@ -119,9 +119,9 @@ async function login() {
 
         <div class="flex flex-wrap gap-3 pt-2">
           <div
-            v-for="(item, idx) in copy.highlights"
-            :key="idx"
-            class="inline-flex items-center gap-2 rounded-xl bg-white/10 px-3.5 py-2 text-xs font-medium text-white ring-1 ring-white/15 backdrop-blur-sm"
+ v-for="(item, idx) in copy.highlights"
+ :key="idx"
+ class="inline-flex items-center gap-2 bg-white/10 px-3.5 py-2 text-xs font-medium text-white ring-1 ring-white/15 backdrop-blur-sm"
           >
             <UiIcon :name="item.icon" size="17" color="text-teal-300" />
             <span>{{ item.label }}</span>
@@ -144,22 +144,22 @@ async function login() {
           <UiLaoFlag :width="20" :height="13" />
         </div>
 
-        <div class="ml-auto inline-flex items-center rounded-xl bg-slate-100 p-1">
+        <div class="ml-auto inline-flex items-center bg-slate-100 p-1">
           <button
-            type="button"
-            class="rounded-lg px-3 py-1.5 text-xs font-semibold transition cursor-pointer"
-            :class="lang === 'lo' ? 'bg-teal-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'"
-            @click="lang = 'lo'"
+ type="button"
+ class="px-3 py-1.5 text-xs font-semibold transition cursor-pointer"
+ :class="lang === 'lo' ? 'bg-teal-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'"
+ @click="lang = 'lo'"
           >
             ລາວ
           </button>
           <button
-            type="button"
-            class="rounded-lg px-3 py-1.5 text-xs font-semibold transition cursor-pointer"
-            :class="lang === 'en' ? 'bg-teal-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'"
-            @click="lang = 'en'"
+ type="button"
+ class="px-3 py-1.5 text-xs font-semibold transition cursor-pointer"
+ :class="lang === 'en' ? 'bg-teal-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'"
+ @click="lang = 'en'"
           >
-            EN
+ EN
           </button>
         </div>
       </div>
@@ -167,8 +167,8 @@ async function login() {
       <!-- Center Open Login Form (No Card Border / No Box Shadow) -->
       <div class="mx-auto my-auto w-full max-w-md py-10">
         <div class="mb-8">
-          <span class="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-700">
-            <span class="h-1.5 w-1.5 rounded-full bg-teal-600" />
+          <span class="inline-flex items-center gap-1.5 bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-700">
+            <span class="h-1.5 w-1.5 bg-teal-600" />
             {{ copy.welcomeBack }}
           </span>
           <h1 class="mt-4 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
@@ -181,8 +181,8 @@ async function login() {
 
         <!-- Inline Error Alert -->
         <div
-          v-if="errorMessage"
-          class="mb-6 flex items-center gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-700"
+ v-if="errorMessage"
+ class="mb-6 flex items-center gap-2.5 border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-700"
         >
           <UiIcon name="mdi-alert-circle-outline" size="18" class="shrink-0" />
           <span>{{ errorMessage }}</span>
@@ -196,12 +196,12 @@ async function login() {
                 <UiIcon name="mdi-account-outline" size="19" />
               </span>
               <input
-                v-model="user.user_name"
-                type="text"
-                :placeholder="copy.usernamePlaceholder"
-                autocomplete="username"
-                required
-                class="tw-input py-3 pl-10"
+ v-model="user.user_name"
+ type="text"
+ :placeholder="copy.usernamePlaceholder"
+ autocomplete="username"
+ required
+ class="tw-input py-3 pl-10"
               >
             </div>
           </div>
@@ -213,17 +213,17 @@ async function login() {
                 <UiIcon name="mdi-lock-outline" size="19" />
               </span>
               <input
-                v-model="user.password"
-                :type="show ? 'text' : 'password'"
-                :placeholder="copy.passwordPlaceholder"
-                autocomplete="current-password"
-                required
-                class="tw-input py-3 pr-11 pl-10"
+ v-model="user.password"
+ :type="show ? 'text' : 'password'"
+ :placeholder="copy.passwordPlaceholder"
+ autocomplete="current-password"
+ required
+ class="tw-input py-3 pr-11 pl-10"
               >
               <button
-                type="button"
-                class="absolute inset-y-0 right-2.5 flex items-center px-1.5 text-slate-400 hover:text-slate-600 transition cursor-pointer"
-                @click="show = !show"
+ type="button"
+ class="absolute inset-y-0 right-2.5 flex items-center px-1.5 text-slate-400 hover:text-slate-600 transition cursor-pointer"
+ @click="show = !show"
               >
                 <UiIcon :name="show ? 'mdi-eye-outline' : 'mdi-eye-off-outline'" size="19" />
               </button>
@@ -233,9 +233,9 @@ async function login() {
           <div class="flex items-center justify-between pt-1">
             <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-600 cursor-pointer select-none">
               <input
-                v-model="rememberMe"
-                type="checkbox"
-                class="h-4 w-4 rounded border-slate-300 text-teal-600 focus:ring-teal-500"
+ v-model="rememberMe"
+ type="checkbox"
+ class="h-4 w-4 border-slate-300 text-teal-600 focus:ring-teal-500"
               >
               <span>{{ copy.remember }}</span>
             </label>
@@ -243,9 +243,9 @@ async function login() {
 
           <div class="pt-2">
             <button
-              type="submit"
-              :disabled="loading"
-              class="tw-btn-primary w-full py-3.5 text-sm"
+ type="submit"
+ :disabled="loading"
+ class="tw-btn-primary w-full py-3.5 text-sm"
             >
               <UiIcon v-if="loading" name="mdi-loading" size="18" class="animate-spin" />
               <UiIcon v-else name="mdi-login" size="18" />

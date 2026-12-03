@@ -5,31 +5,31 @@ const userStore = useUserStore()
 
 const lists = [
   {
-    icon: 'mdi-bank',
-    title: 'ຈັດການຂໍ້ມູນກະຊວງ ແລະ ອົງການທຽບເທົ່າ',
-    to: '/dashboard/dataMinistry',
+ icon: 'mdi-bank',
+ title: 'ຈັດການຂໍ້ມູນກະຊວງ ແລະ ອົງການທຽບເທົ່າ',
+ to: '/master-data/ministry',
   },
   {
-    icon: 'mdi-home-city-outline',
-    title: 'ຈັດການຂໍ້ມູນແຂວງ ແລະ ພະແນກ',
-    to: '/dashboard/dataRarul',
+ icon: 'mdi-home-city-outline',
+ title: 'ຈັດການຂໍ້ມູນແຂວງ ແລະ ພະແນກ',
+ to: '/master-data/rural',
   },
   {
-    icon: 'mdi-account-multiple-plus',
-    title: 'ຈັດການຂໍ້ມູນສະມາຊິກທີ່ປະກອບກົງຈັກ',
-    to: '/dashboard/member',
+ icon: 'mdi-account-multiple-plus',
+ title: 'ຈັດການຂໍ້ມູນສະມາຊິກທີ່ປະກອບກົງຈັກ',
+ to: '/master-data/member',
   },
   {
-    icon: 'mdi-account',
-    title: 'ຈັດການຂໍ້ມູນສິດທິການໃຊ້ລະບົບ',
-    to: '/dashboard/role',
+ icon: 'mdi-account',
+ title: 'ຈັດການຂໍ້ມູນສິດທິການໃຊ້ລະບົບ',
+ to: '/master-data/role',
   },
 ]
 
 onMounted(() => {
-  ministryStore.getMinistry()
-  provinceStore.getProvince()
-  userStore.getAdmin()
+ ministryStore.getMinistry()
+ provinceStore.getProvince()
+ userStore.getAdmin()
 })
 </script>
 
@@ -38,13 +38,13 @@ onMounted(() => {
     <h1 class="mb-8 text-2xl font-bold text-slate-800">ຈັດການຂໍ້ມູນພື້ນຖານ</h1>
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
       <NuxtLink
-        v-for="(item, index) in lists"
-        :key="index"
-        :to="item.to"
-        class="tw-card flex flex-col justify-between p-5 transition hover:border-primary hover:shadow-md"
+ v-for="(item, index) in lists"
+ :key="index"
+ :to="item.to"
+ class="tw-card flex flex-col justify-between p-5 transition hover:border-primary hover:shadow-md"
       >
         <div class="flex items-center gap-3">
-          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center bg-primary/10 text-primary">
             <UiIcon :name="item.icon" size="26" />
           </div>
           <span class="text-base font-bold text-slate-800">{{ item.title }}</span>

@@ -11,34 +11,34 @@ const search = ref('')
 const exportFileName = `ລາຍງານກະຊວງ_${new Date().toISOString().slice(0, 10)}.xls`
 
 const listing = computed(() => {
-  return allMinistry.value.map((el) => {
-    const pdoCount = allDepartmentOga.value.filter(e => e.ministry_id === el.id)
-    const departmentCounting = allDepartment.value.filter(
-      e => pdoCount.some(pdoEl => pdoEl.id === e.department_organization_id),
+ return allMinistry.value.map((el) => {
+ const pdoCount = allDepartmentOga.value.filter(e => e.ministry_id === el.id)
+ const departmentCounting = allDepartment.value.filter(
+ e => pdoCount.some(pdoEl => pdoEl.id === e.department_organization_id),
     )
 
-    return {
-      name: el.ministry_title,
-      id: el.id,
-      children: {
-        pdoCount: pdoCount.length,
-        departmentCounting: departmentCounting.length,
+ return {
+ name: el.ministry_title,
+ id: el.id,
+ children: {
+ pdoCount: pdoCount.length,
+ departmentCounting: departmentCounting.length,
       },
     }
   })
 })
 
 const filteredListing = computed(() => {
-  const q = search.value.trim().toLowerCase()
-  if (!q) return listing.value
-  return listing.value.filter(item => String(item.name || '').toLowerCase().includes(q))
+ const q = search.value.trim().toLowerCase()
+ if (!q) return listing.value
+ return listing.value.filter(item => String(item.name || '').toLowerCase().includes(q))
 })
 
 const totalPdo = computed(() => listing.value.reduce((sum, e) => sum + e.children.pdoCount, 0))
 const totalDept = computed(() => listing.value.reduce((sum, e) => sum + e.children.departmentCounting, 0))
 
 function exportRows() {
-  return filteredListing.value.map((item, idx) => ({
+ return filteredListing.value.map((item, idx) => ({
     ລຳດັບ: idx + 1,
     ຊື່ສໍານັກງານອົງການ: item.name,
     ຈໍານວນກົມ: item.children.pdoCount,
@@ -47,25 +47,25 @@ function exportRows() {
 }
 
 function onExportFinish() {
-  toast.success('ດາວໂຫຼດຂໍ້ມູນເຂົ້າ excel ສຳເລັດແລ້ວ...')
+ toast.success('ດາວໂຫຼດຂໍ້ມູນເຂົ້າ excel ສຳເລັດແລ້ວ...')
 }
 
 async function getMinistry() {
-  const [ministries, departments, employees, departmentOgas] = await Promise.all([
-    api.get<any[]>('/ministry'),
-    api.get<any[]>('/department'),
-    api.get<any[]>('/employee-report'),
-    api.get<any[]>('/departmentOga'),
-  ])
-  allMinistry.value = ministries || []
-  allDepartment.value = departments || []
-  allEmployee.value = employees || []
-  allDepartmentOga.value = departmentOgas || []
+ const [ministries, departments, employees, departmentOgas] = await Promise.all([
+ api.get<any[]>('/ministry'),
+ api.get<any[]>('/department'),
+ api.get<any[]>('/employee-report'),
+ api.get<any[]>('/departmentOga'),
+ ])
+ allMinistry.value = ministries || []
+ allDepartment.value = departments || []
+ allEmployee.value = employees || []
+ allDepartmentOga.value = departmentOgas || []
 }
 
 onMounted(() => {
-  getMinistry()
-  userStore.getAdmin()
+ getMinistry()
+ userStore.getAdmin()
 })
 </script>
 
@@ -79,11 +79,11 @@ onMounted(() => {
           <input v-model="search" type="text" placeholder="ຄົ້ນຫາກະຊວງ..." class="tw-input pl-9">
         </div>
         <DownloadExcel
-          header="ສະຖິຕິຂັ້ນກະຊວງ"
-          worksheet="ກະຊວງ"
-          :fetch="exportRows"
-          :name="exportFileName"
-          :before-finish="onExportFinish"
+ header="ສະຖິຕິຂັ້ນກະຊວງ"
+ worksheet="ກະຊວງ"
+ :fetch="exportRows"
+ :name="exportFileName"
+ :before-finish="onExportFinish"
         >
           <button type="button" class="tw-btn-outline">
             <UiIcon name="mdi-microsoft-excel" size="18" />
@@ -108,12 +108,12 @@ onMounted(() => {
             <td class="px-4 py-3 text-slate-500">{{ index + 1 }}</td>
             <td class="px-4 py-3 font-medium text-slate-800">{{ item.name }}</td>
             <td class="px-4 py-3 text-center">
-              <span class="inline-flex min-w-8 justify-center rounded-lg bg-sky-50 px-2.5 py-0.5 text-xs font-semibold text-sky-700">
+              <span class="inline-flex min-w-8 justify-center bg-sky-50 px-2.5 py-0.5 text-xs font-semibold text-sky-700">
                 {{ item.children.pdoCount }}
               </span>
             </td>
             <td class="px-4 py-3 text-center">
-              <span class="inline-flex min-w-8 justify-center rounded-lg bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-700">
+              <span class="inline-flex min-w-8 justify-center bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-700">
                 {{ item.children.departmentCounting }}
               </span>
             </td>

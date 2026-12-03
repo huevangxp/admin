@@ -17,10 +17,10 @@ const loading = ref(false)
 
 const dessertHeaders: DataTableHeader[] = [
   {
-    title: 'ລ/ດ',
-    align: 'start',
-    sortable: false,
-    key: 'idx',
+ title: 'ລ/ດ',
+ align: 'start',
+ sortable: false,
+ key: 'idx',
   },
   { title: 'ຮູບ', key: 'profile' },
   { title: 'ຊື່', key: 'name' },
@@ -33,40 +33,40 @@ const dessertHeaders: DataTableHeader[] = [
 ]
 
 async function deleteDO() {
-  try {
-    await api.delete(`/delete-member-prepare/${doId.value}`)
-    deleteDialog.value = false
-    toast.success('ລືບຂໍ້ມູນສຳເລັດ')
-    await getData()
+ try {
+ await api.delete(`/delete-member-prepare/${doId.value}`)
+ deleteDialog.value = false
+ toast.success('ລືບຂໍ້ມູນສຳເລັດ')
+ await getData()
   }
-  catch {
-    toast.error('ບໍ່ສຳມາດລຶບໄດ້')
+ catch {
+ toast.error('ບໍ່ສຳມາດລຶບໄດ້')
   }
 }
 
 async function getData() {
-  loading.value = true
-  try {
-    const res = await api.get<Record<string, any>[]>(
+ loading.value = true
+ try {
+ const res = await api.get<Record<string, any>[]>(
       `/get-all-member?status=0&userId=${id.value}`,
     )
-    dataPrepare.value = res ?? []
+ dataPrepare.value = res ?? []
   }
-  catch (error) {
-    console.error(error)
+ catch (error) {
+ console.error(error)
   }
-  finally {
-    loading.value = false
+ finally {
+ loading.value = false
   }
 }
 
 function deleteData(itemId: string | number) {
-  doId.value = itemId
-  deleteDialog.value = true
+ doId.value = itemId
+ deleteDialog.value = true
 }
 
 onMounted(() => {
-  getData()
+ getData()
 })
 </script>
 
@@ -82,12 +82,12 @@ onMounted(() => {
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div class="relative w-full sm:max-w-sm">
         <input
-          id="id"
-          v-model="search"
-          type="text"
-          name="ຄົ້ນຫາ"
-          placeholder="ຄົ້ນຫາ"
-          class="tw-input pr-10"
+ id="id"
+ v-model="search"
+ type="text"
+ name="ຄົ້ນຫາ"
+ placeholder="ຄົ້ນຫາ"
+ class="tw-input pr-10"
         >
         <span class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-400">
           <UiIcon name="mdi-magnify" size="18" />
@@ -99,8 +99,8 @@ onMounted(() => {
           ສ້າງສະມາຊິກ
         </NuxtLink>
         <NuxtLink
-          to="/ministry/member/oldMember"
-          class="tw-btn bg-pink-600 text-white shadow-xs hover:bg-pink-700"
+ to="/ministry/member/oldMember"
+ class="tw-btn bg-pink-600 text-white shadow-xs hover:bg-pink-700"
         >
           ເບີ່ງສະມາຊິກເກົ່າ
         </NuxtLink>
@@ -108,13 +108,13 @@ onMounted(() => {
     </div>
 
     <UiDataTable
-      v-model:expanded="expanded"
-      :headers="dessertHeaders"
-      :items="dataPrepare"
-      :loading="loading"
-      item-key="id"
-      :search="search"
-      no-data-text="ຍັງບໍ່ມີຂໍ້ມູນ"
+ v-model:expanded="expanded"
+ :headers="dessertHeaders"
+ :items="dataPrepare"
+ :loading="loading"
+ item-key="id"
+ :search="search"
+ no-data-text="ຍັງບໍ່ມີຂໍ້ມູນ"
     >
       <template #no-data>
         <span class="text-base font-medium text-red-600">ຍັງບໍ່ມີຂໍ້ມູນ</span>
@@ -126,9 +126,9 @@ onMounted(() => {
 
       <template #item.profile="{ item }">
         <img
-          :src="item.profile || '/logo.png'"
-          alt="alt"
-          class="h-14 w-14 rounded-full border border-slate-200 object-cover"
+ :src="item.profile || '/logo.png'"
+ alt="alt"
+ class="h-14 w-14 border border-slate-200 object-cover"
         >
       </template>
 
@@ -136,18 +136,18 @@ onMounted(() => {
         <div class="flex items-center gap-1">
           <UiTooltip text="ລືບຂໍ້ມູນ" position="bottom">
             <button
-              type="button"
-              class="tw-btn-icon text-red-600 hover:bg-red-50"
-              @click.stop="deleteData(item.id)"
+ type="button"
+ class="tw-btn-icon text-red-600 hover:bg-red-50"
+ @click.stop="deleteData(item.id)"
             >
               <UiIcon name="mdi-delete" size="18" />
             </button>
           </UiTooltip>
           <UiTooltip text="ແກ້ໄຂຂໍ້ມູນ" position="bottom">
             <button
-              type="button"
-              class="tw-btn-icon text-emerald-600 hover:bg-emerald-50"
-              @click.stop="router.push(`/ministry/member/update/${item.id}`)"
+ type="button"
+ class="tw-btn-icon text-emerald-600 hover:bg-emerald-50"
+ @click.stop="router.push(`/ministry/member/update/${item.id}`)"
             >
               <UiIcon name="mdi-pencil" size="18" />
             </button>

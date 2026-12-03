@@ -18,71 +18,71 @@ const saving = ref(false)
 const positionOptions = ['ຫົວໜ້າ', 'ຄະນະ', 'ພະນັກງານ']
 
 const form = reactive({
-  profile: '',
-  name: '',
-  last_name: '',
-  phone: '',
-  position: 'ຫົວໜ້າ',
-  address: '',
-  details: '',
+ profile: '',
+ name: '',
+ last_name: '',
+ phone: '',
+ position: 'ຫົວໜ້າ',
+ address: '',
+ details: '',
 })
 
 function triggerFileInput() {
-  document.getElementById('emp-create-picture')?.click()
+ document.getElementById('emp-create-picture')?.click()
 }
 
 async function onFileChange(event: Event) {
-  const file = (event.target as HTMLInputElement).files?.[0]
-  if (!file) return
-  previewUrl.value = URL.createObjectURL(file)
-  uploading.value = true
-  try {
-    const formData = new FormData()
-    formData.append('file', file)
-    const res = await api.post<UploadResponse>('upload', formData)
-    form.profile = res?.url ?? ''
+ const file = (event.target as HTMLInputElement).files?.[0]
+ if (!file) return
+ previewUrl.value = URL.createObjectURL(file)
+ uploading.value = true
+ try {
+ const formData = new FormData()
+ formData.append('file', file)
+ const res = await api.post<UploadResponse>('upload', formData)
+ form.profile = res?.url ?? ''
   }
-  catch (err) {
-    console.error(err)
-    toast.error('ອັບໂຫຼດຮູບບໍ່ສຳເລັດ')
+ catch (err) {
+ console.error(err)
+ toast.error('ອັບໂຫຼດຮູບບໍ່ສຳເລັດ')
   }
-  finally {
-    uploading.value = false
+ finally {
+ uploading.value = false
   }
 }
 
 async function submitForm() {
-  if (!entityId.value) {
-    toast.error('ບໍ່ພົບຂໍ້ມູນໜ່ວຍງານອ້າງອີງ')
-    return
+ if (!entityId.value) {
+ toast.error('ບໍ່ພົບຂໍ້ມູນໜ່ວຍງານອ້າງອີງ')
+ return
   }
-  if (!form.name.trim()) {
-    toast.error('ກະລຸນາປ້ອນຊື່ສະມາຊິກ')
-    return
+ if (!form.name.trim()) {
+ toast.error('ກະລຸນາປ້ອນຊື່ສະມາຊິກ')
+ return
   }
-  saving.value = true
-  try {
-    await api.post('/employee', {
-      from_db_id: entityId.value,
-      profile: form.profile,
-      name: form.name.trim(),
-      last_name: form.last_name.trim(),
-      phone: form.phone.trim(),
-      position: form.position,
-      address: form.address.trim(),
-      details: form.details.trim(),
-      level: level.value,
-      table_name: tableName.value,
+ saving.value = true
+ try {
+ await api.post('/employee', {
+ from_db_id: entityId.value,
+ profile: form.profile,
+ name: form.name.trim(),
+ last_name: form.last_name.trim(),
+ phone: form.phone.trim(),
+ position: form.position,
+ address: form.address.trim(),
+ details: form.details.trim(),
+ level: level.value,
+ table_name: tableName.value,
     })
-    toast.success('ເພີ່ມສະມາຊິກສຳເລັດ')
-    router.back()
+ toast.success('ເພີ່ມສະມາຊິກສຳເລັດ')
+ router.back()
   }
-  catch (err) {
-    console.error(err)
-    toast.error('ບັນທຶກຂໍ້ມູນບໍ່ສຳເລັດ')
+ catch (err) {
+ console.error(err)
+ toast.error('ບັນທຶກຂໍ້ມູນບໍ່ສຳເລັດ')
   }
-  finally {
-    saving.value = false
+ finally {
+ saving.value = false
   }
 }
 </script>
@@ -92,7 +92,7 @@ async function submitForm() {
     <form class="tw-card overflow-hidden" @submit.prevent="submitForm">
       <div class="flex items-center justify-between gap-3 bg-gradient-to-r from-[#0F766E] to-[#0D9488] px-6 py-4 text-white">
         <div class="flex items-center gap-3">
-          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center bg-white/15">
             <UiIcon name="mdi-account-plus-outline" size="22" color="text-white" />
           </div>
           <div>
@@ -108,24 +108,24 @@ async function submitForm() {
 
       <div class="space-y-6 p-6">
         <input
-          id="emp-create-picture"
-          type="file"
-          accept="image/*"
-          class="hidden"
-          @change="onFileChange"
+ id="emp-create-picture"
+ type="file"
+ accept="image/*"
+ class="hidden"
+ @change="onFileChange"
         >
 
         <div class="flex flex-col items-center gap-2">
           <button
-            type="button"
-            class="relative flex h-32 w-32 items-center justify-center overflow-hidden rounded-full border-4 border-teal-500/20 bg-teal-50 shadow-sm transition hover:opacity-90 cursor-pointer"
-            @click="triggerFileInput"
+ type="button"
+ class="relative flex h-32 w-32 items-center justify-center overflow-hidden border-4 border-teal-500/20 bg-teal-50 shadow-sm transition hover:opacity-90 cursor-pointer"
+ @click="triggerFileInput"
           >
             <img
-              v-if="previewUrl || form.profile"
-              :src="previewUrl || form.profile"
-              alt="preview"
-              class="h-full w-full object-cover"
+ v-if="previewUrl || form.profile"
+ :src="previewUrl || form.profile"
+ alt="preview"
+ class="h-full w-full object-cover"
             >
             <UiIcon v-else name="mdi-camera-plus-outline" size="40" color="text-teal-600" />
           </button>

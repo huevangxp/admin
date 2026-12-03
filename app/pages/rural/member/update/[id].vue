@@ -2,7 +2,7 @@
 import type { UploadResponse } from '~/types'
 
 definePageMeta({
-  layout: 'black',
+ layout: 'black',
 })
 
 const api = useApi()
@@ -25,62 +25,62 @@ const bossRole = [
 const id = computed(() => route.params.id)
 
 onMounted(async () => {
-  try {
-    const res = await api.get<Record<string, any>>(`/get-one-member/${id.value}`)
-    user.value = res ?? {}
+ try {
+ const res = await api.get<Record<string, any>>(`/get-one-member/${id.value}`)
+ user.value = res ?? {}
   }
-  catch (error) {
-    console.error(error)
+ catch (error) {
+ console.error(error)
   }
 })
 
 function onFileChange(e: Event) {
-  const file = (e.target as HTMLInputElement).files?.[0] ?? null
-  images.value = file
-  uploadImage(file)
+ const file = (e.target as HTMLInputElement).files?.[0] ?? null
+ images.value = file
+ uploadImage(file)
 }
 
 async function uploadImage(files: File | File[] | null) {
-  const file = Array.isArray(files) ? files[0] : files
-  if (!file) return
-  url.value = URL.createObjectURL(file)
-  image.value = url.value
-  const formData = new FormData()
-  formData.append('file', file)
-  try {
-    const res = await api.post<UploadResponse>('upload', formData)
-    imageUrl.value = res?.url ?? ''
+ const file = Array.isArray(files) ? files[0] : files
+ if (!file) return
+ url.value = URL.createObjectURL(file)
+ image.value = url.value
+ const formData = new FormData()
+ formData.append('file', file)
+ try {
+ const res = await api.post<UploadResponse>('upload', formData)
+ imageUrl.value = res?.url ?? ''
   }
-  catch (error) {
-    console.error(error)
+ catch (error) {
+ console.error(error)
   }
 }
 
 function getImage() {
-  document.getElementById('picture')?.click()
+ document.getElementById('picture')?.click()
 }
 
 async function updateData() {
-  loading.value = true
-  try {
-    const payload = {
-      profile: imageUrl.value === '' ? user.value.profile : imageUrl.value,
-      name: user.value.name,
-      last_name: user.value.last_name,
-      phone: user.value.phone,
-      position: user.value.position,
-      address: user.value.address,
-      details: user.value.details,
+ loading.value = true
+ try {
+ const payload = {
+ profile: imageUrl.value === '' ? user.value.profile : imageUrl.value,
+ name: user.value.name,
+ last_name: user.value.last_name,
+ phone: user.value.phone,
+ position: user.value.position,
+ address: user.value.address,
+ details: user.value.details,
     }
-    await api.put(`/update-member/${id.value}`, payload)
-    toast.success('ສຳເລັດ')
-    router.back()
+ await api.put(`/update-member/${id.value}`, payload)
+ toast.success('ສຳເລັດ')
+ router.back()
   }
-  catch (error) {
-    console.error(error)
+ catch (error) {
+ console.error(error)
   }
-  finally {
-    loading.value = false
+ finally {
+ loading.value = false
   }
 }
 </script>
@@ -90,30 +90,30 @@ async function updateData() {
     <form class="w-full" @submit.prevent="updateData">
       <div class="tw-card overflow-hidden">
         <div class="flex items-center gap-3 border-b border-slate-200 px-6 py-4">
-          <div class="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white">
+          <div class="flex h-10 w-10 items-center justify-center bg-primary text-white">
             <UiIcon name="mdi-account-edit" size="22" />
           </div>
           <h1 class="text-lg font-semibold text-slate-800">ອັບເດດສະມາຊິກ</h1>
         </div>
 
         <input
-          id="picture"
-          type="file"
-          accept="image/*"
-          class="hidden"
-          @change="onFileChange"
+ id="picture"
+ type="file"
+ accept="image/*"
+ class="hidden"
+ @change="onFileChange"
         >
 
         <div class="flex justify-center py-6">
           <button
-            type="button"
-            class="h-36 w-36 overflow-hidden rounded-full border-4 border-primary/20 bg-primary/10 shadow transition hover:opacity-90"
-            @click="getImage"
+ type="button"
+ class="h-36 w-36 overflow-hidden border-4 border-primary/20 bg-primary/10 shadow transition hover:opacity-90"
+ @click="getImage"
           >
             <img
-              :src="image || user.profile || '/logo.png'"
-              alt="profile"
-              class="h-full w-full object-cover"
+ :src="image || user.profile || '/logo.png'"
+ alt="profile"
+ class="h-full w-full object-cover"
             >
           </button>
         </div>
@@ -147,11 +147,11 @@ async function updateData() {
           <div class="md:col-span-2">
             <label class="tw-label">ປະຫັວດຫຍໍ້</label>
             <textarea
-              v-model="user.details"
-              rows="4"
-              required
-              class="tw-input"
-              placeholder="ປະຫັວດຫຍໍ້"
+ v-model="user.details"
+ rows="4"
+ required
+ class="tw-input"
+ placeholder="ປະຫັວດຫຍໍ້"
             />
           </div>
         </div>

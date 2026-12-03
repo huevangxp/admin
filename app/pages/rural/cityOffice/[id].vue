@@ -26,10 +26,10 @@ const userId = useCookie<string | null>('userId')
 
 const dessertHeaders: DataTableHeader[] = [
   {
-    title: 'ລະຫັດ',
-    align: 'start',
-    sortable: false,
-    key: 'idx',
+ title: 'ລະຫັດ',
+ align: 'start',
+ sortable: false,
+ key: 'idx',
   },
   { title: 'ຊື່ຫ້ອງການ', key: 'title' },
   { title: 'ເມືອງ', key: 'office_title' },
@@ -40,139 +40,139 @@ const id = computed(() => route.query.id)
 const pid = computed(() => route.query.pid)
 
 async function seleteData() {
-  try {
-    const res = await api.get<any[]>(`/office/${id.value}`)
-    office.value = Array.isArray(res) ? res : []
+ try {
+ const res = await api.get<any[]>(`/office/${id.value}`)
+ office.value = Array.isArray(res) ? res : []
   }
-  catch (error) {
-    console.error(error)
+ catch (error) {
+ console.error(error)
   }
 }
 
 async function getCity() {
-  try {
-    const res = await api.get<any[]>(`/get-pid-city/${pid.value}`)
-    city.value = Array.isArray(res) ? res : []
+ try {
+ const res = await api.get<any[]>(`/get-pid-city/${pid.value}`)
+ city.value = Array.isArray(res) ? res : []
   }
-  catch (error) {
-    console.error(error)
+ catch (error) {
+ console.error(error)
   }
 }
 
 const { selectedDepartment, selectOffice } = useRuralNav()
 
 watch(
-  [id, pid],
-  async () => {
-    if (id.value) await seleteData()
-    if (pid.value) await getCity()
+ [id, pid],
+ async () => {
+ if (id.value) await seleteData()
+ if (pid.value) await getCity()
   },
   { immediate: true },
 )
 
 function updateEm(emId: string | number) {
-  router.push(`/rural/cityOffice/update/${emId}`)
+ router.push(`/rural/cityOffice/update/${emId}`)
 }
 
 async function openEmployee(row: Record<string, any>) {
-  officeData.value = row
-  dialogEmployee.value = true
-  try {
-    const res = await api.get<any[]>(`/employee?id=${row.id}&level=4&table_name=ເມືອງ`)
-    officeGetData.value = Array.isArray(res) ? res : []
+ officeData.value = row
+ dialogEmployee.value = true
+ try {
+ const res = await api.get<any[]>(`/employee?id=${row.id}&level=4&table_name=ເມືອງ`)
+ officeGetData.value = Array.isArray(res) ? res : []
   }
-  catch (error) {
-    console.error(error)
+ catch (error) {
+ console.error(error)
   }
 }
 
 function deleteEm(emId: string | number) {
-  ofId.value = emId
-  openDeleteEmData.value = true
+ ofId.value = emId
+ openDeleteEmData.value = true
 }
 
 async function deleteEmData() {
-  try {
-    await api.delete(`/delete-employee/${ofId.value}`)
-    toast.success('ສຳເລັດ')
-    openDeleteEmData.value = false
-    const res = await api.get<any[]>(`/employee?id=${officeData.value.id}&level=4&table_name=ເມືອງ`)
-    officeGetData.value = Array.isArray(res) ? res : []
+ try {
+ await api.delete(`/delete-employee/${ofId.value}`)
+ toast.success('ສຳເລັດ')
+ openDeleteEmData.value = false
+ const res = await api.get<any[]>(`/employee?id=${officeData.value.id}&level=4&table_name=ເມືອງ`)
+ officeGetData.value = Array.isArray(res) ? res : []
   }
-  catch (error) {
-    console.error(error)
+ catch (error) {
+ console.error(error)
   }
 }
 
 function openUpdate(row: Record<string, any>) {
-  officeData.value = { ...row }
-  dialogUdate.value = true
+ officeData.value = { ...row }
+ dialogUdate.value = true
 }
 
 function openDelete(row: Record<string, any>) {
-  officeData.value = row
-  openDeleteData.value = true
+ officeData.value = row
+ openDeleteData.value = true
 }
 
 async function updateOffice() {
-  const payload = {
-    title: officeData.value.title,
-    office_title: officeData.value.office_title,
+ const payload = {
+ title: officeData.value.title,
+ office_title: officeData.value.office_title,
   }
-  try {
-    await api.put(`/office/${officeData.value.id}`, payload)
-    toast.success('ສຳເລັດ')
-    dialogUdate.value = false
-    await seleteData()
+ try {
+ await api.put(`/office/${officeData.value.id}`, payload)
+ toast.success('ສຳເລັດ')
+ dialogUdate.value = false
+ await seleteData()
   }
-  catch (error) {
-    console.error(error)
+ catch (error) {
+ console.error(error)
   }
 }
 
 function openCreateEmployee(officeId: string | number) {
-  router.push(`/rural/cityOffice/member/${officeId}`)
+ router.push(`/rural/cityOffice/member/${officeId}`)
 }
 
 async function deleteData() {
-  try {
-    await api.delete(`/office/${officeData.value.id}`)
-    toast.success('ລຶບຂໍ້ມູນສຳເລັດ')
-    openDeleteData.value = false
-    await seleteData()
+ try {
+ await api.delete(`/office/${officeData.value.id}`)
+ toast.success('ລຶບຂໍ້ມູນສຳເລັດ')
+ openDeleteData.value = false
+ await seleteData()
   }
-  catch (error) {
-    console.error(error)
+ catch (error) {
+ console.error(error)
   }
 }
 
 async function createOffice() {
-  if (!title.value || !item.value) {
-    toast.error('ປ້ອນຂໍ້ມູນໃຫ້ຄົບ')
-    return
+ if (!title.value || !item.value) {
+ toast.error('ປ້ອນຂໍ້ມູນໃຫ້ຄົບ')
+ return
   }
-  const payload = {
-    province_department_id: id.value,
-    title: title.value,
-    office_title: item.value.title,
-    city_id: item.value.id,
+ const payload = {
+ province_department_id: id.value,
+ title: title.value,
+ office_title: item.value.title,
+ city_id: item.value.id,
   }
-  try {
-    await api.post('/office', payload)
-    toast.success('ສ້າງສຳເລັດ')
-    dialog.value = false
-    title.value = ''
-    item.value = null
-    await seleteData()
+ try {
+ await api.post('/office', payload)
+ toast.success('ສ້າງສຳເລັດ')
+ dialog.value = false
+ title.value = ''
+ item.value = null
+ await seleteData()
   }
-  catch (error) {
-    console.error(error)
+ catch (error) {
+ console.error(error)
   }
 }
 
 function moveToCityOffice(_event: Event, { item: row }: { item: any }) {
-  selectOffice({ id: row.id, title: row.title, office_title: row.office_title })
-  router.push(`/rural/cityUnit/${row.id}`)
+ selectOffice({ id: row.id, title: row.title, office_title: row.office_title })
+ router.push(`/rural/cityUnit/${row.id}`)
 }
 </script>
 
@@ -180,20 +180,20 @@ function moveToCityOffice(_event: Event, { item: row }: { item: any }) {
   <div class="space-y-5">
     <UiRuralFlowBar active="cityOffice" />
     <UiPageHeader
-      :title="selectedDepartment?.title ? `ຫ້ອງການເມືອງ — ${selectedDepartment.title}` : 'ຈັດການຂໍ້ມູນຂອງຫ້ອງການ'"
-      subtitle="District / City Offices — ຈັດການຫ້ອງການເມືອງ ແລະ ສະມາຊິກ"
-      icon="mdi-office-building-marker-outline"
+ :title="selectedDepartment?.title ? `ຫ້ອງການເມືອງ — ${selectedDepartment.title}` : 'ຈັດການຂໍ້ມູນຂອງຫ້ອງການ'"
+ subtitle="District / City Offices — ຈັດການຫ້ອງການເມືອງ ແລະ ສະມາຊິກ"
+ icon="mdi-office-building-marker-outline"
     />
 
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div class="relative w-full sm:max-w-sm">
         <input
-          id="id"
-          v-model="search"
-          type="text"
-          name="search"
-          placeholder="search"
-          class="tw-input pr-10"
+ id="id"
+ v-model="search"
+ type="text"
+ name="search"
+ placeholder="search"
+ class="tw-input pr-10"
         >
         <span class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-400">
           <UiIcon name="mdi-magnify" size="18" />
@@ -205,10 +205,10 @@ function moveToCityOffice(_event: Event, { item: row }: { item: any }) {
           ຍົກເລິກ
         </button>
         <button
-          v-if="role === 'rural_admin' || role === 'super_admin'"
-          type="button"
-          class="tw-btn-outline"
-          @click="dialog = true"
+ v-if="role === 'rural_admin' || role === 'super_admin'"
+ type="button"
+ class="tw-btn-outline"
+ @click="dialog = true"
         >
           ສ້າງຫ້ອງເມືອງ
         </button>
@@ -216,12 +216,12 @@ function moveToCityOffice(_event: Event, { item: row }: { item: any }) {
     </div>
 
     <UiDataTable
-      v-model:expanded="expanded"
-      :headers="dessertHeaders"
-      :items="office"
-      :search="search"
-      item-key="id"
-      @click:row="moveToCityOffice"
+ v-model:expanded="expanded"
+ :headers="dessertHeaders"
+ :items="office"
+ :search="search"
+ item-key="id"
+ @click:row="moveToCityOffice"
     >
       <template #no-data>
         <span class="text-base font-medium text-red-600">ຍັງບໍ່ມີຂໍ້ມູນ</span>
@@ -235,18 +235,18 @@ function moveToCityOffice(_event: Event, { item: row }: { item: any }) {
         <div v-if="role === 'rural_admin' || role === 'super_admin'" class="flex items-center gap-1">
           <UiTooltip text="ລຶບ" position="bottom">
             <button
-              type="button"
-              class="tw-btn-icon text-red-600 hover:bg-red-50"
-              @click.stop="openDelete(row)"
+ type="button"
+ class="tw-btn-icon text-red-600 hover:bg-red-50"
+ @click.stop="openDelete(row)"
             >
               <UiIcon name="mdi-delete" size="18" />
             </button>
           </UiTooltip>
           <UiTooltip text="ແກ້ໄຂຂໍ້ມູນ" position="bottom">
             <button
-              type="button"
-              class="tw-btn-icon text-primary hover:bg-primary/10"
-              @click.stop="openUpdate(row)"
+ type="button"
+ class="tw-btn-icon text-primary hover:bg-primary/10"
+ @click.stop="openUpdate(row)"
             >
               <UiIcon name="mdi-pencil" size="18" />
             </button>
@@ -263,10 +263,10 @@ function moveToCityOffice(_event: Event, { item: row }: { item: any }) {
         <div>
           <label class="tw-label">ປ້ອນຊື່ຫ້ອງການ</label>
           <input
-            v-model="title"
-            type="text"
-            class="tw-input"
-            placeholder="ປ້ອນຊື່ຫ້ອງການ"
+ v-model="title"
+ type="text"
+ class="tw-input"
+ placeholder="ປ້ອນຊື່ຫ້ອງການ"
           >
         </div>
         <div>
@@ -297,19 +297,19 @@ function moveToCityOffice(_event: Event, { item: row }: { item: any }) {
         <div>
           <label class="tw-label">ຊື່ຫ້ອງການ</label>
           <input
-            v-model="officeData.title"
-            type="text"
-            class="tw-input"
-            placeholder="ຊື່ຫ້ອງການ"
+ v-model="officeData.title"
+ type="text"
+ class="tw-input"
+ placeholder="ຊື່ຫ້ອງການ"
           >
         </div>
         <div>
           <label class="tw-label">ເມືອງ</label>
           <input
-            v-model="officeData.office_title"
-            type="text"
-            class="tw-input"
-            placeholder="ເມືອງ"
+ v-model="officeData.office_title"
+ type="text"
+ class="tw-input"
+ placeholder="ເມືອງ"
           >
         </div>
       </div>
@@ -327,7 +327,7 @@ function moveToCityOffice(_event: Event, { item: row }: { item: any }) {
     <UiModal v-model="dialogEmployee" max-width="1024px">
       <div class="flex items-center justify-between border-b border-slate-200 bg-white px-5 py-3.5">
         <div class="flex items-center gap-3">
-          <div class="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white">
+          <div class="flex h-10 w-10 items-center justify-center bg-primary text-white">
             <UiIcon name="mdi-account" size="20" />
           </div>
           <h2 class="text-base font-semibold text-slate-800">
@@ -335,9 +335,9 @@ function moveToCityOffice(_event: Event, { item: row }: { item: any }) {
           </h2>
         </div>
         <button
-          type="button"
-          class="tw-btn-icon text-primary hover:bg-primary/10"
-          @click="dialogEmployee = false"
+ type="button"
+ class="tw-btn-icon text-primary hover:bg-primary/10"
+ @click="dialogEmployee = false"
         >
           <UiIcon name="mdi-power" size="20" />
         </button>
@@ -350,15 +350,15 @@ function moveToCityOffice(_event: Event, { item: row }: { item: any }) {
 
         <div v-else class="divide-y divide-slate-200">
           <div
-            v-for="(emp, index) in officeGetData"
-            :key="index"
-            class="flex flex-col gap-4 py-4 sm:flex-row"
+ v-for="(emp, index) in officeGetData"
+ :key="index"
+ class="flex flex-col gap-4 py-4 sm:flex-row"
           >
             <div class="shrink-0">
               <img
-                :src="emp.profile || '/logo.png'"
-                alt="profile"
-                class="h-44 w-36 rounded-lg border border-slate-200 object-cover"
+ :src="emp.profile || '/logo.png'"
+ alt="profile"
+ class="h-44 w-36 border border-slate-200 object-cover"
               >
             </div>
             <div class="flex-1 space-y-2">
@@ -369,18 +369,18 @@ function moveToCityOffice(_event: Event, { item: row }: { item: any }) {
                 <div v-if="role === 'rural_admin' || role === 'super_admin'" class="flex items-center gap-1">
                   <UiTooltip text="ແກ້ໄຂ" position="top">
                     <button
-                      type="button"
-                      class="tw-btn-icon text-primary hover:bg-primary/10"
-                      @click.stop="updateEm(emp.id)"
+ type="button"
+ class="tw-btn-icon text-primary hover:bg-primary/10"
+ @click.stop="updateEm(emp.id)"
                     >
                       <UiIcon name="mdi-account-edit" size="18" />
                     </button>
                   </UiTooltip>
                   <UiTooltip text="ລຶບ" position="top">
                     <button
-                      type="button"
-                      class="tw-btn-icon text-red-600 hover:bg-red-50"
-                      @click.stop="deleteEm(emp.id)"
+ type="button"
+ class="tw-btn-icon text-red-600 hover:bg-red-50"
+ @click.stop="deleteEm(emp.id)"
                     >
                       <UiIcon name="mdi-delete" size="18" />
                     </button>

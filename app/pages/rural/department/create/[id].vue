@@ -15,44 +15,44 @@ const imageUrl = ref('')
 const id = computed(() => route.params.id)
 
 function onFileChange(e: Event) {
-  const file = (e.target as HTMLInputElement).files?.[0] ?? null
-  images.value = file
-  uploadImage(file)
+ const file = (e.target as HTMLInputElement).files?.[0] ?? null
+ images.value = file
+ uploadImage(file)
 }
 
 async function uploadImage(files: File | File[] | null) {
-  const file = Array.isArray(files) ? files[0] : files
-  if (!file) return
-  url.value = URL.createObjectURL(file)
-  image.value = url.value
-  const formData = new FormData()
-  formData.append('file', file)
-  try {
-    const res = await api.post<UploadResponse>('upload', formData)
-    imageUrl.value = res?.url ?? ''
+ const file = Array.isArray(files) ? files[0] : files
+ if (!file) return
+ url.value = URL.createObjectURL(file)
+ image.value = url.value
+ const formData = new FormData()
+ formData.append('file', file)
+ try {
+ const res = await api.post<UploadResponse>('upload', formData)
+ imageUrl.value = res?.url ?? ''
   }
-  catch (error) {
-    console.error(error)
+ catch (error) {
+ console.error(error)
   }
 }
 
 function getImage() {
-  document.getElementById('picture')?.click()
+ document.getElementById('picture')?.click()
 }
 
 async function member() {
-  try {
-    const payload = {
-      department_id: id.value,
-      profile: imageUrl.value,
+ try {
+ const payload = {
+ department_id: id.value,
+ profile: imageUrl.value,
       ...user.value,
     }
-    await api.post('/department-menber', payload)
-    toast.success('ສຳເລັດ')
-    router.back()
+ await api.post('/department-menber', payload)
+ toast.success('ສຳເລັດ')
+ router.back()
   }
-  catch (error) {
-    console.error(error)
+ catch (error) {
+ console.error(error)
   }
 }
 </script>
@@ -66,24 +66,24 @@ async function member() {
         </div>
 
         <input
-          id="picture"
-          type="file"
-          accept="image/*"
-          class="hidden"
-          @change="onFileChange"
+ id="picture"
+ type="file"
+ accept="image/*"
+ class="hidden"
+ @change="onFileChange"
         >
 
         <div class="flex justify-center py-6">
           <button
-            type="button"
-            class="flex h-36 w-36 items-center justify-center overflow-hidden rounded-full border-4 border-primary/20 bg-primary shadow transition hover:opacity-90"
-            @click="getImage"
+ type="button"
+ class="flex h-36 w-36 items-center justify-center overflow-hidden border-4 border-primary/20 bg-primary shadow transition hover:opacity-90"
+ @click="getImage"
           >
             <img
-              v-if="image"
-              :src="image"
-              alt="profile"
-              class="h-full w-full object-cover"
+ v-if="image"
+ :src="image"
+ alt="profile"
+ class="h-full w-full object-cover"
             >
             <UiIcon v-else name="mdi-file-image-plus-outline" size="64" color="text-white" />
           </button>
@@ -113,11 +113,11 @@ async function member() {
           <div class="md:col-span-2">
             <label class="tw-label">ປະຫັວດຫຍໍ້</label>
             <textarea
-              v-model="user.details"
-              rows="4"
-              required
-              class="tw-input"
-              placeholder="ປະຫັວດຫຍໍ້"
+ v-model="user.details"
+ rows="4"
+ required
+ class="tw-input"
+ placeholder="ປະຫັວດຫຍໍ້"
             />
           </div>
         </div>

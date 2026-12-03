@@ -6,11 +6,11 @@ const toast = useToast()
 const router = useRouter()
 
 const user = ref<{
-  username: string
-  password: string
+ username: string
+ password: string
 }>({
-  username: '',
-  password: '',
+ username: '',
+ password: '',
 })
 const loading = ref(false)
 
@@ -20,29 +20,29 @@ const role = useCookie<string | null>('role')
 const profile = useCookie<string | null>('profile')
 
 async function member() {
-  try {
-    if (!user.value.username || !user.value.password) {
-      toast.error('ກະລຸນາປ້ອນຂໍ້ມູນໃຫ້ຄົບ')
-      return
+ try {
+ if (!user.value.username || !user.value.password) {
+ toast.error('ກະລຸນາປ້ອນຂໍ້ມູນໃຫ້ຄົບ')
+ return
     }
-    loading.value = true
-    const data = {
-      username: user.value.username,
-      password: user.value.password,
-      role: role.value,
-      title: title.value,
-      admin_id: adminId.value,
-      profile: profile.value,
+ loading.value = true
+ const data = {
+ username: user.value.username,
+ password: user.value.password,
+ role: role.value,
+ title: title.value,
+ admin_id: adminId.value,
+ profile: profile.value,
     }
-    await api.post('/create-admin', data)
-    toast.success('ສຳເລັດ')
-    router.back()
+ await api.post('/create-admin', data)
+ toast.success('ສຳເລັດ')
+ router.back()
   }
-  catch (error) {
-    console.error(error)
+ catch (error) {
+ console.error(error)
   }
-  finally {
-    loading.value = false
+ finally {
+ loading.value = false
   }
 }
 </script>
@@ -50,11 +50,11 @@ async function member() {
 <template>
   <div class="w-full px-4 py-12">
     <form
-      class="tw-card w-full overflow-hidden"
-      @submit.prevent="member"
+ class="tw-card w-full overflow-hidden"
+ @submit.prevent="member"
     >
       <div class="flex items-center gap-3 border-b border-slate-200 px-6 py-4">
-        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-teal-600 text-white">
+        <div class="flex h-10 w-10 items-center justify-center bg-teal-600 text-white">
           <UiIcon name="mdi-account" size="22" color="text-white" />
         </div>
         <h2 class="text-lg font-semibold text-slate-800">ເພີ່ມ admin</h2>
@@ -64,22 +64,22 @@ async function member() {
         <div>
           <label class="tw-label">ຊື່</label>
           <input
-            v-model="user.username"
-            type="text"
-            class="tw-input"
-            placeholder="ຊື່"
-            required
+ v-model="user.username"
+ type="text"
+ class="tw-input"
+ placeholder="ຊື່"
+ required
           >
         </div>
 
         <div>
           <label class="tw-label">ລະຫັດຜ່ານ</label>
           <input
-            v-model="user.password"
-            type="text"
-            class="tw-input"
-            placeholder="ລະຫັດຜ່ານ"
-            required
+ v-model="user.password"
+ type="text"
+ class="tw-input"
+ placeholder="ລະຫັດຜ່ານ"
+ required
           >
         </div>
       </div>

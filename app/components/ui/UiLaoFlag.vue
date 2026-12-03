@@ -1,21 +1,21 @@
 <script setup lang="ts">
 withDefaults(defineProps<{
-  width?: number | string
-  height?: number | string
+ width?: number | string
+ height?: number | string
 }>(), {
-  width: 24,
-  height: 16,
+ width: 24,
+ height: 16,
 })
 </script>
 
 <template>
   <svg
-    :width="width"
-    :height="height"
-    viewBox="0 0 900 600"
-    xmlns="http://www.w3.org/2000/svg"
-    class="inline-block shrink-0 rounded-[2px] shadow-2xs ring-1 ring-black/10"
-    aria-label="Flag of Laos"
+ :width="width"
+ :height="height"
+ viewBox="0 0 900 600"
+ xmlns="http://www.w3.org/2000/svg"
+ class="inline-block shrink-0 shadow-2xs ring-1 ring-black/10"
+ aria-label="Flag of Laos"
   >
     <rect width="900" height="600" fill="#CE1126" />
     <rect y="150" width="900" height="300" fill="#002868" />

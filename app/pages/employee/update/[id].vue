@@ -18,93 +18,93 @@ const saving = ref(false)
 const positionOptions = ['ຫົວໜ້າ', 'ຄະນະ', 'ພະນັກງານ']
 
 const form = reactive({
-  profile: '',
-  name: '',
-  last_name: '',
-  phone: '',
-  position: 'ຫົວໜ້າ',
-  address: '',
-  details: '',
+ profile: '',
+ name: '',
+ last_name: '',
+ phone: '',
+ position: 'ຫົວໜ້າ',
+ address: '',
+ details: '',
 })
 
 function triggerFileInput() {
-  document.getElementById('emp-update-picture')?.click()
+ document.getElementById('emp-update-picture')?.click()
 }
 
 async function onFileChange(event: Event) {
-  const file = (event.target as HTMLInputElement).files?.[0]
-  if (!file) return
-  previewUrl.value = URL.createObjectURL(file)
-  uploading.value = true
-  try {
-    const formData = new FormData()
-    formData.append('file', file)
-    const res = await api.post<UploadResponse>('upload', formData)
-    form.profile = res?.url ?? ''
+ const file = (event.target as HTMLInputElement).files?.[0]
+ if (!file) return
+ previewUrl.value = URL.createObjectURL(file)
+ uploading.value = true
+ try {
+ const formData = new FormData()
+ formData.append('file', file)
+ const res = await api.post<UploadResponse>('upload', formData)
+ form.profile = res?.url ?? ''
   }
-  catch (err) {
-    console.error(err)
-    toast.error('ອັບໂຫຼດຮູບບໍ່ສຳເລັດ')
+ catch (err) {
+ console.error(err)
+ toast.error('ອັບໂຫຼດຮູບບໍ່ສຳເລັດ')
   }
-  finally {
-    uploading.value = false
+ finally {
+ uploading.value = false
   }
 }
 
 async function loadEmployee() {
-  if (!id.value) return
-  loading.value = true
-  try {
-    const res = await api.get<Record<string, any>>(`/employee-one/${id.value}`)
-    if (res) {
-      form.profile = res.profile || ''
-      form.name = res.name || ''
-      form.last_name = res.last_name || ''
-      form.phone = res.phone || ''
-      form.position = res.position || 'ຫົວໜ້າ'
-      form.address = res.address || ''
-      form.details = res.details || ''
+ if (!id.value) return
+ loading.value = true
+ try {
+ const res = await api.get<Record<string, any>>(`/employee-one/${id.value}`)
+ if (res) {
+ form.profile = res.profile || ''
+ form.name = res.name || ''
+ form.last_name = res.last_name || ''
+ form.phone = res.phone || ''
+ form.position = res.position || 'ຫົວໜ້າ'
+ form.address = res.address || ''
+ form.details = res.details || ''
     }
   }
-  catch (err) {
-    console.error(err)
-    toast.error('ບໍ່ສາມາດໂຫຼດຂໍ້ມູນສະມາຊິກໄດ້')
+ catch (err) {
+ console.error(err)
+ toast.error('ບໍ່ສາມາດໂຫຼດຂໍ້ມູນສະມາຊິກໄດ້')
   }
-  finally {
-    loading.value = false
+ finally {
+ loading.value = false
   }
 }
 
 async function submitForm() {
-  if (!form.name.trim()) {
-    toast.error('ກະລຸນາປ້ອນຊື່ສະມາຊິກ')
-    return
+ if (!form.name.trim()) {
+ toast.error('ກະລຸນາປ້ອນຊື່ສະມາຊິກ')
+ return
   }
-  saving.value = true
-  try {
-    await api.put(`/update-employee/${id.value}`, {
-      profile: form.profile,
-      name: form.name.trim(),
-      last_name: form.last_name.trim(),
-      phone: form.phone.trim(),
-      position: form.position,
-      address: form.address.trim(),
-      details: form.details.trim(),
+ saving.value = true
+ try {
+ await api.put(`/update-employee/${id.value}`, {
+ profile: form.profile,
+ name: form.name.trim(),
+ last_name: form.last_name.trim(),
+ phone: form.phone.trim(),
+ position: form.position,
+ address: form.address.trim(),
+ details: form.details.trim(),
     })
-    toast.success('ອັບເດດຂໍ້ມູນສະມາຊິກສຳເລັດ')
-    router.back()
+ toast.success('ອັບເດດຂໍ້ມູນສະມາຊິກສຳເລັດ')
+ router.back()
   }
-  catch (err) {
-    console.error(err)
-    toast.error('ບັນທຶກການແກ້ໄຂບໍ່ສຳເລັດ')
+ catch (err) {
+ console.error(err)
+ toast.error('ບັນທຶກການແກ້ໄຂບໍ່ສຳເລັດ')
   }
-  finally {
-    saving.value = false
+ finally {
+ saving.value = false
   }
 }
 
 onMounted(() => {
-  loadEmployee()
+ loadEmployee()
 })
 </script>
 
@@ -115,7 +115,7 @@ onMounted(() => {
     <form v-else class="tw-card overflow-hidden" @submit.prevent="submitForm">
       <div class="flex items-center justify-between gap-3 bg-gradient-to-r from-[#0F766E] to-[#0D9488] px-6 py-4 text-white">
         <div class="flex items-center gap-3">
-          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center bg-white/15">
             <UiIcon name="mdi-account-edit-outline" size="22" color="text-white" />
           </div>
           <div>
@@ -131,23 +131,23 @@ onMounted(() => {
 
       <div class="space-y-6 p-6">
         <input
-          id="emp-update-picture"
-          type="file"
-          accept="image/*"
-          class="hidden"
-          @change="onFileChange"
+ id="emp-update-picture"
+ type="file"
+ accept="image/*"
+ class="hidden"
+ @change="onFileChange"
         >
 
         <div class="flex flex-col items-center gap-2">
           <button
-            type="button"
-            class="relative flex h-32 w-32 items-center justify-center overflow-hidden rounded-full border-4 border-teal-500/20 bg-teal-50 shadow-sm transition hover:opacity-90 cursor-pointer"
-            @click="triggerFileInput"
+ type="button"
+ class="relative flex h-32 w-32 items-center justify-center overflow-hidden border-4 border-teal-500/20 bg-teal-50 shadow-sm transition hover:opacity-90 cursor-pointer"
+ @click="triggerFileInput"
           >
             <img
-              :src="previewUrl || form.profile || '/logo.png'"
-              alt="preview"
-              class="h-full w-full object-cover"
+ :src="previewUrl || form.profile || '/logo.png'"
+ alt="preview"
+ class="h-full w-full object-cover"
             >
           </button>
           <span class="text-xs text-slate-500">

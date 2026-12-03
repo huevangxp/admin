@@ -128,7 +128,7 @@ async function updateData() {
       </div>
 
       <div class="flex justify-end">
-        <NuxtLink to="/rural/createAmin" class="tw-btn-outline">
+        <NuxtLink to="/rural/createAdmin" class="tw-btn-outline">
           ເພີ່ມ admin
         </NuxtLink>
       </div>

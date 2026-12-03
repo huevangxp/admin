@@ -28,10 +28,10 @@ const loading = ref(false)
 
 const dessertHeaders: DataTableHeader[] = [
   {
-    title: 'ລ/ດ',
-    align: 'start',
-    sortable: false,
-    key: 'idx',
+ title: 'ລ/ດ',
+ align: 'start',
+ sortable: false,
+ key: 'idx',
   },
   { title: 'ຊື່ກົມ', key: 'department_organization_title' },
   { title: 'ຈັດການ', key: 'actions' },
@@ -40,151 +40,151 @@ const dessertHeaders: DataTableHeader[] = [
 const id = computed(() => route.params.id as string)
 
 const employeeList = computed<Record<string, any>[]>(() => {
-  if (Array.isArray(employeeDepartmentDO.value)) {
-    return employeeDepartmentDO.value
+ if (Array.isArray(employeeDepartmentDO.value)) {
+ return employeeDepartmentDO.value
   }
-  return employeeDepartmentDO.value?.rows ?? []
+ return employeeDepartmentDO.value?.rows ?? []
 })
 
 async function getData() {
-  try {
-    const res = await api.get<Record<string, any>[]>(
+ try {
+ const res = await api.get<Record<string, any>[]>(
       '/get-all-department-prepare?status=department_oganization',
     )
-    dataPrepare.value = res ?? []
+ dataPrepare.value = res ?? []
   }
-  catch (error) {
-    console.error(error)
+ catch (error) {
+ console.error(error)
   }
 }
 
 function deleteEm(itemId: string | number) {
-  doId.value = itemId
-  deleteEmDialog.value = true
+ doId.value = itemId
+ deleteEmDialog.value = true
 }
 
 async function deleteDOEm() {
-  try {
-    await api.delete(`/delete-employee/${doId.value}`)
-    deleteEmDialog.value = false
-    toast.success('ສຳເລັດ')
+ try {
+ await api.delete(`/delete-employee/${doId.value}`)
+ deleteEmDialog.value = false
+ toast.success('ສຳເລັດ')
 
-    const res = await api.get<any>(
+ const res = await api.get<any>(
       `/employee?id=${departmentDOData.value.id}&level=1&table_name=ກົມ`,
     )
-    employeeDepartmentDO.value = res ?? []
+ employeeDepartmentDO.value = res ?? []
   }
-  catch (error) {
-    console.error(error)
+ catch (error) {
+ console.error(error)
   }
 }
 
 async function deleteDO() {
-  try {
-    await api.delete(`/department-organization/${doId.value}`)
-    deleteDialog.value = false
-    toast.success('ລືບຂໍ້ມູນສຳເລັດ')
-    await getDepartmentDO()
+ try {
+ await api.delete(`/department-organization/${doId.value}`)
+ deleteDialog.value = false
+ toast.success('ລືບຂໍ້ມູນສຳເລັດ')
+ await getDepartmentDO()
   }
-  catch {
-    toast.error('ບໍ່ສຳມາດລຶບໄດ້')
+ catch {
+ toast.error('ບໍ່ສຳມາດລຶບໄດ້')
   }
 }
 
 function updateEm(itemId: string | number) {
-  router.push(`/ministry/department/update/${itemId}`)
+ router.push(`/ministry/department/update/${itemId}`)
 }
 
 async function getDepartmentDO() {
-  loading.value = true
-  try {
-    const res = await api.get<{ rows?: Record<string, any>[] }>(
+ loading.value = true
+ try {
+ const res = await api.get<{ rows?: Record<string, any>[] }>(
       `/department-organizations/${id.value}`,
     )
-    departmentDO.value = res ?? { rows: [] }
+ departmentDO.value = res ?? { rows: [] }
   }
-  catch (error) {
-    console.error(error)
+ catch (error) {
+ console.error(error)
   }
-  finally {
-    loading.value = false
+ finally {
+ loading.value = false
   }
 }
 
 function openCreateEmployee(itemId: string | number) {
-  router.push(`/ministry/department/member/${itemId}`)
+ router.push(`/ministry/department/member/${itemId}`)
 }
 
 function updateDO(item: Record<string, any>) {
-  mData.value = { ...item }
-  dialogUpdateDO.value = true
+ mData.value = { ...item }
+ dialogUpdateDO.value = true
 }
 
 async function updated() {
-  if (!mData.value.department_organization_title) {
-    toast.error('ຈຳເປັນ')
-    return
+ if (!mData.value.department_organization_title) {
+ toast.error('ຈຳເປັນ')
+ return
   }
-  const payload = {
-    department_organization_title: mData.value.department_organization_title,
+ const payload = {
+ department_organization_title: mData.value.department_organization_title,
   }
-  try {
-    await api.put(`/department-organization/${mData.value.id}`, payload)
-    dialogUpdateDO.value = false
-    toast.success('ສຳເລັດ')
-    await getDepartmentDO()
+ try {
+ await api.put(`/department-organization/${mData.value.id}`, payload)
+ dialogUpdateDO.value = false
+ toast.success('ສຳເລັດ')
+ await getDepartmentDO()
   }
-  catch {
-    toast.error('ອັບເດັບບໍສຳເລັດ')
+ catch {
+ toast.error('ອັບເດັບບໍສຳເລັດ')
   }
 }
 
 async function openEmployee(item: Record<string, any>) {
-  try {
-    departmentDOData.value = item
-    const res = await api.get<any>(
+ try {
+ departmentDOData.value = item
+ const res = await api.get<any>(
       `/employee?id=${item.id}&level=1&table_name=ກົມ`,
     )
-    employeeDepartmentDO.value = res ?? []
-    dialogEmployee.value = true
+ employeeDepartmentDO.value = res ?? []
+ dialogEmployee.value = true
   }
-  catch (error) {
-    console.error(error)
+ catch (error) {
+ console.error(error)
   }
 }
 
 function moveTocreate(_event: Event, { item }: { item: Record<string, any> }) {
-  router.push(`/ministry/departData/${item.id}`)
+ router.push(`/ministry/departData/${item.id}`)
 }
 
 function deleteData(itemId: string | number) {
-  doId.value = itemId
-  deleteDialog.value = true
+ doId.value = itemId
+ deleteDialog.value = true
 }
 
 async function createDO() {
-  try {
-    if (department_organization_title.value === '') {
-      toast.error('ກະລຸນາປ້ອນຂໍ້ມູນ')
-      return
+ try {
+ if (department_organization_title.value === '') {
+ toast.error('ກະລຸນາປ້ອນຂໍ້ມູນ')
+ return
     }
-    const payload = {
-      department_organization_title: department_organization_title.value,
-      ministry_id: id.value,
+ const payload = {
+ department_organization_title: department_organization_title.value,
+ ministry_id: id.value,
     }
-    await departmentStore.createDepartmentDO({ ...payload })
-    department_organization_title.value = ''
-    await getDepartmentDO()
-    dialog.value = false
+ await departmentStore.createDepartmentDO({ ...payload })
+ department_organization_title.value = ''
+ await getDepartmentDO()
+ dialog.value = false
   }
-  catch (error) {
-    console.error(error)
+ catch (error) {
+ console.error(error)
   }
 }
 
 onMounted(() => {
-  getDepartmentDO()
-  getData()
+ getDepartmentDO()
+ getData()
 })
 </script>
 
@@ -200,12 +200,12 @@ onMounted(() => {
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div class="relative w-full sm:max-w-sm">
         <input
-          id="id"
-          v-model="search"
-          type="text"
-          name="ຄົ້ນຫາ"
-          placeholder="ຄົ້ນຫາ"
-          class="tw-input pr-10"
+ id="id"
+ v-model="search"
+ type="text"
+ name="ຄົ້ນຫາ"
+ placeholder="ຄົ້ນຫາ"
+ class="tw-input pr-10"
         >
         <span class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-400">
           <UiIcon name="mdi-magnify" size="18" />
@@ -214,19 +214,19 @@ onMounted(() => {
 
       <div class="flex flex-wrap items-center justify-end gap-2">
         <button
-          v-if="role === 'super_admin'"
-          type="button"
-          class="tw-btn-danger"
-          @click="router.back()"
+ v-if="role === 'super_admin'"
+ type="button"
+ class="tw-btn-danger"
+ @click="router.back()"
         >
           ຍົກເລິກ
         </button>
 
         <button
-          v-if="role === 'ministry_admin' || role === 'super_admin'"
-          type="button"
-          class="tw-btn-outline"
-          @click="dialog = true"
+ v-if="role === 'ministry_admin' || role === 'super_admin'"
+ type="button"
+ class="tw-btn-outline"
+ @click="dialog = true"
         >
           ສ້າງກົມຈັດຕັ້ງ
         </button>
@@ -234,14 +234,14 @@ onMounted(() => {
     </div>
 
     <UiDataTable
-      v-model:expanded="expanded"
-      :headers="dessertHeaders"
-      :items="departmentDO.rows ?? []"
-      :loading="loading"
-      item-key="id"
-      :search="search"
-      no-data-text="ຍັງບໍ່ມີຂໍ້ມູນ"
-      @click:row="moveTocreate"
+ v-model:expanded="expanded"
+ :headers="dessertHeaders"
+ :items="departmentDO.rows ?? []"
+ :loading="loading"
+ item-key="id"
+ :search="search"
+ no-data-text="ຍັງບໍ່ມີຂໍ້ມູນ"
+ @click:row="moveTocreate"
     >
       <template #no-data>
         <span class="text-base font-medium text-red-600">ຍັງບໍ່ມີຂໍ້ມູນ</span>
@@ -255,9 +255,9 @@ onMounted(() => {
         <div v-if="role === 'ministry_admin' || role === 'super_admin'" class="flex items-center gap-1">
           <UiTooltip text="ລືບຂໍ້ມູນ" position="bottom">
             <button
-              type="button"
-              class="tw-btn-icon text-red-600 hover:bg-red-50"
-              @click.stop="deleteData(item.id)"
+ type="button"
+ class="tw-btn-icon text-red-600 hover:bg-red-50"
+ @click.stop="deleteData(item.id)"
             >
               <UiIcon name="mdi-delete" size="18" />
             </button>
@@ -265,9 +265,9 @@ onMounted(() => {
 
           <UiTooltip text="ແກ້ໄຂຂໍ້ມູນ" position="bottom">
             <button
-              type="button"
-              class="tw-btn-icon text-emerald-600 hover:bg-emerald-50"
-              @click.stop="updateDO(item)"
+ type="button"
+ class="tw-btn-icon text-emerald-600 hover:bg-emerald-50"
+ @click.stop="updateDO(item)"
             >
               <UiIcon name="mdi-pencil" size="18" />
             </button>
@@ -281,7 +281,7 @@ onMounted(() => {
     <UiModal v-model="dialogEmployee" max-width="95vw">
       <div class="flex items-center justify-between border-b border-slate-200 bg-white px-6 py-4">
         <div class="flex items-center gap-3">
-          <div class="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white">
+          <div class="flex h-10 w-10 items-center justify-center bg-primary text-white">
             <UiIcon name="mdi-account" size="22" color="text-white" />
           </div>
           <h2 class="text-lg font-semibold text-slate-800">
@@ -290,9 +290,9 @@ onMounted(() => {
         </div>
 
         <button
-          type="button"
-          class="tw-btn-icon text-primary hover:bg-primary/10"
-          @click="dialogEmployee = false"
+ type="button"
+ class="tw-btn-icon text-primary hover:bg-primary/10"
+ @click="dialogEmployee = false"
         >
           <UiIcon name="mdi-power" size="22" />
         </button>
@@ -305,15 +305,15 @@ onMounted(() => {
 
         <div v-else class="divide-y divide-slate-200">
           <div
-            v-for="(item, index) in employeeList"
-            :key="index"
-            class="flex flex-col gap-5 py-5 md:flex-row"
+ v-for="(item, index) in employeeList"
+ :key="index"
+ class="flex flex-col gap-5 py-5 md:flex-row"
           >
-            <div class="h-48 w-full shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-slate-50 md:w-44">
+            <div class="h-48 w-full shrink-0 overflow-hidden border border-slate-200 bg-slate-50 md:w-44">
               <img
-                :src="item.profile || '/logo.png'"
-                alt="profile"
-                class="h-full w-full object-contain"
+ :src="item.profile || '/logo.png'"
+ alt="profile"
+ class="h-full w-full object-contain"
               >
             </div>
 
@@ -326,18 +326,18 @@ onMounted(() => {
                 <div v-if="role === 'ministry_admin' || role === 'super_admin'" class="flex shrink-0 items-center gap-1">
                   <UiTooltip text="ລຶບ" position="top">
                     <button
-                      type="button"
-                      class="tw-btn-icon text-red-600 hover:bg-red-50"
-                      @click.stop="deleteEm(item.id)"
+ type="button"
+ class="tw-btn-icon text-red-600 hover:bg-red-50"
+ @click.stop="deleteEm(item.id)"
                     >
                       <UiIcon name="mdi-delete" size="18" />
                     </button>
                   </UiTooltip>
                   <UiTooltip text="ແກ້ໄຂ" position="top">
                     <button
-                      type="button"
-                      class="tw-btn-icon text-primary hover:bg-primary/10"
-                      @click.stop="updateEm(item.id)"
+ type="button"
+ class="tw-btn-icon text-primary hover:bg-primary/10"
+ @click.stop="updateEm(item.id)"
                     >
                       <UiIcon name="mdi-account-edit" size="18" />
                     </button>
@@ -365,11 +365,11 @@ onMounted(() => {
         <div class="p-6">
           <label class="tw-label">ສ້າງກົມ</label>
           <input
-            v-model="department_organization_title"
-            type="text"
-            class="tw-input"
-            placeholder="ສ້າງກົມ"
-            required
+ v-model="department_organization_title"
+ type="text"
+ class="tw-input"
+ placeholder="ສ້າງກົມ"
+ required
           >
         </div>
         <div class="flex items-center justify-end gap-2 border-t border-slate-200 bg-slate-50 px-6 py-3">
@@ -392,11 +392,11 @@ onMounted(() => {
         <div class="p-6">
           <label class="tw-label">ຊື່ກົມ</label>
           <input
-            v-model="mData.department_organization_title"
-            type="text"
-            class="tw-input"
-            placeholder="ຊື່ກົມ"
-            required
+ v-model="mData.department_organization_title"
+ type="text"
+ class="tw-input"
+ placeholder="ຊື່ກົມ"
+ required
           >
         </div>
         <div class="flex items-center justify-end gap-2 border-t border-slate-200 bg-slate-50 px-6 py-3">

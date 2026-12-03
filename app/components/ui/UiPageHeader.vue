@@ -1,20 +1,20 @@
 <script setup lang="ts">
 export interface BreadcrumbItem {
-  label: string
-  to?: string
+ label: string
+ to?: string
 }
 
 withDefaults(defineProps<{
-  title: string
-  subtitle?: string
-  icon?: string
-  breadcrumbs?: BreadcrumbItem[]
-  showBreadcrumbs?: boolean
+ title: string
+ subtitle?: string
+ icon?: string
+ breadcrumbs?: BreadcrumbItem[]
+ showBreadcrumbs?: boolean
 }>(), {
-  subtitle: '',
-  icon: 'mdi-view-dashboard-outline',
-  breadcrumbs: () => [],
-  showBreadcrumbs: false,
+ subtitle: '',
+ icon: 'mdi-view-dashboard-outline',
+ breadcrumbs: () => [],
+ showBreadcrumbs: false,
 })
 </script>
 
@@ -29,9 +29,9 @@ withDefaults(defineProps<{
         <template v-for="(crumb, idx) in breadcrumbs" :key="idx">
           <UiIcon name="mdi-chevron-right" size="14" class="text-slate-300" />
           <NuxtLink
-            v-if="crumb.to && idx < breadcrumbs.length - 1"
-            :to="crumb.to"
-            class="hover:text-primary transition"
+ v-if="crumb.to && idx < breadcrumbs.length - 1"
+ :to="crumb.to"
+ class="hover:text-primary transition"
           >
             {{ crumb.label }}
           </NuxtLink>
@@ -40,7 +40,7 @@ withDefaults(defineProps<{
       </nav>
 
       <div class="flex items-center gap-3">
-        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary-dark ring-1 ring-primary/20">
+        <div class="flex h-11 w-11 shrink-0 items-center justify-center bg-primary/10 text-primary-dark ring-1 ring-primary/20">
           <UiIcon :name="icon" size="24" />
         </div>
         <div class="min-w-0">

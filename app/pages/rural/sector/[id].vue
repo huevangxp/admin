@@ -24,158 +24,158 @@ const currentSectorId = ref<string | number>('')
 
 const headers: DataTableHeader[] = [
   {
-    title: 'ລ/ດ',
-    align: 'start',
-    sortable: false,
-    key: 'idx',
+ title: 'ລ/ດ',
+ align: 'start',
+ sortable: false,
+ key: 'idx',
   },
   {
-    title: 'ຊື້',
-    key: 'sector_title',
-    align: 'start',
-    sortable: false,
+ title: 'ຊື້',
+ key: 'sector_title',
+ align: 'start',
+ sortable: false,
   },
   {
-    title: '',
-    align: 'start',
-    sortable: false,
-    key: 'actions',
+ title: '',
+ align: 'start',
+ sortable: false,
+ key: 'actions',
   },
 ]
 
 const id = computed(() => route.params.id)
 
 async function getDataAll() {
-  try {
-    const res = await api.get<any[]>('/get-all-department-prepare?status=sector')
-    dataPrepare.value = Array.isArray(res) ? res : []
+ try {
+ const res = await api.get<any[]>('/get-all-department-prepare?status=sector')
+ dataPrepare.value = Array.isArray(res) ? res : []
   }
-  catch (err) {
-    console.error(err)
+ catch (err) {
+ console.error(err)
   }
 }
 
 async function getData() {
-  loading.value = true
-  try {
-    const res = await api.get<any[]>(`/sectorAllById/${id.value}`)
-    sectorData.value = Array.isArray(res) ? res : []
+ loading.value = true
+ try {
+ const res = await api.get<any[]>(`/sectorAllById/${id.value}`)
+ sectorData.value = Array.isArray(res) ? res : []
   }
-  catch (err) {
-    console.error(err)
+ catch (err) {
+ console.error(err)
   }
-  finally {
-    loading.value = false
+ finally {
+ loading.value = false
   }
 }
 
 const { selectedDepartment } = useRuralNav()
 
 onMounted(() => {
-  getDataAll()
+ getDataAll()
 })
 
 watch(
-  id,
+ id,
   (newId) => {
-    if (newId) getData()
+ if (newId) getData()
   },
   { immediate: true },
 )
 
 function openDeleteEm(empId: string | number) {
-  sid.value = empId
-  deleteEmDialog.value = true
+ sid.value = empId
+ deleteEmDialog.value = true
 }
 
 async function deleteEm() {
-  try {
-    await api.delete(`/delete-employee/${sid.value}`)
-    toast.success('ສຳເລັດ')
-    deleteEmDialog.value = false
-    const res = await api.get<any[]>(`/employee?id=${currentSectorId.value}&level=3&table_name=ຂະແໜງ`)
-    sectorEmployee.value = Array.isArray(res) ? res : []
+ try {
+ await api.delete(`/delete-employee/${sid.value}`)
+ toast.success('ສຳເລັດ')
+ deleteEmDialog.value = false
+ const res = await api.get<any[]>(`/employee?id=${currentSectorId.value}&level=3&table_name=ຂະແໜງ`)
+ sectorEmployee.value = Array.isArray(res) ? res : []
   }
-  catch (err) {
-    console.error(err)
+ catch (err) {
+ console.error(err)
   }
 }
 
 function updateEm(empId: string | number) {
-  router.push(`/rural/sector/update/${empId}`)
+ router.push(`/rural/sector/update/${empId}`)
 }
 
 function openDeleteSector(sectorId: string | number) {
-  sid.value = sectorId
-  deleteDialog.value = true
+ sid.value = sectorId
+ deleteDialog.value = true
 }
 
 async function openEmployee(sectorId: string | number) {
-  currentSectorId.value = sectorId
-  sid.value = sectorId
-  try {
-    const res = await api.get<any[]>(`/employee?id=${sectorId}&level=3&table_name=ຂະແໜງ`)
-    sectorEmployee.value = Array.isArray(res) ? res : []
+ currentSectorId.value = sectorId
+ sid.value = sectorId
+ try {
+ const res = await api.get<any[]>(`/employee?id=${sectorId}&level=3&table_name=ຂະແໜງ`)
+ sectorEmployee.value = Array.isArray(res) ? res : []
   }
-  catch (err) {
-    console.error(err)
+ catch (err) {
+ console.error(err)
   }
-  dialogEmployee.value = true
+ dialogEmployee.value = true
 }
 
 function openCreateEmployee(sectorId: string | number) {
-  router.push(`/rural/sector/member/${sectorId}`)
+ router.push(`/rural/sector/member/${sectorId}`)
 }
 
 function showUpdate(data: Record<string, any>) {
-  dataUpdate.value = { ...data }
-  dialogUpdate.value = true
+ dataUpdate.value = { ...data }
+ dialogUpdate.value = true
 }
 
 async function updateSector() {
-  const payload = {
-    sector_title: dataUpdate.value.sector_title,
+ const payload = {
+ sector_title: dataUpdate.value.sector_title,
   }
-  try {
-    await api.put(`/sector/${dataUpdate.value.id}`, payload)
-    dialogUpdate.value = false
-    await getData()
+ try {
+ await api.put(`/sector/${dataUpdate.value.id}`, payload)
+ dialogUpdate.value = false
+ await getData()
   }
-  catch {
-    toast.error('ບໍ່ສຳເລັດ')
+ catch {
+ toast.error('ບໍ່ສຳເລັດ')
   }
 }
 
 async function deleteData() {
-  try {
-    await api.delete(`/sector/${sid.value}`)
-    deleteDialog.value = false
-    toast.success('ສຳເລັດ')
-    await getData()
+ try {
+ await api.delete(`/sector/${sid.value}`)
+ deleteDialog.value = false
+ toast.success('ສຳເລັດ')
+ await getData()
   }
-  catch (error) {
-    console.error(error)
+ catch (error) {
+ console.error(error)
   }
 }
 
 async function createSector() {
-  if (!sector_title.value) {
-    toast.error('ປ້ອນຂໍ້ມູນໃຫ້ຄົບ')
-    return
+ if (!sector_title.value) {
+ toast.error('ປ້ອນຂໍ້ມູນໃຫ້ຄົບ')
+ return
   }
-  const payload = {
-    sector_title: sector_title.value,
-    rarul_department_id: id.value,
+ const payload = {
+ sector_title: sector_title.value,
+ rarul_department_id: id.value,
   }
-  try {
-    await api.post('/sector', payload)
-    toast.success('ສຳເລັດ')
-    dialog.value = false
-    sector_title.value = ''
-    await getData()
+ try {
+ await api.post('/sector', payload)
+ toast.success('ສຳເລັດ')
+ dialog.value = false
+ sector_title.value = ''
+ await getData()
   }
-  catch (error) {
-    console.error(error)
+ catch (error) {
+ console.error(error)
   }
 }
 </script>
@@ -184,19 +184,19 @@ async function createSector() {
   <div class="space-y-5">
     <UiRuralFlowBar active="sector" />
     <UiPageHeader
-      :title="selectedDepartment?.title ? `ຈັດການຂະແໜງ — ${selectedDepartment.title}` : 'ຈັດການຂໍ້ມູນຂອງຂະແໜງ'"
-      subtitle="Provincial Department Sectors — ຈັດການຂະແໜງ ແລະ ພະນັກງານ"
-      icon="mdi-file-tree-outline"
+ :title="selectedDepartment?.title ? `ຈັດການຂະແໜງ — ${selectedDepartment.title}` : 'ຈັດການຂໍ້ມູນຂອງຂະແໜງ'"
+ subtitle="Provincial Department Sectors — ຈັດການຂະແໜງ ແລະ ພະນັກງານ"
+ icon="mdi-file-tree-outline"
     />
 
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div class="relative w-full sm:max-w-sm">
         <input
-          v-model="search"
-          type="text"
-          name="ຄົ້ນຫາ"
-          placeholder="ຄົ້ນຫາ"
-          class="tw-input pr-10"
+ v-model="search"
+ type="text"
+ name="ຄົ້ນຫາ"
+ placeholder="ຄົ້ນຫາ"
+ class="tw-input pr-10"
         >
         <span class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-400">
           <UiIcon name="mdi-magnify" size="18" />
@@ -208,10 +208,10 @@ async function createSector() {
           ຍົກເລິກ
         </button>
         <button
-          v-if="role === 'rural_admin' || role === 'super_admin'"
-          type="button"
-          class="tw-btn-outline"
-          @click="dialog = true"
+ v-if="role === 'rural_admin' || role === 'super_admin'"
+ type="button"
+ class="tw-btn-outline"
+ @click="dialog = true"
         >
           ສ້າງຂະແໜງ
         </button>
@@ -219,10 +219,10 @@ async function createSector() {
     </div>
 
     <UiDataTable
-      :headers="headers"
-      :items="sectorData"
-      :search="search"
-      :loading="loading"
+ :headers="headers"
+ :items="sectorData"
+ :search="search"
+ :loading="loading"
     >
       <template #no-data>
         <span class="text-base font-medium text-red-600">ຍັງບໍ່ມີຂໍ້ມູນ</span>
@@ -236,18 +236,18 @@ async function createSector() {
         <div v-if="role === 'rural_admin' || role === 'super_admin'" class="flex items-center gap-1">
           <UiTooltip text="ລືບ" position="bottom">
             <button
-              type="button"
-              class="tw-btn-icon text-red-600 hover:bg-red-50"
-              @click.stop="openDeleteSector(item.id)"
+ type="button"
+ class="tw-btn-icon text-red-600 hover:bg-red-50"
+ @click.stop="openDeleteSector(item.id)"
             >
               <UiIcon name="mdi-delete" size="18" />
             </button>
           </UiTooltip>
           <UiTooltip text="ແກ້ໄຂຂໍ້ມູນ" position="bottom">
             <button
-              type="button"
-              class="tw-btn-icon text-primary hover:bg-primary/10"
-              @click.stop="showUpdate(item)"
+ type="button"
+ class="tw-btn-icon text-primary hover:bg-primary/10"
+ @click.stop="showUpdate(item)"
             >
               <UiIcon name="mdi-pencil" size="18" />
             </button>
@@ -264,10 +264,10 @@ async function createSector() {
       <div class="p-5">
         <label class="tw-label">ປ້ອນຊື່ຂະແໜງ</label>
         <input
-          v-model="sector_title"
-          type="text"
-          class="tw-input"
-          placeholder="ປ້ອນຊື່ຂະແໜງ"
+ v-model="sector_title"
+ type="text"
+ class="tw-input"
+ placeholder="ປ້ອນຊື່ຂະແໜງ"
         >
       </div>
       <div class="flex items-center justify-end gap-2 border-t border-slate-200 px-5 py-3.5">
@@ -288,10 +288,10 @@ async function createSector() {
       <div class="p-5">
         <label class="tw-label">ຊື່ຂະແໜງ</label>
         <input
-          v-model="dataUpdate.sector_title"
-          type="text"
-          class="tw-input"
-          placeholder="ຊື່ຂະແໜງ"
+ v-model="dataUpdate.sector_title"
+ type="text"
+ class="tw-input"
+ placeholder="ຊື່ຂະແໜງ"
         >
       </div>
       <div class="flex items-center justify-end gap-2 border-t border-slate-200 px-5 py-3.5">
@@ -308,15 +308,15 @@ async function createSector() {
     <UiModal v-model="dialogEmployee" max-width="1024px">
       <div class="flex items-center justify-between border-b border-slate-200 bg-white px-5 py-3.5">
         <div class="flex items-center gap-3">
-          <div class="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white">
+          <div class="flex h-10 w-10 items-center justify-center bg-primary text-white">
             <UiIcon name="mdi-account" size="20" />
           </div>
           <h2 class="text-base font-semibold text-slate-800">ສະມາຊິກນອງກົມ</h2>
         </div>
         <button
-          type="button"
-          class="tw-btn-icon text-primary hover:bg-primary/10"
-          @click="dialogEmployee = false"
+ type="button"
+ class="tw-btn-icon text-primary hover:bg-primary/10"
+ @click="dialogEmployee = false"
         >
           <UiIcon name="mdi-power" size="20" />
         </button>
@@ -329,15 +329,15 @@ async function createSector() {
 
         <div v-else class="divide-y divide-slate-200">
           <div
-            v-for="(item, index) in sectorEmployee"
-            :key="index"
-            class="flex flex-col gap-4 py-4 sm:flex-row"
+ v-for="(item, index) in sectorEmployee"
+ :key="index"
+ class="flex flex-col gap-4 py-4 sm:flex-row"
           >
             <div class="shrink-0">
               <img
-                :src="item.profile || '/logo.png'"
-                alt="profile"
-                class="h-44 w-36 rounded-lg border border-slate-200 object-cover"
+ :src="item.profile || '/logo.png'"
+ alt="profile"
+ class="h-44 w-36 border border-slate-200 object-cover"
               >
             </div>
             <div class="flex-1 space-y-2">
@@ -348,18 +348,18 @@ async function createSector() {
                 <div class="flex items-center gap-1">
                   <UiTooltip text="ແກ້ໄຂ" position="top">
                     <button
-                      type="button"
-                      class="tw-btn-icon text-primary hover:bg-primary/10"
-                      @click.stop="updateEm(item.id)"
+ type="button"
+ class="tw-btn-icon text-primary hover:bg-primary/10"
+ @click.stop="updateEm(item.id)"
                     >
                       <UiIcon name="mdi-account-edit" size="18" />
                     </button>
                   </UiTooltip>
                   <UiTooltip text="ລຶບ" position="top">
                     <button
-                      type="button"
-                      class="tw-btn-icon text-red-600 hover:bg-red-50"
-                      @click.stop="openDeleteEm(item.id)"
+ type="button"
+ class="tw-btn-icon text-red-600 hover:bg-red-50"
+ @click.stop="openDeleteEm(item.id)"
                     >
                       <UiIcon name="mdi-delete" size="18" />
                     </button>

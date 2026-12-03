@@ -1,43 +1,43 @@
 <script setup lang="ts">
 export interface ColumnChartItem {
-  label: string
-  primary: number
-  secondary: number
+ label: string
+ primary: number
+ secondary: number
 }
 
 const props = withDefaults(defineProps<{
-  title: string
-  subtitle?: string
-  icon?: string
-  items: ColumnChartItem[]
-  primaryLabel: string
-  secondaryLabel: string
-  primaryColor?: string
-  secondaryColor?: string
-  maxItems?: number
+ title: string
+ subtitle?: string
+ icon?: string
+ items: ColumnChartItem[]
+ primaryLabel: string
+ secondaryLabel: string
+ primaryColor?: string
+ secondaryColor?: string
+ maxItems?: number
 }>(), {
-  subtitle: '',
-  icon: 'mdi-chart-bar',
-  primaryColor: '#0D9488',
-  secondaryColor: '#0284C7',
-  maxItems: 8,
+ subtitle: '',
+ icon: 'mdi-chart-bar',
+ primaryColor: '#0D9488',
+ secondaryColor: '#0284C7',
+ maxItems: 8,
 })
 
 const hoveredIdx = ref<number | null>(null)
 
 const visibleItems = computed(() =>
-  [...props.items]
+ [...props.items]
     .sort((a, b) => (b.primary + b.secondary) - (a.primary + a.secondary))
     .slice(0, props.maxItems),
 )
 
 const maxValue = computed(() =>
-  Math.max(1, ...visibleItems.value.flatMap(i => [i.primary, i.secondary])),
+ Math.max(1, ...visibleItems.value.flatMap(i => [i.primary, i.secondary])),
 )
 
 function barHeight(val: number) {
-  if (val <= 0) return '2px'
-  return `${Math.max(6, Math.round((val / maxValue.value) * 100))}%`
+ if (val <= 0) return '2px'
+ return `${Math.max(6, Math.round((val / maxValue.value) * 100))}%`
 }
 </script>
 
@@ -45,7 +45,7 @@ function barHeight(val: number) {
   <div class="tw-card flex flex-col p-5">
     <div class="mb-4 flex flex-wrap items-start justify-between gap-3">
       <div class="flex items-center gap-2.5">
-        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-600">
+        <div class="flex h-9 w-9 shrink-0 items-center justify-center bg-teal-50 text-teal-600">
           <UiIcon :name="icon" size="20" />
         </div>
         <div>
@@ -57,11 +57,11 @@ function barHeight(val: number) {
       <!-- Series Legend -->
       <div class="flex items-center gap-3 text-xs font-medium text-slate-600">
         <span class="inline-flex items-center gap-1.5">
-          <span class="h-2.5 w-2.5 rounded-xs" :style="{ backgroundColor: primaryColor }" />
+          <span class="h-2.5 w-2.5" :style="{ backgroundColor: primaryColor }" />
           {{ primaryLabel }}
         </span>
         <span class="inline-flex items-center gap-1.5">
-          <span class="h-2.5 w-2.5 rounded-xs" :style="{ backgroundColor: secondaryColor }" />
+          <span class="h-2.5 w-2.5" :style="{ backgroundColor: secondaryColor }" />
           {{ secondaryLabel }}
         </span>
       </div>
@@ -80,16 +80,16 @@ function barHeight(val: number) {
         <div class="pointer-events-none absolute inset-x-0 top-1/2 border-t border-dashed border-slate-200/70" />
 
         <div
-          v-for="(item, idx) in visibleItems"
-          :key="idx"
-          class="group relative flex h-full flex-1 flex-col items-center justify-end"
-          @mouseenter="hoveredIdx = idx"
-          @mouseleave="hoveredIdx = null"
+ v-for="(item, idx) in visibleItems"
+ :key="idx"
+ class="group relative flex h-full flex-1 flex-col items-center justify-end"
+ @mouseenter="hoveredIdx = idx"
+ @mouseleave="hoveredIdx = null"
         >
           <!-- Hover Tooltip -->
           <div
-            v-if="hoveredIdx === idx"
-            class="pointer-events-none absolute -top-2 z-20 -translate-y-full whitespace-nowrap rounded-xl bg-slate-900 px-3 py-2 text-[11px] text-white shadow-lg"
+ v-if="hoveredIdx === idx"
+ class="pointer-events-none absolute -top-2 z-20 -translate-y-full whitespace-nowrap bg-slate-900 px-3 py-2 text-[11px] text-white shadow-lg"
           >
             <p class="font-semibold">{{ item.label }}</p>
             <p class="mt-0.5 text-teal-300">{{ primaryLabel }}: {{ item.primary }}</p>
@@ -100,15 +100,15 @@ function barHeight(val: number) {
             <div class="flex h-full flex-1 flex-col items-center justify-end">
               <span class="mb-1 text-[10px] font-semibold text-slate-500">{{ item.primary }}</span>
               <div
-                class="w-full rounded-t-md transition-all duration-300 group-hover:opacity-90"
-                :style="{ height: barHeight(item.primary), backgroundColor: primaryColor }"
+ class="w-full transition-all duration-300 group-hover:opacity-90"
+ :style="{ height: barHeight(item.primary), backgroundColor: primaryColor }"
               />
             </div>
             <div class="flex h-full flex-1 flex-col items-center justify-end">
               <span class="mb-1 text-[10px] font-semibold text-slate-500">{{ item.secondary }}</span>
               <div
-                class="w-full rounded-t-md transition-all duration-300 group-hover:opacity-90"
-                :style="{ height: barHeight(item.secondary), backgroundColor: secondaryColor }"
+ class="w-full transition-all duration-300 group-hover:opacity-90"
+ :style="{ height: barHeight(item.secondary), backgroundColor: secondaryColor }"
               />
             </div>
           </div>
@@ -118,10 +118,10 @@ function barHeight(val: number) {
       <!-- X-Axis Labels -->
       <div class="mt-2 flex justify-around gap-2 px-2">
         <div
-          v-for="(item, idx) in visibleItems"
-          :key="idx"
-          class="flex-1 truncate text-center text-[11px] font-medium text-slate-500"
-          :title="item.label"
+ v-for="(item, idx) in visibleItems"
+ :key="idx"
+ class="flex-1 truncate text-center text-[11px] font-medium text-slate-500"
+ :title="item.label"
         >
           {{ item.label }}
         </div>

@@ -16,57 +16,57 @@ const loading = ref(false)
 const id = computed(() => route.params.id)
 
 onMounted(async () => {
-  try {
-    const res = await api.get<any[]>(`/department-organizations-member/${id.value}`)
-    user.value = Array.isArray(res) ? (res[0] ?? {}) : (res ?? {})
+ try {
+ const res = await api.get<any[]>(`/department-organizations-member/${id.value}`)
+ user.value = Array.isArray(res) ? (res[0] ?? {}) : (res ?? {})
   }
-  catch (error) {
-    console.error(error)
+ catch (error) {
+ console.error(error)
   }
 })
 
 function onFileChange(e: Event) {
-  const file = (e.target as HTMLInputElement).files?.[0] ?? null
-  images.value = file
-  uploadImage(file)
+ const file = (e.target as HTMLInputElement).files?.[0] ?? null
+ images.value = file
+ uploadImage(file)
 }
 
 async function uploadImage(files: File | File[] | null) {
-  const file = Array.isArray(files) ? files[0] : files
-  if (!file) return
-  url.value = URL.createObjectURL(file)
-  image.value = url.value
-  const formData = new FormData()
-  formData.append('file', file)
-  try {
-    const res = await api.post<UploadResponse>('upload', formData)
-    imageUrl.value = res?.url ?? ''
+ const file = Array.isArray(files) ? files[0] : files
+ if (!file) return
+ url.value = URL.createObjectURL(file)
+ image.value = url.value
+ const formData = new FormData()
+ formData.append('file', file)
+ try {
+ const res = await api.post<UploadResponse>('upload', formData)
+ imageUrl.value = res?.url ?? ''
   }
-  catch (error) {
-    console.error(error)
+ catch (error) {
+ console.error(error)
   }
 }
 
 function getImage() {
-  document.getElementById('picture')?.click()
+ document.getElementById('picture')?.click()
 }
 
 async function updateData() {
-  loading.value = true
-  try {
-    const payload = {
+ loading.value = true
+ try {
+ const payload = {
       ...user.value,
-      profile: imageUrl.value || user.value.profile,
+ profile: imageUrl.value || user.value.profile,
     }
-    await api.put(`/department-organization-member/${id.value}`, payload)
-    toast.success('ສຳເລັດ')
-    router.back()
+ await api.put(`/department-organization-member/${id.value}`, payload)
+ toast.success('ສຳເລັດ')
+ router.back()
   }
-  catch (error) {
-    console.error(error)
+ catch (error) {
+ console.error(error)
   }
-  finally {
-    loading.value = false
+ finally {
+ loading.value = false
   }
 }
 </script>
@@ -80,23 +80,23 @@ async function updateData() {
         </div>
 
         <input
-          id="picture"
-          type="file"
-          accept="image/*"
-          class="hidden"
-          @change="onFileChange"
+ id="picture"
+ type="file"
+ accept="image/*"
+ class="hidden"
+ @change="onFileChange"
         >
 
         <div class="flex justify-center py-6">
           <button
-            type="button"
-            class="h-36 w-36 overflow-hidden rounded-full border-4 border-primary/20 bg-primary/10 shadow transition hover:opacity-90"
-            @click="getImage"
+ type="button"
+ class="h-36 w-36 overflow-hidden border-4 border-primary/20 bg-primary/10 shadow transition hover:opacity-90"
+ @click="getImage"
           >
             <img
-              :src="image || user.profile || '/logo.png'"
-              alt="profile"
-              class="h-full w-full object-cover"
+ :src="image || user.profile || '/logo.png'"
+ alt="profile"
+ class="h-full w-full object-cover"
             >
           </button>
         </div>
@@ -125,11 +125,11 @@ async function updateData() {
           <div class="md:col-span-2">
             <label class="tw-label">ປະຫັວດຫຍໍ້</label>
             <textarea
-              v-model="user.details"
-              rows="4"
-              required
-              class="tw-input"
-              placeholder="ປະຫັວດຫຍໍ້"
+ v-model="user.details"
+ rows="4"
+ required
+ class="tw-input"
+ placeholder="ປະຫັວດຫຍໍ້"
             />
           </div>
         </div>

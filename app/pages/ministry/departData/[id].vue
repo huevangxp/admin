@@ -33,10 +33,10 @@ const loading = ref(false)
 
 const headers: DataTableHeader[] = [
   {
-    title: 'ລ/ດ',
-    align: 'start',
-    sortable: false,
-    key: 'idx',
+ title: 'ລ/ດ',
+ align: 'start',
+ sortable: false,
+ key: 'idx',
   },
   { title: 'ຊື່', key: 'department_title' },
   { title: 'ວັນທີ່ສ້າງ', key: 'created_at' },
@@ -46,186 +46,186 @@ const headers: DataTableHeader[] = [
 const id = computed(() => route.params.id as string)
 
 async function getData() {
-  try {
-    const res = await api.get<Record<string, any>[]>('/get-all-department-prepare?status=department')
-    dataPrepare.value = res ?? []
+ try {
+ const res = await api.get<Record<string, any>[]>('/get-all-department-prepare?status=department')
+ dataPrepare.value = res ?? []
   }
-  catch (err) {
-    console.error(err)
+ catch (err) {
+ console.error(err)
   }
 }
 
 function openDelete(itemId: string | number) {
-  emId.value = itemId
-  openDeleteData.value = true
+ emId.value = itemId
+ openDeleteData.value = true
 }
 
 function updateEm(itemId: string | number) {
-  try {
-    router.push(`/ministry/departData/update/${itemId}`)
+ try {
+ router.push(`/ministry/departData/update/${itemId}`)
   }
-  catch (error) {
-    console.error(error)
+ catch (error) {
+ console.error(error)
   }
 }
 
 async function deleteEm() {
-  try {
-    await api.delete(`/delete-employee/${emId.value}`)
-    toast.success('ສຳເລັດ')
-    openDeleteData.value = false
+ try {
+ await api.delete(`/delete-employee/${emId.value}`)
+ toast.success('ສຳເລັດ')
+ openDeleteData.value = false
 
-    const res = await api.get<Record<string, any>[]>(
+ const res = await api.get<Record<string, any>[]>(
       `/employee?id=${showData.value.id}&level=2&table_name=ພະແນກ`,
     )
-    dataView.value = res ?? []
+ dataView.value = res ?? []
   }
-  catch (error) {
-    console.error(error)
+ catch (error) {
+ console.error(error)
   }
 }
 
 async function openShowUser(item: Record<string, any>) {
-  showData.value = item
-  dialogEmployee.value = true
-  try {
-    const res = await api.get<Record<string, any>[]>(
+ showData.value = item
+ dialogEmployee.value = true
+ try {
+ const res = await api.get<Record<string, any>[]>(
       `/employee?id=${item.id}&level=2&table_name=ພະແນກ`,
     )
-    dataView.value = res ?? []
+ dataView.value = res ?? []
   }
-  catch (error) {
-    console.error(error)
+ catch (error) {
+ console.error(error)
   }
 }
 
 async function seleteDepartment() {
-  loading.value = true
-  try {
-    const res = await api.get<Record<string, any>[]>(`/select_all_department_id/${id.value}`)
-    items.value = res ?? []
+ loading.value = true
+ try {
+ const res = await api.get<Record<string, any>[]>(`/select_all_department_id/${id.value}`)
+ items.value = res ?? []
   }
-  catch (error) {
-    console.error(error)
+ catch (error) {
+ console.error(error)
   }
-  finally {
-    loading.value = false
+ finally {
+ loading.value = false
   }
 }
 
 function openUpdate(item: Record<string, any>) {
-  updateData.value = { ...item }
-  dialogUpdate.value = true
+ updateData.value = { ...item }
+ dialogUpdate.value = true
 }
 
 async function updateDepartment() {
-  if (!updateData.value.department_title) {
-    toast.error('ຈຳເປັນ')
-    return
+ if (!updateData.value.department_title) {
+ toast.error('ຈຳເປັນ')
+ return
   }
-  const payload = {
-    department: updateData.value.department_title,
+ const payload = {
+ department: updateData.value.department_title,
   }
-  try {
-    await api.put(`/department/${updateData.value.id}`, payload)
-    dialogUpdate.value = false
-    toast.success('ສຳເລັດ')
-    await seleteDepartment()
+ try {
+ await api.put(`/department/${updateData.value.id}`, payload)
+ dialogUpdate.value = false
+ toast.success('ສຳເລັດ')
+ await seleteDepartment()
   }
-  catch {
-    toast.error('ບໍສຳເລັດ')
+ catch {
+ toast.error('ບໍສຳເລັດ')
   }
 }
 
 async function createDepartment() {
-  try {
-    if (!title.value) {
-      toast.error('ປ້ອນຂໍ້ມູນໃຫ້ຄົບ')
-      return
+ try {
+ if (!title.value) {
+ toast.error('ປ້ອນຂໍ້ມູນໃຫ້ຄົບ')
+ return
     }
-    const payload = {
-      department_title: title.value,
-      department_organization_id: id.value,
+ const payload = {
+ department_title: title.value,
+ department_organization_id: id.value,
     }
-    await api.post('/department', payload)
-    toast.success('ສ້າງສຳເລັດ')
-    dialogDepartment.value = false
-    title.value = ''
-    await seleteDepartment()
+ await api.post('/department', payload)
+ toast.success('ສ້າງສຳເລັດ')
+ dialogDepartment.value = false
+ title.value = ''
+ await seleteDepartment()
   }
-  catch (error) {
-    console.error(error)
+ catch (error) {
+ console.error(error)
   }
 }
 
 function openCreateEm(itemId: string | number) {
-  did.value = itemId
-  dialogCreateEmployee.value = true
+ did.value = itemId
+ dialogCreateEmployee.value = true
 }
 
 async function member() {
-  try {
-    const payload = {
-      department_id: did.value,
-      profile: imageUrl.value,
+ try {
+ const payload = {
+ department_id: did.value,
+ profile: imageUrl.value,
       ...user.value,
     }
-    await api.post('/department-menber', payload)
-    toast.success('ສຳເລັດ')
-    dialogCreateEmployee.value = false
+ await api.post('/department-menber', payload)
+ toast.success('ສຳເລັດ')
+ dialogCreateEmployee.value = false
   }
-  catch (error) {
-    console.error(error)
+ catch (error) {
+ console.error(error)
   }
 }
 
 function deleteUserDialog(itemId: string | number) {
-  userId.value = itemId
-  deleteDialog.value = true
+ userId.value = itemId
+ deleteDialog.value = true
 }
 
 async function deleteUser() {
-  try {
-    await api.delete(`/department/${userId.value}`)
-    toast.success('ສຳເລັດ')
-    deleteDialog.value = false
-    await seleteDepartment()
+ try {
+ await api.delete(`/department/${userId.value}`)
+ toast.success('ສຳເລັດ')
+ deleteDialog.value = false
+ await seleteDepartment()
   }
-  catch {
-    toast.error('ບໍ່ສາມາດລຶບໄດ້')
+ catch {
+ toast.error('ບໍ່ສາມາດລຶບໄດ້')
   }
 }
 
 async function uploadImage(files: File | File[] | null) {
-  const file = Array.isArray(files) ? files[0] : files
-  if (!file) return
-  images.value = file
-  image.value = URL.createObjectURL(file)
-  const formData = new FormData()
-  formData.append('file', file)
-  try {
-    const res = await api.post<UploadResponse>('upload', formData)
-    imageUrl.value = res?.url ?? ''
+ const file = Array.isArray(files) ? files[0] : files
+ if (!file) return
+ images.value = file
+ image.value = URL.createObjectURL(file)
+ const formData = new FormData()
+ formData.append('file', file)
+ try {
+ const res = await api.post<UploadResponse>('upload', formData)
+ imageUrl.value = res?.url ?? ''
   }
-  catch (error) {
-    console.error(error)
+ catch (error) {
+ console.error(error)
   }
 }
 
 function getImage() {
-  document.getElementById('picture')?.click()
+ document.getElementById('picture')?.click()
 }
 
 onMounted(() => {
-  seleteDepartment()
-  getData()
+ seleteDepartment()
+ getData()
 })
 
 defineExpose({
-  openCreateEm,
-  member,
-  uploadImage,
-  getImage,
+ openCreateEm,
+ member,
+ uploadImage,
+ getImage,
 })
 </script>
 
@@ -236,12 +236,12 @@ defineExpose({
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div class="relative w-full sm:max-w-md">
         <input
-          id="id"
-          v-model="search"
-          type="text"
-          name="ຄົ້ນຫາ"
-          placeholder="ຄົ້ນຫາ"
-          class="tw-input pr-10"
+ id="id"
+ v-model="search"
+ type="text"
+ name="ຄົ້ນຫາ"
+ placeholder="ຄົ້ນຫາ"
+ class="tw-input pr-10"
         >
         <span class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-400">
           <UiIcon name="mdi-magnify" size="18" />
@@ -253,10 +253,10 @@ defineExpose({
           ຍົກເລິກ
         </button>
         <button
-          v-if="role === 'ministry_admin' || role === 'super_admin'"
-          type="button"
-          class="tw-btn-outline"
-          @click="dialogDepartment = true"
+ v-if="role === 'ministry_admin' || role === 'super_admin'"
+ type="button"
+ class="tw-btn-outline"
+ @click="dialogDepartment = true"
         >
           ສ້າງພະແນກ
         </button>
@@ -264,12 +264,12 @@ defineExpose({
     </div>
 
     <UiDataTable
-      :headers="headers"
-      :items="items"
-      :loading="loading"
-      :search="search"
-      :items-per-page="10"
-      no-data-text="ຍັງບໍ່ມີຂໍ້ມູນ"
+ :headers="headers"
+ :items="items"
+ :loading="loading"
+ :search="search"
+ :items-per-page="10"
+ no-data-text="ຍັງບໍ່ມີຂໍ້ມູນ"
     >
       <template #no-data>
         <span class="text-base font-medium text-red-600">ຍັງບໍ່ມີຂໍ້ມູນ</span>
@@ -277,9 +277,9 @@ defineExpose({
 
       <template #item.profile="{ item }">
         <img
-          :src="item?.profile || '/logo.png'"
-          alt="profile"
-          class="h-14 w-14 rounded-full border border-slate-200 object-cover"
+ :src="item?.profile || '/logo.png'"
+ alt="profile"
+ class="h-14 w-14 border border-slate-200 object-cover"
         >
       </template>
 
@@ -295,18 +295,18 @@ defineExpose({
         <div v-if="role === 'ministry_admin' || role === 'super_admin'" class="flex items-center gap-1">
           <UiTooltip text="ລຶບ" position="top">
             <button
-              type="button"
-              class="tw-btn-icon text-red-600 hover:bg-red-50"
-              @click.stop="deleteUserDialog(item.id)"
+ type="button"
+ class="tw-btn-icon text-red-600 hover:bg-red-50"
+ @click.stop="deleteUserDialog(item.id)"
             >
               <UiIcon name="mdi-delete" size="18" />
             </button>
           </UiTooltip>
           <UiTooltip text="ແກ້ໄຂ" position="top">
             <button
-              type="button"
-              class="tw-btn-icon text-primary hover:bg-primary/10"
-              @click.stop="openUpdate(item)"
+ type="button"
+ class="tw-btn-icon text-primary hover:bg-primary/10"
+ @click.stop="openUpdate(item)"
             >
               <UiIcon name="mdi-pencil" size="18" />
             </button>
@@ -325,11 +325,11 @@ defineExpose({
         <div class="p-6">
           <label class="tw-label">ຊື່ພະແນກ</label>
           <input
-            v-model="title"
-            type="text"
-            class="tw-input"
-            placeholder="ຊື່ພະແນກ"
-            required
+ v-model="title"
+ type="text"
+ class="tw-input"
+ placeholder="ຊື່ພະແນກ"
+ required
           >
         </div>
         <div class="flex items-center justify-end gap-2 border-t border-slate-200 bg-slate-50 px-6 py-3">
@@ -352,11 +352,11 @@ defineExpose({
         <div class="p-6">
           <label class="tw-label">ເລືອກພະແນກ</label>
           <input
-            v-model="updateData.department_title"
-            type="text"
-            class="tw-input"
-            placeholder="ເລືອກພະແນກ"
-            required
+ v-model="updateData.department_title"
+ type="text"
+ class="tw-input"
+ placeholder="ເລືອກພະແນກ"
+ required
           >
         </div>
         <div class="flex items-center justify-end gap-2 border-t border-slate-200 bg-slate-50 px-6 py-3">
@@ -410,7 +410,7 @@ defineExpose({
     <UiModal v-model="dialogEmployee" max-width="95vw">
       <div class="flex items-center justify-between border-b border-slate-200 bg-white px-6 py-4">
         <div class="flex items-center gap-3">
-          <div class="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white">
+          <div class="flex h-10 w-10 items-center justify-center bg-primary text-white">
             <UiIcon name="mdi-account" size="22" color="text-white" />
           </div>
           <h2 class="text-lg font-semibold text-slate-800">
@@ -418,9 +418,9 @@ defineExpose({
           </h2>
         </div>
         <button
-          type="button"
-          class="tw-btn-icon text-primary hover:bg-primary/10"
-          @click="dialogEmployee = false"
+ type="button"
+ class="tw-btn-icon text-primary hover:bg-primary/10"
+ @click="dialogEmployee = false"
         >
           <UiIcon name="mdi-power" size="22" />
         </button>
@@ -433,15 +433,15 @@ defineExpose({
 
         <div v-else class="divide-y divide-slate-200">
           <div
-            v-for="(item, index) in dataView"
-            :key="index"
-            class="flex flex-col gap-5 py-5 md:flex-row"
+ v-for="(item, index) in dataView"
+ :key="index"
+ class="flex flex-col gap-5 py-5 md:flex-row"
           >
-            <div class="h-48 w-full shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-slate-50 md:w-44">
+            <div class="h-48 w-full shrink-0 overflow-hidden border border-slate-200 bg-slate-50 md:w-44">
               <img
-                :src="item.profile || '/logo.png'"
-                alt="profile"
-                class="h-full w-full object-contain"
+ :src="item.profile || '/logo.png'"
+ alt="profile"
+ class="h-full w-full object-contain"
               >
             </div>
 
@@ -454,18 +454,18 @@ defineExpose({
                 <div class="flex shrink-0 items-center gap-1">
                   <UiTooltip text="ລຶບ" position="top">
                     <button
-                      type="button"
-                      class="tw-btn-icon text-red-600 hover:bg-red-50"
-                      @click.stop="openDelete(item.id)"
+ type="button"
+ class="tw-btn-icon text-red-600 hover:bg-red-50"
+ @click.stop="openDelete(item.id)"
                     >
                       <UiIcon name="mdi-delete" size="18" />
                     </button>
                   </UiTooltip>
                   <UiTooltip text="ແກ້ໄຂ" position="top">
                     <button
-                      type="button"
-                      class="tw-btn-icon text-primary hover:bg-primary/10"
-                      @click.stop="updateEm(item.id)"
+ type="button"
+ class="tw-btn-icon text-primary hover:bg-primary/10"
+ @click.stop="updateEm(item.id)"
                     >
                       <UiIcon name="mdi-account-edit" size="18" />
                     </button>
