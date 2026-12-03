@@ -88,7 +88,7 @@ async function createAdmin() {
 
 <template>
   <div class="min-h-screen px-4 py-8">
-    <form class="tw-card mx-auto max-w-[820px] overflow-hidden" @submit.prevent="createAdmin()">
+    <form class="tw-card w-full overflow-hidden" @submit.prevent="createAdmin()">
       <div class="flex items-center gap-3 bg-gradient-to-r from-[#0F766E] to-[#0D9488] px-6 py-4 text-white">
         <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15">
           <UiIcon name="mdi-shield-crown-outline" size="22" color="text-white" />

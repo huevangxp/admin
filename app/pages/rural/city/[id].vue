@@ -33,7 +33,6 @@ const headers: DataTableHeader[] = [
   },
   { title: 'ເມືອງ', key: 'title' },
   { title: 'ວັນທີ່ສ້າງ', key: 'created_at' },
-  { title: 'ຈັດການສະມາຊິກ', key: 'employee', align: 'center', sortable: false },
   { title: 'ຈັດການ', key: 'actions', align: 'center', sortable: false },
 ]
 
@@ -200,29 +199,6 @@ async function getCity() {
         <div>{{ formatDate(item.created_at) }}</div>
       </template>
 
-      <template #item.employee="{ item }">
-        <div class="flex items-center justify-center gap-1" @click.stop>
-          <UiTooltip text="ເບິ່ງສະມາຊິກ" position="bottom">
-            <button
-              type="button"
-              class="tw-btn-icon text-teal-600 hover:bg-teal-50"
-              @click="openEmployees(item, 'list')"
-            >
-              <UiIcon name="mdi-account-group" size="20" />
-            </button>
-          </UiTooltip>
-          <UiTooltip v-if="canManage" text="ເພີ່ມສະມາຊິກ" position="bottom">
-            <button
-              type="button"
-              class="tw-btn-icon text-primary hover:bg-primary/10"
-              @click="openEmployees(item, 'create')"
-            >
-              <UiIcon name="mdi-account-multiple-plus" size="20" />
-            </button>
-          </UiTooltip>
-        </div>
-      </template>
-
       <template #item.actions="{ item }">
         <div v-if="canManage" class="flex items-center justify-center gap-1">
           <UiTooltip text="ລືບ" position="bottom">
@@ -308,14 +284,5 @@ async function getCity() {
         </button>
       </div>
     </UiModal>
-
-    <UiEmployeeManagerModal
-      v-model="empModal"
-      :entity-id="empEntityId"
-      :entity-title="empEntityTitle"
-      level="7"
-      table-name="ຂັ້ນເມືອງ"
-      :can-manage="canManage"
-    />
   </div>
 </template>

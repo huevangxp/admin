@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { NavItem } from '~/types'
+import type { NavSection } from '~/types'
 
 const route = useRoute()
 const router = useRouter()
@@ -11,7 +11,6 @@ const dialog = ref(false)
 const sidebarCollapsed = ref(false)
 const mobileOpen = ref(false)
 const notifOpen = ref(false)
-const openGroups = ref<Record<string, boolean>>({})
 
 const name = useCookie<string | null>('name')
 const id = useCookie<string | null>('userId')
@@ -21,68 +20,127 @@ const role = useCookie<string | null>('role')
 const title = useCookie<string | null>('title')
 const pid = useCookie<string | null>('pid')
 
-const ruralItems: NavItem[] = [
-  { icon: 'mdi-account-cog-outline', title: 'ຈັດການ admin', to: '/rural/admin' },
-  { icon: 'mdi-account-group-outline', title: 'ຈັດການສະມາຊິກ', to: '/rural/member' },
+const ruralSections: NavSection[] = [
   {
-    icon: 'mdi-file-chart-outline',
-    title: 'ລາຍງານ',
-    children: [
-      { icon: 'mdi-home-city-outline', title: 'ເມືອງ', to: '/reports/rural/sector' },
-      { icon: 'mdi-chart-box-outline', title: 'ຂະແໜງ', to: '/reports/rural' },
+    section: 'ຈັດການກົງຈັກທ້ອງຖີ່ນ',
+    items: [
+      { icon: 'mdi-home-city-outline', title: 'ກົງຈັກທ້ອງຖີ່ນ', component: 'rural-nav' },
+      { icon: 'mdi-sitemap-outline', title: 'ແຜນຜັງກົງຈັກ (Org Chart)', to: '/orgchart' },
+    ],
+  },
+  {
+    section: 'ບຸກຄະລາກອນ & ຜູ້ດູແລ',
+    items: [
+      { icon: 'mdi-account-switch-outline', title: 'ພະນັກງານຂັ້ນທ້ອງຖີ່ນ', to: '/employee/rural' },
+      { icon: 'mdi-account-cog-outline', title: 'ຈັດການ admin', to: '/rural/admin' },
+      { icon: 'mdi-account-group-outline', title: 'ຈັດການສະມາຊິກ', to: '/rural/member' },
+    ],
+  },
+  {
+    section: 'ລາຍງານ',
+    items: [
+      { icon: 'mdi-home-city-outline', title: 'ລາຍງານເມືອງ', to: '/reports/rural/sector' },
+      { icon: 'mdi-chart-box-outline', title: 'ລາຍງານຂະແໜງ', to: '/reports/rural' },
     ],
   },
 ]
 
-const ministryItems: NavItem[] = [
-  { icon: 'mdi-account-cog-outline', title: 'ຈັດການ admin', to: '/ministry/admin' },
-  { icon: 'mdi-account-group-outline', title: 'ຈັດການສະມາຊິກ', to: '/ministry/member' },
-  { icon: 'mdi-file-chart-outline', title: 'ລາຍງານ', to: '/reports/ministry' },
-]
-
-const superAdminItems: NavItem[] = [
-  { icon: 'mdi-view-dashboard-outline', title: 'ໜ້າຫຼັກ', to: '/' },
+const ministrySections = computed<NavSection[]>(() => [
   {
-    icon: 'mdi-database-outline',
-    title: 'ຈັດການຂໍ້ມູນພື້ນຖານ',
-    children: [
+    section: 'ຈັດການກົງຈັກກະຊວງ',
+    items: [
+      {
+        icon: 'mdi-database-edit-outline',
+        title: 'ຈັດການຂໍ້ມູນ',
+        to: `/ministry/department/${id.value}`,
+        activePrefix: '/ministry/department',
+      },
+      { icon: 'mdi-sitemap-outline', title: 'ແຜນຜັງກົງຈັກ (Org Chart)', to: '/orgchart' },
+    ],
+  },
+  {
+    section: 'ບຸກຄະລາກອນ & ຜູ້ດູແລ',
+    items: [
+      { icon: 'mdi-account-switch-outline', title: 'ພະນັກງານຂັ້ນສູນກາງ', to: '/employee/central' },
+      { icon: 'mdi-account-cog-outline', title: 'ຈັດການ admin', to: '/ministry/admin' },
+      { icon: 'mdi-account-group-outline', title: 'ຈັດການສະມາຊິກ', to: '/ministry/member' },
+    ],
+  },
+  {
+    section: 'ລາຍງານ',
+    items: [
+      { icon: 'mdi-file-chart-outline', title: 'ລາຍງານ', to: '/reports/ministry' },
+    ],
+  },
+])
+
+const superAdminSections: NavSection[] = [
+  {
+    section: 'ພາບລວມ',
+    items: [
+      { icon: 'mdi-view-dashboard-outline', title: 'ໜ້າຫຼັກ', to: '/' },
+      { icon: 'mdi-sitemap-outline', title: 'ແຜນຜັງກົງຈັກ (Org Chart)', to: '/orgchart' },
+    ],
+  },
+  {
+    section: 'ກົມຈັດຕັ້ງຂັ້ນສູນກາງ',
+    items: [
+      { icon: 'mdi-bank-outline', title: 'ກະຊວງ', to: '/ministry' },
+      { icon: 'mdi-domain', title: 'ອົງການທຽບເທົ່າກະຊວງ', to: '/ministry/equivalent' },
+    ],
+  },
+  {
+    section: 'ກົມຈັດຕັ້ງຂັ້ນທ້ອງຖີ່ນ',
+    items: [
+      { icon: 'mdi-map-marker-radius-outline', title: 'ຂໍ້ມູນແຂວງ', to: '/rural' },
+      { icon: 'mdi-file-tree-outline', title: 'ຂໍ້ມູນຂະແໜງ', to: '/rural/sector' },
+      { icon: 'mdi-city-variant-outline', title: 'ຂໍ້ມູນເມືອງ', to: '/rural/city' },
+    ],
+  },
+  {
+    section: 'ຈັດການພະນັກງານ',
+    items: [
+      { icon: 'mdi-bank-outline', title: 'ພະນັກງານຂັ້ນສູນກາງ', to: '/employee/central' },
+      { icon: 'mdi-home-city-outline', title: 'ພະນັກງານຂັ້ນທ້ອງຖີ່ນ', to: '/employee/rural' },
+    ],
+  },
+  {
+    section: 'ລາຍງານ ແລະ ສະຖິຕິ',
+    items: [
+      { icon: 'mdi-chart-bar', title: 'ລາຍງານຂັ້ນສູນກາງ', to: '/reports/allMinistry' },
+      { icon: 'mdi-chart-donut', title: 'ລາຍງານທ້ອງຖີ່ນຂັ້ນແຂວງ', to: '/reports/allRural' },
+      { icon: 'mdi-chart-pie-outline', title: 'ລາຍງານທ້ອງຖີ່ນຂັ້ນເມືອງ', to: '/reports/allSystem' },
+    ],
+  },
+  {
+    section: 'ຈັດການຂໍ້ມູນພື້ນຖານ',
+    items: [
       { icon: 'mdi-bank-outline', title: 'ຈັດການຂໍ້ມູນກະຊວງ', to: '/dashboard/dataMinistry' },
       { icon: 'mdi-map-marker-radius-outline', title: 'ຈັດການຂໍ້ມູນແຂວງ', to: '/dashboard/dataRarul' },
       { icon: 'mdi-shield-account-outline', title: 'ຈັດການຂໍ້ມູນສິດ', to: '/dashboard/role' },
     ],
   },
   {
-    icon: 'mdi-account-key-outline',
-    title: 'ຂໍ້ມູນສິດທິການໃຊ້ລະບົບ',
-    children: [
+    section: 'ສິດທິການໃຊ້ລະບົບ',
+    items: [
       { icon: 'mdi-shield-crown-outline', title: 'ຂໍ້ມູນ super admin', to: '/dashboard/create' },
       { icon: 'mdi-account-tie-outline', title: 'admin ສູນກາງ', to: '/dashboard/adminMinistry' },
       { icon: 'mdi-account-box-outline', title: 'admin ທ້ອງຖີ່ນ', to: '/dashboard/adminRarul' },
     ],
   },
-  { icon: 'mdi-bank-outline', title: 'ກົມຈັດຕັ້ງຂັ້ນສູນກາງ', to: '/ministry' },
-  {
-    icon: 'mdi-file-chart-outline',
-    title: 'ລາຍງານ',
-    children: [
-      { icon: 'mdi-chart-pie-outline', title: 'ທ້ອງຖີ່ນຂັ້ນເມືອງ', to: '/reports/allSystem' },
-      { icon: 'mdi-chart-bar', title: 'ຂັ້ນສູນກາງ', to: '/reports/allMinistry' },
-      { icon: 'mdi-chart-donut', title: 'ທ້ອງຖີ່ນຂັ້ນແຂວງ', to: '/reports/allRural' },
-    ],
-  },
 ]
 
-const activeMenu = computed<NavItem[]>(() => {
-  if (role.value === 'super_admin') return superAdminItems
-  if (role.value === 'rural_admin') return ruralItems
-  if (role.value === 'ministry_admin') return ministryItems
+const activeMenuSections = computed<NavSection[]>(() => {
+  if (role.value === 'super_admin') return superAdminSections
+  if (role.value === 'rural_admin') return ruralSections
+  if (role.value === 'ministry_admin') return ministrySections.value
   return []
 })
 
 const roleBadge = computed(() => {
-  if (role.value === 'super_admin') return { label: 'Super Admin', lao: 'ຜູ້ດູແລລະບົບສູງສຸດ', cls: 'bg-teal-50 text-teal-700 ring-teal-600/20' }
-  if (role.value === 'ministry_admin') return { label: 'Ministry Admin', lao: 'ຜູ້ດູແລຂັ້ນກະຊວງ', cls: 'bg-sky-50 text-sky-700 ring-sky-600/20' }
-  if (role.value === 'rural_admin') return { label: 'Rural Admin', lao: 'ຜູ້ດູແລຂັ້ນແຂວງ', cls: 'bg-amber-50 text-amber-700 ring-amber-600/20' }
+  if (role.value === 'super_admin') return { label: 'Super Admin', lao: 'ຜູ້ດູແລລະບົບສູງສຸດ', cls: 'bg-primary/10 text-primary-dark ring-primary/20' }
+  if (role.value === 'ministry_admin') return { label: 'Ministry Admin', lao: 'ຜູ້ດູແລຂັ້ນກະຊວງ', cls: 'bg-primary/10 text-primary-dark ring-primary/20' }
+  if (role.value === 'rural_admin') return { label: 'Rural Admin', lao: 'ຜູ້ດູແລຂັ້ນແຂວງ', cls: 'bg-primary/10 text-primary-dark ring-primary/20' }
   return { label: role.value || 'User', lao: 'ຜູ້ໃຊ້ລະບົບ', cls: 'bg-slate-100 text-slate-600 ring-slate-500/20' }
 })
 
@@ -117,42 +175,27 @@ const hasCustomFlowBar = computed(() => {
   )
 })
 
-function isActive(to?: string) {
-  if (!to) return false
-  if (to === '/') return route.path === '/'
-  return route.path === to || route.path.startsWith(`${to}/`)
-}
-
-function isGroupActive(item: NavItem) {
-  return !!item.children?.some(c => isActive(c.to))
+function isActive(to?: string, activePrefix?: string) {
+  const target = activePrefix || to
+  if (!target) return false
+  if (target === '/') return route.path === '/'
+  if (target === '/ministry') {
+    return route.path === '/ministry'
+      || (route.path.startsWith('/ministry/') && !route.path.startsWith('/ministry/equivalent'))
+  }
+  if (target === '/rural') {
+    return route.path === '/rural'
+      || (route.path.startsWith('/rural/') && !route.path.startsWith('/rural/sector') && !route.path.startsWith('/rural/city'))
+  }
+  return route.path === target || route.path.startsWith(`${target}/`)
 }
 
 watch(
   () => route.path,
   () => {
     notifOpen.value = false
-    for (const item of activeMenu.value) {
-      if (item.children && isGroupActive(item)) {
-        openGroups.value[item.title] = true
-      }
-    }
   },
-  { immediate: true },
 )
-
-function toggleGroup(groupTitle: string) {
-  if (sidebarCollapsed.value) {
-    sidebarCollapsed.value = false
-    openGroups.value[groupTitle] = true
-    return
-  }
-  openGroups.value[groupTitle] = !openGroups.value[groupTitle]
-}
-
-function moveMinistry() {
-  router.push(`/ministry/department/${id.value}`)
-  mobileOpen.value = false
-}
 
 function confirmLogout() {
   authStore.clearSessionCookies()
@@ -162,7 +205,7 @@ function confirmLogout() {
 </script>
 
 <template>
-  <div class="flex min-h-screen bg-slate-100 text-slate-800">
+  <div class="flex min-h-screen bg-[#F8FAFC] text-slate-800">
     <!-- Mobile Sidebar Backdrop -->
     <Transition
       enter-active-class="transition duration-200 ease-out"
@@ -191,7 +234,7 @@ function confirmLogout() {
       <!-- Top Institutional Brand Header -->
       <div class="flex h-16 items-center justify-between border-b border-slate-800/90 px-3.5">
         <NuxtLink to="/" class="flex items-center gap-3 overflow-hidden">
-          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 p-1 ring-1 ring-teal-400/30">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 p-1 ring-1 ring-primary/40">
             <img
               :src="role === 'super_admin' ? '/logo.png' : (profile || '/logo.png')"
               alt="Lao PDR Emblem"
@@ -205,7 +248,7 @@ function confirmLogout() {
                 LAO PDR ADMIN
               </p>
             </div>
-            <p class="mt-0.5 truncate text-[11px] text-teal-400">
+            <p class="mt-0.5 truncate text-[11px] text-primary-light">
               ກົງຈັກການຈັດຕັ້ງລັດ
             </p>
           </div>
@@ -222,112 +265,51 @@ function confirmLogout() {
       </div>
 
       <!-- Navigation Menu -->
-      <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1.5">
-        <!-- Quick Manage Data shortcut for ministry_admin -->
-        <UiTooltip v-if="role === 'ministry_admin'" :text="sidebarCollapsed ? 'ຈັດການຂໍ້ມູນ' : ''" position="right" class="w-full">
-          <button
-            type="button"
-            class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition cursor-pointer"
-            :class="sidebarCollapsed ? 'justify-center' : ''"
-            @click="moveMinistry"
+      <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-4">
+        <div
+          v-for="(group, groupIdx) in activeMenuSections"
+          :key="group.section || groupIdx"
+          class="space-y-1.5"
+        >
+          <p
+            v-if="group.section && !sidebarCollapsed"
+            class="px-3 pt-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400/80"
           >
-            <UiIcon name="mdi-database-edit-outline" size="20" class="shrink-0 text-teal-400" />
-            <span v-if="!sidebarCollapsed" class="truncate">ຈັດການຂໍ້ມູນ</span>
-          </button>
-        </UiTooltip>
+            {{ group.section }}
+          </p>
+          <div
+            v-else-if="sidebarCollapsed && groupIdx > 0"
+            class="mx-2 my-2 border-t border-slate-800/80"
+          />
 
-        <!-- Interactive Laos Provincial Hierarchy Sidebar Section (rural_admin) -->
-        <UiRuralSidebarNav
-          v-if="role === 'rural_admin'"
-          :collapsed="sidebarCollapsed"
-          @expand="sidebarCollapsed = false"
-          @navigate="mobileOpen = false"
-        />
+          <template v-for="(item, i) in group.items" :key="i">
+            <!-- Interactive Laos Provincial Hierarchy Tree -->
+            <UiRuralSidebarNav
+              v-if="item.component === 'rural-nav'"
+              :collapsed="sidebarCollapsed"
+              @expand="sidebarCollapsed = false"
+              @navigate="mobileOpen = false"
+            />
 
-        <template v-for="(item, i) in activeMenu" :key="i">
-          <!-- Expandable Accordion Group -->
-          <div v-if="item.children" class="space-y-1">
-            <UiTooltip :text="sidebarCollapsed ? item.title : ''" position="right" class="w-full">
-              <button
-                type="button"
-                class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition cursor-pointer"
+            <!-- Single Nav Link -->
+            <UiTooltip v-else :text="sidebarCollapsed ? item.title : ''" position="right" class="w-full">
+              <NuxtLink
+                :to="item.to"
+                class="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition"
                 :class="[
-                  isGroupActive(item) ? 'bg-slate-800 text-white ring-1 ring-teal-500/20' : 'text-slate-300 hover:bg-slate-800/60 hover:text-white',
+                  isActive(item.to, item.activePrefix)
+                    ? 'bg-primary text-white shadow-sm shadow-primary-dark/40'
+                    : 'text-slate-300 hover:bg-slate-800/70 hover:text-white',
                   sidebarCollapsed ? 'justify-center' : '',
                 ]"
-                @click="toggleGroup(item.title)"
+                @click="mobileOpen = false"
               >
-                <UiIcon
-                  :name="item.icon"
-                  size="20"
-                  class="shrink-0"
-                  :color="isGroupActive(item) ? 'text-teal-400' : 'text-slate-400'"
-                />
-                <span v-if="!sidebarCollapsed" class="flex-1 truncate text-left">{{ item.title }}</span>
-                <UiIcon
-                  v-if="!sidebarCollapsed"
-                  :name="openGroups[item.title] ? 'mdi-chevron-up' : 'mdi-chevron-down'"
-                  size="16"
-                  class="text-slate-500 transition-transform"
-                />
-              </button>
+                <UiIcon :name="item.icon" size="19" class="shrink-0" />
+                <span v-if="!sidebarCollapsed" class="truncate">{{ item.title }}</span>
+              </NuxtLink>
             </UiTooltip>
-
-            <Transition
-              enter-active-class="transition duration-150 ease-out"
-              enter-from-class="opacity-0 -translate-y-1"
-              enter-to-class="opacity-100 translate-y-0"
-              leave-active-class="transition duration-100 ease-in"
-              leave-from-class="opacity-100 translate-y-0"
-              leave-to-class="opacity-0 -translate-y-1"
-            >
-              <div
-                v-if="openGroups[item.title] && !sidebarCollapsed"
-                class="ml-4 space-y-1 border-l border-slate-700/80 pl-3"
-              >
-                <NuxtLink
-                  v-for="(subItem, subI) in item.children"
-                  :key="subI"
-                  :to="subItem.to"
-                  class="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium transition"
-                  :class="isActive(subItem.to)
-                    ? 'bg-teal-600 text-white shadow-sm shadow-teal-950/40'
-                    : 'text-slate-400 hover:bg-slate-800/70 hover:text-slate-100'"
-                  @click="mobileOpen = false"
-                >
-                  <UiIcon :name="subItem.icon" size="16" class="shrink-0" />
-                  <span class="truncate">{{ subItem.title }}</span>
-                </NuxtLink>
-              </div>
-            </Transition>
-          </div>
-
-          <!-- Single Nav Link -->
-          <UiTooltip v-else :text="sidebarCollapsed ? item.title : ''" position="right" class="w-full">
-            <NuxtLink
-              :to="item.to"
-              class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition"
-              :class="[
-                isActive(item.to)
-                  ? 'bg-teal-600 text-white shadow-sm shadow-teal-950/40'
-                  : 'text-slate-300 hover:bg-slate-800/60 hover:text-white',
-                sidebarCollapsed ? 'justify-center' : '',
-              ]"
-              @click="mobileOpen = false"
-            >
-              <UiIcon :name="item.icon" size="20" class="shrink-0" />
-              <span v-if="!sidebarCollapsed" class="truncate">{{ item.title }}</span>
-            </NuxtLink>
-          </UiTooltip>
-
-          <!-- Interactive Laos Provincial Hierarchy Tree right after Ministry for super_admin -->
-          <UiRuralSidebarNav
-            v-if="role === 'super_admin' && item.to === '/ministry'"
-            :collapsed="sidebarCollapsed"
-            @expand="sidebarCollapsed = false"
-            @navigate="mobileOpen = false"
-          />
-        </template>
+          </template>
+        </div>
       </nav>
 
       <!-- Sidebar User Footer -->

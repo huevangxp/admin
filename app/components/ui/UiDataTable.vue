@@ -157,7 +157,7 @@ function alignClass(align?: string) {
         <thead
           :class="plainHeader
             ? 'bg-white text-slate-900 border-b border-slate-200'
-            : 'bg-gradient-to-r from-[#0F766E] to-[#0D9488] text-white print:bg-none print:bg-slate-100 print:text-black'"
+            : 'bg-gradient-to-r from-primary-dark to-primary text-white print:bg-none print:bg-slate-100 print:text-black'"
         >
           <tr>
             <th v-if="showExpand" class="w-10 px-3 py-3.5" />
@@ -210,7 +210,7 @@ function alignClass(align?: string) {
 
           <template v-else v-for="(item, idx) in paginatedItems" :key="getRowId(item, startRowIndex + idx)">
             <tr
-              class="transition-colors hover:bg-teal-50/35"
+              class="transition-colors hover:bg-primary/5"
               @click="emit('click:row', $event, { item, index: startRowIndex + idx })"
             >
               <td v-if="showExpand" class="px-3 py-3 text-center" @click.stop="toggleExpand(item, startRowIndex + idx)">

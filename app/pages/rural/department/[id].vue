@@ -30,7 +30,6 @@ const dessertHeaders: DataTableHeader[] = [
   },
   { title: 'ຊື່ພະແນກ', key: 'title' },
   { title: 'ຂໍ້ມູນຍ່ອຍ', key: 'subnav', align: 'center', sortable: false },
-  { title: 'ຈັດການສະມາຊິກ', key: 'employee', align: 'center', sortable: false },
   { title: 'ຈັດການ', key: 'actions', align: 'center', sortable: false },
 ]
 
@@ -207,29 +206,6 @@ async function createRuralDepartment() {
         </div>
       </template>
 
-      <template #item.employee="{ item }">
-        <div class="flex items-center justify-center gap-1" @click.stop>
-          <UiTooltip text="ເບິ່ງສະມາຊິກ" position="bottom">
-            <button
-              type="button"
-              class="tw-btn-icon text-teal-600 hover:bg-teal-50"
-              @click="openEmployees(item, 'list')"
-            >
-              <UiIcon name="mdi-account-group" size="20" />
-            </button>
-          </UiTooltip>
-          <UiTooltip v-if="canManage" text="ເພີ່ມສະມາຊິກ" position="bottom">
-            <button
-              type="button"
-              class="tw-btn-icon text-primary hover:bg-primary/10"
-              @click="openEmployees(item, 'create')"
-            >
-              <UiIcon name="mdi-account-multiple-plus" size="20" />
-            </button>
-          </UiTooltip>
-        </div>
-      </template>
-
       <template #item.actions="{ item }">
         <div v-if="canManage" class="flex items-center justify-center gap-1" @click.stop>
           <UiTooltip text="ແກ້ໄຂຂໍ້ມູນ" position="bottom">
@@ -298,14 +274,5 @@ async function createRuralDepartment() {
         </button>
       </div>
     </UiModal>
-
-    <UiEmployeeManagerModal
-      v-model="empModal"
-      :entity-id="empEntityId"
-      :entity-title="empEntityTitle"
-      level="6"
-      table-name="ພະແນກແຂວງ"
-      :can-manage="canManage"
-    />
   </div>
 </template>

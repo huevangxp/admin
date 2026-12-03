@@ -50,7 +50,7 @@ async function member() {
 <template>
   <div class="w-full px-4 py-12">
     <form
-      class="tw-card mx-auto max-w-lg overflow-hidden"
+      class="tw-card w-full overflow-hidden"
       @submit.prevent="member"
     >
       <div class="flex items-center gap-3 border-b border-slate-200 px-6 py-4">

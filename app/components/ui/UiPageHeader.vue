@@ -40,7 +40,7 @@ withDefaults(defineProps<{
       </nav>
 
       <div class="flex items-center gap-3">
-        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-600 ring-1 ring-teal-600/15">
+        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary-dark ring-1 ring-primary/20">
           <UiIcon :name="icon" size="24" />
         </div>
         <div class="min-w-0">

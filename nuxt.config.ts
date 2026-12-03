@@ -34,6 +34,7 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
+      // Automatically overridable via NUXT_PUBLIC_API env var
       api: 'http://localhost:9000/api/v1',
     },
   },

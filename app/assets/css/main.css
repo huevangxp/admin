@@ -5,7 +5,8 @@
   --color-primary: #0D9488;
   --color-primary-dark: #0F766E;
   --color-primary-light: #CCFBF1;
-  --color-secondary: #D97706;
+  --color-secondary: #0F172A;
+  --color-surface: #F8FAFC;
   --color-accent: #F1F5F9;
   --color-info: #0284C7;
   --color-warning: #F59E0B;
@@ -17,7 +18,7 @@
   html,
   body {
     font-family: var(--font-sans);
-    background-color: #f1f5f9;
+    background-color: var(--color-surface);
     color: #0f172a;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -60,11 +61,11 @@
   }
 
   .tw-btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-150 cursor-pointer active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed bg-gradient-to-b from-teal-500 to-teal-600 text-white shadow-sm shadow-teal-600/20 hover:from-teal-600 hover:to-teal-700 hover:shadow-md hover:shadow-teal-600/25;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-150 cursor-pointer active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed bg-gradient-to-b from-primary to-primary-dark text-white shadow-sm shadow-primary/20 hover:brightness-105 hover:shadow-md hover:shadow-primary/25;
   }
 
   .tw-btn-outline {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-150 cursor-pointer active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed border border-teal-600/30 text-teal-700 bg-teal-50/50 hover:bg-teal-50 hover:border-teal-600/50;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-150 cursor-pointer active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed border border-primary/30 text-primary-dark bg-primary/5 hover:bg-primary/10 hover:border-primary/50;
   }
 
   .tw-btn-danger {

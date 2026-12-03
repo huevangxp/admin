@@ -35,7 +35,6 @@ const dessertHeaders: DataTableHeader[] = [
   },
   { title: 'ຊື່ກົມ', key: 'department_organization_title' },
   { title: 'ຈັດການ', key: 'actions' },
-  { title: 'ຈັດການສະມາຊິກ', key: 'employee' },
 ]
 
 const id = computed(() => route.params.id as string)
@@ -275,30 +274,6 @@ onMounted(() => {
           </UiTooltip>
         </div>
         <span v-else class="text-xs font-medium text-red-600">ບໍ່ສາມາດແກ້ໄຂໄດ້</span>
-      </template>
-
-      <template #item.employee="{ item }">
-        <div class="flex items-center gap-1">
-          <UiTooltip text="ເບີ່ງສະມາຊິກ" position="bottom">
-            <button
-              type="button"
-              class="tw-btn-icon text-emerald-600 hover:bg-emerald-50"
-              @click.stop="openEmployee(item)"
-            >
-              <UiIcon name="mdi-account-group" size="18" />
-            </button>
-          </UiTooltip>
-
-          <UiTooltip v-if="role === 'ministry_admin' || role === 'super_admin'" text="ສ້າງສະມາຊິກ" position="bottom">
-            <button
-              type="button"
-              class="tw-btn-icon text-green-600 hover:bg-green-50"
-              @click.stop="openCreateEmployee(item.id)"
-            >
-              <UiIcon name="mdi-account-multiple-plus" size="18" />
-            </button>
-          </UiTooltip>
-        </div>
       </template>
     </UiDataTable>
 

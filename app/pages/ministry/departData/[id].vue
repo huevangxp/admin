@@ -41,7 +41,6 @@ const headers: DataTableHeader[] = [
   { title: 'ຊື່', key: 'department_title' },
   { title: 'ວັນທີ່ສ້າງ', key: 'created_at' },
   { title: 'ຈັດການ', key: 'actions' },
-  { title: 'ຈັດການສະມາຊິກ', key: 'employee' },
 ]
 
 const id = computed(() => route.params.id as string)
@@ -314,29 +313,6 @@ defineExpose({
           </UiTooltip>
         </div>
         <span v-else class="text-xs font-medium text-red-600">ບໍ່ສາມາດແກ້ໄຂໄດ້</span>
-      </template>
-
-      <template #item.employee="{ item }">
-        <div class="flex items-center gap-1">
-          <UiTooltip text="ເບີ່ງສະມາຊິກ" position="bottom">
-            <button
-              type="button"
-              class="tw-btn-icon text-emerald-600 hover:bg-emerald-50"
-              @click.stop="openShowUser(item)"
-            >
-              <UiIcon name="mdi-account-group" size="18" />
-            </button>
-          </UiTooltip>
-          <UiTooltip v-if="role === 'ministry_admin' || role === 'super_admin'" text="ສ້າງສະມາຊິກ" position="bottom">
-            <button
-              type="button"
-              class="tw-btn-icon text-green-600 hover:bg-green-50"
-              @click.stop="router.push(`/ministry/departData/member/${item.id}`)"
-            >
-              <UiIcon name="mdi-account-multiple-plus" size="18" />
-            </button>
-          </UiTooltip>
-        </div>
       </template>
     </UiDataTable>
 

@@ -59,7 +59,7 @@ async function member() {
 
 <template>
   <div class="min-h-screen py-8 px-4">
-    <form class="tw-card mx-auto max-w-[800px] overflow-hidden" @submit.prevent="member">
+    <form class="tw-card w-full overflow-hidden" @submit.prevent="member">
       <div class="flex items-center gap-3 border-b border-slate-200 px-6 py-4">
         <span class="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white">
           <UiIcon name="mdi-account" size="22" color="text-white" />

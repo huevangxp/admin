@@ -105,5 +105,12 @@ export interface NavItem {
   icon: string
   title: string
   to?: string
+  activePrefix?: string
   children?: NavItem[]
+  component?: 'rural-nav'
+}
+
+export interface NavSection {
+  section?: string
+  items: NavItem[]
 }

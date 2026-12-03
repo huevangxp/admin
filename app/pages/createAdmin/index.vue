@@ -3,7 +3,7 @@
 
 <template>
   <div class="w-full p-4">
-    <div class="tw-card mx-auto max-w-[800px] p-6">
+    <div class="tw-card w-full p-6">
       <h2 class="mb-5 text-lg font-bold text-slate-800">create admin for manage system</h2>
 
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">

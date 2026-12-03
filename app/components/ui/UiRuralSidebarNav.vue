@@ -262,13 +262,6 @@ const activeDeptPid = computed(() => selectedDepartment.value?.pid ?? activeProv
 
   <!-- RURAL ADMIN: Direct 1-Click Local Management Links -->
   <div v-else-if="role === 'rural_admin'" class="space-y-1">
-    <p
-      v-if="!collapsed"
-      class="px-3 pt-1 pb-1 text-[10px] font-semibold uppercase tracking-wider text-teal-400"
-    >
-      ຈັດການກົງຈັກທ້ອງຖີ່ນ
-    </p>
-
     <UiTooltip :text="collapsed ? 'ພາບລວມພະແນກ' : ''" position="right" class="w-full">
       <button
         type="button"
@@ -336,7 +329,5 @@ const activeDeptPid = computed(() => selectedDepartment.value?.pid ?? activeProv
         <span v-if="!collapsed" class="truncate">ຈັດການເມືອງ</span>
       </button>
     </UiTooltip>
-
-    <div v-if="!collapsed" class="my-2 border-t border-slate-800" />
   </div>
 </template>

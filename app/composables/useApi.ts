@@ -32,7 +32,7 @@ export function useApi() {
         toast.error(err?.data?.message || err?.message || 'Not found')
       }
       if (status === 401 || status === 403) {
-        token.value = null
+        useAuthStore().clearSessionCookies()
         await navigateTo('/login')
       }
       throw err

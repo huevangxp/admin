@@ -9,7 +9,7 @@ const router = useRouter()
 </script>
 
 <template>
-  <div class="mx-auto max-w-2xl py-6">
+  <div class="w-full py-6">
     <div class="tw-card p-6">
       <div class="mb-4 flex items-center justify-between border-b border-slate-200 pb-4">
         <h2 class="text-lg font-semibold text-slate-800">{{ title }}</h2>

@@ -31,7 +31,6 @@ const dessertHeaders: DataTableHeader[] = [
   },
   { title: 'ຊື່ໜ່ວຍງານ', key: 'unit_title' },
   { title: 'ຈັດການ', key: 'actions' },
-  { title: 'ຈັດການສະມາຊິກ', key: 'employee' },
 ]
 
 const id = computed(() => route.params.id)
@@ -239,29 +238,6 @@ async function deleteUnit() {
               @click.stop="openUpdate(item)"
             >
               <UiIcon name="mdi-pencil" size="18" />
-            </button>
-          </UiTooltip>
-        </div>
-      </template>
-
-      <template #item.employee="{ item }">
-        <div class="flex items-center gap-1">
-          <UiTooltip text="ເບີ່ງສະມາຊິກ" position="bottom">
-            <button
-              type="button"
-              class="tw-btn-icon text-emerald-600 hover:bg-emerald-50"
-              @click.stop="openEmployee(item)"
-            >
-              <UiIcon name="mdi-account-group" size="18" />
-            </button>
-          </UiTooltip>
-          <UiTooltip v-if="role === 'rural_admin' || role === 'super_admin'" text="ສ້າງສະມາຊິກ" position="bottom">
-            <button
-              type="button"
-              class="tw-btn-icon text-green-600 hover:bg-green-50"
-              @click.stop="openCreateEmployee(item.id)"
-            >
-              <UiIcon name="mdi-account-multiple-plus" size="18" />
             </button>
           </UiTooltip>
         </div>

@@ -34,7 +34,6 @@ const dessertHeaders: DataTableHeader[] = [
   { title: 'ຊື່ຫ້ອງການ', key: 'title' },
   { title: 'ເມືອງ', key: 'office_title' },
   { title: 'ຈັດການ', key: 'actions' },
-  { title: 'ຈັດການສະມາຊິກ', key: 'employee' },
 ]
 
 const id = computed(() => route.query.id)
@@ -250,29 +249,6 @@ function moveToCityOffice(_event: Event, { item: row }: { item: any }) {
               @click.stop="openUpdate(row)"
             >
               <UiIcon name="mdi-pencil" size="18" />
-            </button>
-          </UiTooltip>
-        </div>
-      </template>
-
-      <template #item.employee="{ item: row }">
-        <div class="flex items-center gap-1">
-          <UiTooltip text="ເບີ່ງສະມາຊິກ" position="bottom">
-            <button
-              type="button"
-              class="tw-btn-icon text-emerald-600 hover:bg-emerald-50"
-              @click.stop="openEmployee(row)"
-            >
-              <UiIcon name="mdi-account-group" size="18" />
-            </button>
-          </UiTooltip>
-          <UiTooltip v-if="role === 'rural_admin' || role === 'super_admin'" text="ສ້າງສະມາຊິກ" position="bottom">
-            <button
-              type="button"
-              class="tw-btn-icon text-green-600 hover:bg-green-50"
-              @click.stop="openCreateEmployee(row.id)"
-            >
-              <UiIcon name="mdi-account-multiple-plus" size="18" />
             </button>
           </UiTooltip>
         </div>

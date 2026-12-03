@@ -47,7 +47,7 @@ function validateForm() {
 <template>
   <div class="w-full p-4 md:p-6">
     <form
-      class="tw-card mx-auto max-w-lg overflow-hidden shadow-lg"
+      class="tw-card w-full overflow-hidden shadow-lg"
       @submit.prevent="validateForm"
     >
       <div class="bg-primary px-6 py-4 text-lg font-semibold text-white">

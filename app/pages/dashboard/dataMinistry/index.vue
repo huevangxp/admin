@@ -23,22 +23,8 @@ const headers: DataTableHeader[] = [
   { title: 'ຮູບພາບ', key: 'profile' },
   { title: 'ຊື່ກະຊວງ', key: 'ministry_title' },
   { title: 'ວັນທີສ້າງ', key: 'createdAt' },
-  { title: 'ຈັດການສະມາຊິກ', key: 'employee', align: 'center', sortable: false },
   { title: 'ຈັດການ', key: 'actions', align: 'center', sortable: false },
 ]
-
-function openEmployees(item: Record<string, any>, mode: 'list' | 'create' = 'list') {
-  if (mode === 'create') {
-    router.push({
-      path: '/employee/create',
-      query: { entityId: String(item.id), level: '0', tableName: 'ກະຊວງ', title: item.ministry_title || '' },
-    })
-    return
-  }
-  empEntityId.value = item.id
-  empEntityTitle.value = item.ministry_title || ''
-  empModal.value = true
-}
 
 const ministry = computed(() => ministryStore.ministry)
 
@@ -107,28 +93,6 @@ async function deleteData() {
       <template #item.createdAt="{ item }">
         {{ formatDate(item.createdAt) }}
       </template>
-      <template #item.employee="{ item }">
-        <div class="flex items-center justify-center gap-1" @click.stop>
-          <UiTooltip text="ເບິ່ງສະມາຊິກ" position="bottom">
-            <button
-              type="button"
-              class="tw-btn-icon text-teal-600 hover:bg-teal-50"
-              @click="openEmployees(item, 'list')"
-            >
-              <UiIcon name="mdi-account-group" size="20" />
-            </button>
-          </UiTooltip>
-          <UiTooltip text="ເພີ່ມສະມາຊິກ" position="bottom">
-            <button
-              type="button"
-              class="tw-btn-icon text-primary hover:bg-primary/10"
-              @click="openEmployees(item, 'create')"
-            >
-              <UiIcon name="mdi-account-multiple-plus" size="20" />
-            </button>
-          </UiTooltip>
-        </div>
-      </template>
       <template #item.actions="{ item }">
         <div class="flex items-center justify-center gap-1">
           <button
@@ -166,14 +130,5 @@ async function deleteData() {
         </button>
       </div>
     </UiModal>
-
-    <UiEmployeeManagerModal
-      v-model="empModal"
-      :entity-id="empEntityId"
-      :entity-title="empEntityTitle"
-      level="0"
-      table-name="ກະຊວງ"
-      :can-manage="true"
-    />
   </div>
 </template>

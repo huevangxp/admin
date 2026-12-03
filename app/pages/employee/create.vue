@@ -88,7 +88,7 @@ async function submitForm() {
 </script>
 
 <template>
-  <div class="mx-auto l space-y-6">
+  <div class="w-full space-y-6">
     <form class="tw-card overflow-hidden" @submit.prevent="submitForm">
       <div class="flex items-center justify-between gap-3 bg-gradient-to-r from-[#0F766E] to-[#0D9488] px-6 py-4 text-white">
         <div class="flex items-center gap-3">

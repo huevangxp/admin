@@ -75,7 +75,7 @@ async function create() {
 
 <template>
   <div class="py-6">
-    <div class="tw-card mx-auto max-w-[600px] overflow-hidden">
+    <div class="tw-card w-full overflow-hidden">
       <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4">
         <h2 class="text-lg font-semibold text-slate-800">{{ currentTitle }}</h2>
         <span class="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-xs font-bold text-white">
